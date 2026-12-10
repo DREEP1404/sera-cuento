@@ -4,7 +4,7 @@ Primera versión local de una aplicación universitaria de orientación sobre po
 
 ## Estado actual
 
-Web Flask/Jinja con CSS/JavaScript propios; extracción de capturas mediante Gemini con visión; Gemini por internet; consulta real de ocho criterios versionados mediante MCP por stdio. La interfaz está adaptada al boceto de Stitch y utiliza el logo aportado por Eric, con cabecera gris oscuro y páginas informativas locales. El trabajo existente se consolida mediante commits locales por áreas. No se ha publicado la aplicación ni realizado push de esta consolidación.
+Web Flask/Jinja con CSS/JavaScript propios; extracción de capturas mediante Gemini con visión; Gemini por internet; consulta real de ocho criterios versionados mediante MCP por stdio. La interfaz está adaptada al boceto de Stitch y utiliza el logo aportado por Eric, con cabecera gris oscuro y páginas informativas locales. El trabajo existente se consolida mediante commits locales por áreas. La consolidación se subió a GitHub en main por autorización posterior de Eric. La aplicación continúa siendo local; no se ha desplegado en un servicio público.
 
 Las verificaciones y limitaciones se mantienen en [evidencias de primera versión](docs/evidencias/primera-version.md). No son un estudio de exactitud del clasificador ni validación del profesor.
 

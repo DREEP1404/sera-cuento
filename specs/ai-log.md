@@ -318,3 +318,11 @@ Registro del trabajo de IA realmente realizado. Las decisiones humanas se conser
 - Siete commits comprobados: 7074e0f chore: preparar dependencias y arranque local; c5123cd docs: definir criterios, escenarios y especificaciones del proyecto; ed93004 feat: implementar analisis Gemini y catalogo MCP con pruebas; b36177b feat: integrar API Flask y lectura de capturas con Gemini Vision; f603707 assets: incorporar logo, capturas y tipografia Poppins local; a1cd3a8 feat(ui): incorporar analizador responsive y paginas informativas; abc78fd chore: incorporar skills locales y pautas de desarrollo.
 - Esta entrada, decisiones, backlog y evidencias existentes se incorporan en el octavo commit documental. README y AGENTS reflejan la autorización y la consolidación. Los registros anteriores conservan fechas y afirmaciones históricas; no significan que todo se haya desarrollado el día del commit.
 - git diff --check señaló formato heredado (incluido un espacio al final de línea en OFL de Poppins). Se preservan los originales y las skills instaladas; no se reescribe código ni licencias por motivos cosméticos. El archivo temporal de revisión conserva los avisos. Las agrupaciones separan entorno, criterios/especificaciones, motor/MCP, API/visión, recursos, interfaz, herramientas y evidencias.
+
+
+## AI-035 — Publicar la consolidación en origin/main
+
+- Registrado: 2026-12-10T18:51:01-05:00; America/Panama. Solicitud: H-062. Autor de operación: asistente principal.
+- Índice limpio antes de operar; remoto https://github.com/DREEP1404/sera-cuento.git comprobado. Fetch previo: cero commits remotos exclusivos y ocho locales. Push normal confirmado de6f9395d a711d572, sin reescribir historial ni cambiar fechas, identidad de Git, ramas o permisos.
+- Se actualizan únicamente README, AGENTS y registros H-062/AI-035 en un commit documental adicional. Los registros anteriores se conservan como hechos históricos. No se modificó código, no se hicieron llamadas Gemini ni despliegues; las60pruebas ya verificadas en AI-034 no se presentan como repetidas ahora.
+- Las ramas y pull requests se explican como mecanismo de revisión, no se simula su uso retroactivo. La publicación del repositorio no implica publicar un servidor web. La sincronización final se comprueba por hash remoto y estado de Git al finalizar la operación.

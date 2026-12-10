@@ -450,10 +450,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Tras consultar el estado de Git, pide comitear todo el trabajo existente, separado por responsabilidades y agrupando únicamente cambios relacionados, como diseño y criterios. Expresa preocupación porque los commits aparecerán concentrados en un día aunque el trabajo se desarrolló antes.
 - Estado: autoriza commits locales en main; no solicita push ni reconstrucción de fechas. Se conservan fechas reales de Git y las fechas documentadas de intervenciones anteriores. Motivo expresado: respaldar y organizar el trabajo realizado. No implica autorizar funciones nuevas ni compras. Resultado de la consolidación en AI-034. Revisión humana del registro: pendiente.
 
+## H-062 — Publicar los commits en main
+
+- registrado_en: 2026-12-10T18:51:01-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: consulta sobre ramas/PR y autorización explícita (paráfrasis).
+- Pregunta si se pueden utilizar varias ramas y pull requests y concluye con la instrucción de hacer push a main. Motivo adicional: no expresado. Se explica la utilidad de ramas/PR para integrar trabajo futuro y se ejecuta la publicación directa solicitada del historial ya consolidado.
+- Estado comprobado: git fetch muestra cero commits remotos exclusivos y ocho locales; git push origin main publica de6f9395d a711d572 sin forzar. No se crean ramas ni PR artificiales, no se modifica visibilidad ni se despliega la aplicación. Revisión humana del registro: pendiente. Relaciona H-061; ver AI-035.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-062 (siguiente correlativo)
+ID: H-063 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
