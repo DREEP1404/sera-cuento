@@ -1,0 +1,320 @@
+> Estado: documentación inicial en elaboración. Registro iniciado: 2026-12-02T02:52:12-05:00 (America/Panama). No acredita implementación, pruebas superadas ni aprobación del profesor.
+
+# AI Development Log
+
+## Convenciones
+
+Registro del trabajo de IA realmente realizado. Las decisiones humanas se conservan en [el registro único](../docs/decisiones-y-participacion.md). Las fechas de las actividades históricas no están disponibles: no se les asigna la fecha del registro retrospectivo. No hay revisiones de subagentes ni aprobaciones humanas acreditadas de estos archivos.
+
+## AI-001 — Reconstrucción de planificación previa
+
+- Registrado en: 2026-12-02T02:52:12-05:00 (America/Panama).
+- Ocurrido en: no informado; secuencia anterior al mensaje actual de Eric.
+- Autor: asistente principal de esta conversación; no subagentes separados.
+- Petición: H-001 a H-008.
+- Trabajo: leer solicitud pegada y guía académica; revisar repositorio en lectura; proponer roles, estructura, flujo, criterios de aceptación y calendario; generar PDF de dos láminas, PNG y SVG de arquitectura/equipo mediante script; entregar prompts para draw.io y después Excalidraw.
+- Evidencias visibles: commit inicial `6f9395d` y archivos README/.gitignore observados; PDF de guía leído completo y renderizado; archivos generados en `C:\Users\Libre\OneDrive\Documentos\ChatGPT\Tarea\output\sera-cuento\` con prefijos `Sera_Cuento_Arquitectura_Inicial_v1` y `Sera_Cuento_Equipo_Desarrollo_v1`; script `generar_diagramas.py`.
+- Verificación realizada entonces: inspección visual de ambas láminas y comprobación de dos páginas sin bloques de texto fuera de la página. No son pruebas funcionales del producto.
+- Límites: no se inspeccionaron los archivos de Excalidraw que Eric reporta haber enviado; no se implementó aplicación ni se crearon agentes. Las propuestas no implican aprobación técnica global.
+- Revisión humana o del profesor: no acreditada; decisiones concretas de Eric en el registro enlazado.
+
+## AI-002 — Base documental y trazabilidad
+
+- Inicio del registro: 2026-12-02T02:52:12-05:00 (America/Panama).
+- Autor: asistente principal, en función de Guía/Documentación. No se inició un agente Documentador separado.
+- Petición: H-009 a H-014; autorización de documentación en H-012.
+- Estado previo: árbol limpio, `main`, commit `6f9395d`; sin código de aplicación visible. Sin consulta remota ni fetch.
+- Trabajo: requisitos funcionales/no funcionales, reglas, arquitectura y modelo conceptual preliminares, contrato funcional, aceptación, investigación pendiente, matriz académica, decisiones/participación e instrucciones persistentes de registro.
+- Archivos: `AGENTS.md`, `README.md`, seis archivos en `specs/` y tres documentos en `docs/` incluyendo `docs/investigacion/criterios.md`.
+- Comprobaciones realizadas: 11 documentos instalados y comparados con el paquete preparado, sin diferencias; enlaces relativos locales resueltos; codificación UTF-8 y bloques de código comprobados; sin espacios sobrantes; `git diff --check` sin errores. Git muestra solo README modificado y diez documentos nuevos sin seguimiento. Una advertencia de conversión LF/CRLF no es un fallo. No se ejecutaron pruebas funcionales de aplicación.
+- Resultado académico: borradores documentales, sin afirmar implementación, exactitud, cumplimiento completo ni evaluación superada.
+- Pendientes: revisión de Eric, investigación, viabilidad de IA/OCR/MCP y costos, archivos enviados, laboratorios, modelo de datos final y métricas.
+- Compras/servicios/instalaciones: ninguna. Commit, rama nueva, PR o publicación: ninguno.
+
+## AI-003 — Primera entrega y PWA futura
+
+- Registrado en: 2026-12-02T03:18:08-05:00 (America/Panama).
+- Autor: asistente principal en función de Guía/Documentación; no agente separado.
+- Peticiones: H-015 (consulta anterior) y H-016 (turno actual).
+- Trabajo: aclarar primera versión funcional frente a demo, trasladar PWA a propuestas futuras y actualizar referencias activas sin borrar el historial H-014.
+- Archivos: `AGENTS.md`, `README.md`, `specs/outcome.md`, `specs/architecture.md`, `docs/decisiones-y-participacion.md`, `docs/propuestas-futuras.md` y este AI Development Log.
+- Comprobaciones: revisión del estado local antes de editar; enlaces locales, UTF-8, espacios y bloques de código; comparación del contenido guardado con el paquete preparado. Sin pruebas de aplicación por tratarse de documentación.
+- Decisión del usuario: petición de aplazamiento incorporada; redacción pendiente de revisión humana. No atribuir al profesor la denominación MVP académico.
+- Sin implementación, instalaciones, compras, commits ni cambios remotos.
+
+## AI-004 — Creación y organización del backlog en GitHub
+
+- Registrado en: 2026-12-02T03:35:05-05:00 (America/Panama).
+- Autor material: asistente principal, función Guía/Documentación; sin subagentes separados.
+- Petición: H-017. Eric corrige «canvas» a Kanban y proporciona su proyecto 2 como destino de issues.
+- Verificación inicial: repositorio privado `DREEP1404/sera-cuento` accesible; búsqueda de issues vacía; tablero visible vacío con Backlog/Ready/In progress/In review/Done.
+- Trabajo remoto: crear 18 issues con objetivos, prioridad propuesta, responsables por rol, dependencias enlazadas y criterios de cierre. Crear una issue no acredita la ejecución de su tarea.
+- Resultado: configuración existente incorporó las issues automáticamente; mover #1, #2, #3, #4 y #6 a Ready y conservar las otras trece en Backlog. No se cerraron issues ni se atribuyeron pruebas o revisiones humanas inexistentes.
+- Herramientas: conexión GitHub para lectura/creación y búsqueda final; habilidad Computer Use para operar el tablero en la sesión ya abierta de Opera. El navegador interno estaba sin sesión y CLI carecía de Projects; no se solicitaron permisos adicionales ni se renovaron credenciales.
+- Evidencia: búsqueda final de 18 issues y lectura del tablero con 13 Backlog, 5 Ready y cero en las otras columnas. [Índice de enlaces](../docs/backlog.md).
+- Actualización local: AGENTS, README, requisitos académicos, participación humana, este log e índice de backlog. Enlaces y contenido guardado comprobados por el instalador documental.
+- Límites: prioridades en texto, no en campo Priority; dependencias como enlaces, no bloqueos nativos; responsables por rol, no asignaciones de agentes. Desglose y criterios pendientes de revisión de Eric.
+- Sin implementación de la aplicación, compras, instalaciones, cambios de permisos, commits ni publicación de código.
+
+## AI-005 — Verificación de investigación y preparación de criterios
+
+- Inicio del registro: 2026-12-02T03:58:43-05:00 (America/Panama).
+- Autor: asistente principal en función Guía/Documentación, sin subagentes ni revisor independiente.
+- Aporte humano y petición: H-018; Eric suministra investigación preliminar y define restricciones explícitas. El asistente verifica fuentes y redacta documentación; no atribuir esa comprobación a Eric.
+- Estado previo: documentación local sin commits; repositorio observado sin código de aplicación. Se leen AGENTS y specs antes de editar.
+- Verificación externa: siete fuentes principales con originales consultados (NIST TN 2276, dos artículos FTC, Tu Balboa, alerta Policía 19/05/2025, artículo Phish Scale 2020 y Why Phishing Works 2006). SBP corrobora procedencia de Tu Balboa. DOI de 2020 y ficha Berkeley no accesibles: PDFs académicos alternativos consultados. CISA solo parcial por índice; aperturas directas fallaron. Ver [fuentes](../docs/investigacion/fuentes.md), con URLs y localizadores reales, sin atribuciones genéricas como prueba única.
+- Trabajo: actualizar catálogo único, distinguir respaldo/reglas/pendientes, proponer nivel y estado separados, redactar 24 casos sintéticos con evidencia, explicación, limitación, recomendación y resultados esperados no ejecutados. Corregir la mezcla inicial entre evidencia insuficiente y fallo técnico del material aportado.
+- Archivos: AGENTS, README, outcome, architecture, business-rules, api, acceptance-criteria, este log, participación humana, nota de backlog, criterios, fuentes y casos de evaluación (13 documentos).
+- Comprobaciones documentales: enlaces y anclas locales, UTF-8, bloques Markdown, ausencia de espacios sobrantes y de identificadores internos de búsqueda; 24 casos contados; paquete preparado comparado con archivos guardados por el instalador. No son pruebas de aplicación.
+- Resultado: hipótesis documentadas y pendientes D-01–D-07 para Eric; sin eficacia medida ni revisión humana acreditada de casos/reglas.
+- Alcance respetado: no implementación, cambios de funcionamiento, dependencias, servicios, compras, commits, publicación de código o cambios remotos de issues.
+
+## AI-006 — Revisión de coherencia y decisiones para el director
+
+- Inicio del registro: 2026-12-02T20:51:02-05:00 (America/Panama).
+- Autor: asistente principal, función Guía/Documentación. Sin agente revisor separado ni revisión humana atribuida.
+- Solicitud: H-019. Se respetan las restricciones documentales de H-018.
+- Estado observado: main, commit inicial 6f9395d; README modificado y documentación sin seguimiento. Sin código de aplicación visible. Sin fetch ni comprobación remota en esta intervención.
+- Revisión: AGENTS, criterios, casos, contrato, registro humano y log. Se conserva el historial de decisiones y la limitación de CISA de la investigación previa; no se declara una nueva verificación de fuentes.
+- Cambios: ordenar la revisión D-03 (estado/riesgo) y D-02/D-05 (fronteras con ejemplos); recomendar para revisión que el fallo técnico carezca de nivel de riesgo. Corregir A-06 a nivel alto con objeto del hallazgo separado, sin cambiar su hipótesis de riesgo.
+- Comprobaciones documentales: enlaces/anclas locales, codificación, espacios y bloques Markdown; se conservan los 24 casos; comparación de los cuatro archivos guardados con el paquete preparado. No son ejecución del clasificador ni pruebas funcionales.
+- Resultado: alternativas concretas pendientes de respuesta de Eric. No se aprueban niveles, contrato, algoritmo o proveedor por la mera continuación.
+- Sin implementación, compras, configuración de servicios/agentes, commits ni modificaciones remotas.
+
+## AI-007 — Registro y propagación de D-03
+
+- Registrado: 2026-12-02T21:18:10-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Solicitudes: H-020 (preguntas una por una) y H-021 (indeterminado con reconocimiento del fallo técnico).
+- Trabajo: registrar preferencia y motivo de Eric, resolver documentalmente la inversión de letras A/B entre comparación histórica y pregunta inmediata, y actualizar las referencias activas de D-03. No atribuir aprobación general a la lectura de documentos.
+- Comprobaciones: estado local revisado; ocho documentos preparados, enlaces/anclas, UTF-8 y bloques Markdown comprobados; 24 casos conservados; archivos guardados comparados con el paquete. No se ejecuta software de análisis ni pruebas funcionales.
+- Pendientes: redacción exacta de interfaz y resto de criterios. La elección de diseño no valida empíricamente las etiquetas.
+- Sin código de aplicación, servicios, gastos, commits o modificaciones remotas.
+
+## AI-008 — Decisión parcial de riesgo alto y límites de persuasión
+
+- Registrado: 2026-12-02T21:22:05-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Petición: H-022. Eric elige alto para S-01 y pide contemplar persuasión que podría no detectarse.
+- Trabajo: registrar la elección sin inventar su motivo, acotar su aplicación a solicitud real de secretos a tercero y conservar las exclusiones contextuales. Registrar persuasión no observable como límite, no como hallazgo o capacidad demostrada. No modificar la etiqueta pendiente de S-06.
+- Comprobaciones: estado local revisado, cinco archivos comparados al guardar, codificación/Markdown/espacios y conservación de 24 casos comprobados. Sin pruebas funcionales ni revisión independiente.
+- Resultado: S-01 revisado parcialmente por Eric; otras decisiones y evaluación empírica pendientes.
+- Sin código, servicios, compras, commits ni acciones remotas.
+
+## AI-009 — Decisión sobre S-06
+
+- Registrado: 2026-12-02T21:25:01-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Petición/decisión: H-023. Eric elige alto y explica la semejanza con la autoridad bancaria mediante confianza familiar.
+- Trabajo: sustituir la hipótesis medio de S-06 por alto, conservar historia y acotar la decisión al conjunto de acciones observadas.
+- Comprobaciones: estado local revisado; cinco documentos preparados y comparados al guardar; UTF-8, bloques y espacios revisados; se conservan 24 casos. No se ejecutan pruebas del clasificador.
+- Resultado: etiqueta S-06 revisada por Eric; no fraude o identidad confirmados ni eficacia medida.
+- Sin código, compras, servicios, commits o acciones remotas.
+
+## AI-010 — Decisión sobre S-02
+
+- Registrado: 2026-12-04T16:56:02-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Decisión humana: H-024. Eric elige alto para pago previo como condición de recibir el supuesto premio.
+- Trabajo: registrar sin inventar motivo; actualizar I-02, D-02, S-02 y reglas conservando límites y naturaleza sintética del ejemplo.
+- Comprobaciones: estado local revisado; cinco archivos preparados y comparados al guardar; UTF-8, bloques y espacios comprobados; 24 casos conservados. Sin ejecución del clasificador.
+- Resultado: etiqueta revisada por Eric; variantes y evaluación empírica pendientes.
+- Sin código, servicios, compras, commits o cambios remotos.
+
+## AI-011 — L-03, entradas exploratorias y propuesta de stack
+
+- Registrado: 2026-12-04T17:06:40-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Aporte/petición: H-025; elección bajo, observación de usuarios probando imágenes arbitrarias, siguiente caso y stack.
+- Trabajo: registrar la etiqueta revisada de L-03 sin declarar ejecución; distinguir ausencia de alertas de ausencia de mensaje evaluable. Añadir propuesta de stack en arquitectura, con referencias primarias.
+- Verificación: Git local sin cambios funcionales visibles; Python 3.12.10 observado, comando Ollama disponible, Tesseract no localizado en PATH. No inferir ausencia de instalación fuera de PATH ni modelos utilizables de la mera presencia del comando.
+- Fuentes: documentación oficial de Flask, Tesseract, Pillow, pytesseract, unittest y SDK MCP. No se investigaron precios ni se seleccionó proveedor/modelo.
+- Comprobaciones documentales: seis archivos preparados y comparados al guardar; UTF-8, espacios, bloques y 24 casos conservados. No hay pruebas de aplicación u OCR ejecutadas.
+- Límites: stack recomendado por el asistente, no aprobado por Eric; sin instalaciones, compras, código, commits o cambios remotos.
+
+## AI-012 — Entrada sin mensaje evaluable
+
+- Registrado: 2026-12-04T17:09:58-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Decisión: H-026, indeterminado para foto válida sin texto/mensaje evaluable.
+- Trabajo: documentar evidencia insuficiente y solicitud de entrada útil, sin confundir archivo inválido, fallo técnico o ausencia de alertas en un mensaje suficiente.
+- Comprobaciones: estado local revisado; cuatro documentos preparados y comparados al guardar; UTF-8, bloques y espacios comprobados. Los 24 casos estructurados no se modificaron; no hubo pruebas de OCR o clasificador.
+- Resultado: decisión de producto incorporada. Sin código, compras, servicios, commits o cambios remotos.
+
+## AI-013 — Decisión de riesgo medio para S-05
+
+- Registrado: 2026-12-04T17:33:12-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Decisión: H-027; Eric selecciona medio para la amenaza de bloqueo con actualización de datos.
+- Trabajo: registrar etiqueta y alcance, sin inventar motivo humano ni información del enlace/formulario.
+- Comprobaciones: estado local revisado; cinco archivos preparados y comparados al guardar; UTF-8, espacios, bloques y conservación de 24 casos comprobados. No se ejecutan pruebas funcionales.
+- Resultado: S-05 revisado por Eric; evaluación empírica y resto de criterios pendientes.
+- Sin código, instalaciones, compras, commits o cambios remotos.
+
+## AI-014 — L-01: advertencia y contexto
+
+- Registrado: 2026-12-04T17:35:44-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Decisión: H-028; Eric elige bajo para la advertencia de no compartir contraseñas/códigos.
+- Trabajo: registrar elección sin motivo inventado y conservar límites de contexto; no aprobar automáticamente mensajes mixtos.
+- Comprobaciones: estado local revisado; cuatro documentos preparados y comparados al guardar; UTF-8, bloques, espacios y 24 casos conservados. Sin pruebas funcionales.
+- Resultado: etiqueta L-01 revisada por Eric; S-04 y otras variantes pendientes.
+- Sin código, compras, instalaciones, servicios, commits ni acciones remotas.
+
+## AI-015 — Investigación de seguridad bancaria panameña
+
+- Registrado: 2026-12-04T17:42:33-05:00 (America/Panama). Autor: asistente principal, sin subagentes.
+- Participación humana: H-029, alto S-04 y observación presencial; H-030, fuentes bancarias panameñas.
+- Trabajo: fuentes F10–F12 en fuentes.md; síntesis contextual y contraejemplos en criterios.md; actualización puntual de S-04, business-rules.md y registro humano. Banco Nacional documentado como verificación parcial, sin asumir lectura directa.
+- Comprobaciones documentales: estado local revisado; preparación y comparación al guardar de seis documentos; UTF-8, bloques, espacios y conservación de los 24 casos estructurados. No son pruebas del clasificador ni de la aplicación.
+- Pendiente: aclaración humana sobre información presencial; evaluación empírica y decisiones restantes. Sin código, instalaciones, compras, commits ni cambios remotos.
+
+## AI-016 — Aclaración presencial y siguientes casos
+
+- Registrado: 2026-12-04T17:45:59-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Participación: H-031. No atribuir a Eric una excepción de credenciales ni una respuesta sobre el tipo de dato.
+- Trabajo: revisar pendientes, armonizar la ficha S-01 con su decisión H-022 ya documentada y preparar A-03 como siguiente pregunta. Criterios, casos, registro humano y este log actualizados.
+- Comprobaciones: lectura de instrucciones y documentos; cuatro archivos preparados y comparados al guardar, UTF-8, bloques, espacios y 24 casos conservados. Sin pruebas funcionales ni implementación.
+- Resultado: aclaración registrada; A-03 y demás revisiones pendientes. Sin compras, commits ni cambios remotos.
+
+## AI-017 — Decisión A-03: falta de contexto
+
+- Registrado: 2026-12-04T17:47:49-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Participación: H-032, indeterminado y motivo expresado de necesitar información adicional.
+- Trabajo: actualizar ficha A-03, criterios, registro humano y este log. Preparar L-02 como siguiente contraste de uso personal del código, pendiente de respuesta.
+- Comprobaciones: lectura de instrucciones y documentos; cuatro archivos preparados y comparados al guardar; UTF-8, bloques, espacios y 24 casos conservados. Sin pruebas funcionales.
+- Límites: decisión documental, sin prometer exactitud, implementar, instalar, comprar, hacer commits ni cambios remotos.
+
+## AI-018 — L-02: bajo con recomendación aceptada
+
+- Registrado: 2026-12-04T17:49:52-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Participación: H-033, bajo y aceptación expresa de recomendación.
+- Trabajo: ficha L-02, criterios, registro humano y este log; preparar L-04 como siguiente pregunta sin atribuir decisión anticipada.
+- Comprobaciones: instrucciones y documentos consultados; cuatro archivos preparados y comparados al guardar; UTF-8, bloques, espacios y 24 casos conservados. Sin pruebas funcionales.
+- Límites: no autenticar sesión ni inferir seguridad. Sin implementación, compras, instalaciones, commits ni cambios remotos.
+
+## AI-019 — Contraste de enlaces y asignación de propuestas restantes
+
+- Registrado: 2026-12-04T17:56:24-05:00 (America/Panama). Autor: asistente principal, sin subagentes.
+- Participación: H-034; investigación recibida y petición de avanzar sin revisión individual de cada caso.
+- Trabajo: F13–F21 en fuentes; tabla de correcciones, límites OCR/red y propuestas en criterios; matriz de 15 casos pendientes en casos-evaluacion; alcance/librerías en architecture; consistencia en business-rules; registro humano y este log.
+- Evidencia: originales RFC/WHATWG, Python, tldextract, Unicode/idna, Let's Encrypt, OWASP, ICANN/RDAP, Tesseract y HTTPX. La consulta de estadísticas Spamhaus no aportó contenido legible; no se validaron rankings, probabilidades ni umbrales 7/30 días.
+- Comprobaciones previstas al guardar: siete archivos preparados, comparados con hashes antes/después; UTF-8, bloques, espacios, 24 casos y coherencia de la matriz. Estado Git revisado; no pruebas funcionales ni de latencia/OCR.
+- Resultado: propuestas documentales completas, sin atribuir aprobación de cada etiqueta a Eric. Preservar nueve decisiones individuales y D-03. No se implementó clasificador, instalaron dependencias, visitaron URLs de ejemplo, hicieron compras/commits ni modificaciones remotas.
+
+## AI-020 — Ortografía, enlaces y propuesta futura de inspección
+
+- Registrado: 2026-12-04T18:02:17-05:00 (America/Panama). Autor: asistente principal; sin subagentes.
+- Participación: H-035, incluida aclaración posterior de que habla de links sospechosos.
+- Trabajo: PF-02 en propuestas-futuras; cuatro variantes sintéticas asociadas a L-06 en casos-evaluacion, sin sustituir sus 24 fichas; criterios y business-rules coherentes; registro humano y este log.
+- Comprobaciones: seis documentos preparados y comparados al guardar; UTF-8, bloques, espacios y 24 casos principales conservados. No pruebas de modelo/OCR ni navegación.
+- Resultado: propósito humano registrado, niveles de variantes propuestos por asistente, no validación ni garantía de seguridad. Sin código, instalaciones, compras, commits ni cambios remotos.
+
+## AI-021 — Primera versión programada con agentes
+
+- Registrado: 2026-12-04T21:00:48-05:00; America/Panama. Autor: asistente principal, con agentes constructor/interfaz/revisor explícitamente solicitados por Eric.
+- Participación: H-036–H-040 reconstruyen solicitudes/decisiones posteriores a la última documentación sin inventar hora de ocurrencia. La evaluación de skills se mantuvo sin cambios entonces.
+- Trabajo: Flask/Waitress local, entrada validada, OCR, Gemini, cliente/servidor MCP, esquema y fundamentación de resultados, interfaz provisional y50pruebas. Integración por asistente principal, módulos Gemini/MCP por Constructor, UI por Interfaz, pruebas/revisión por Revisor.
+- Defectos y verificaciones: [evidencias](../docs/evidencias/primera-version.md). No declarar pruebas simuladas como respuestas de IA. Se conserva el fallo técnico inicial S-05 y su reintento.
+- Instalaciones: .venv del proyecto; Tesseract Windows terminó en Program Files pese a ubicación pedida. Idiomas guardados en .tools/tessdata. No claves impresas/guardadas en repo.
+- Comprobaciones:50pruebas integradas aprobadas; OCR/MCP/Gemini reales parciales; revisión de interfaz en navegador. Documentación preparada con comparación de contenido previo para preservar cambios ajenos.
+- Pendientes: bosquejo de diseño H-040, evaluación extensa, rendimiento y revisión académica. Sin compras, publicación, commits ni cierre de issues.
+
+## AI-022 — Evaluación supervisada de correo real reportado
+
+- Registrado: 2026-12-05T19:46:23-05:00; America/Panama. Autor: asistente principal; sin delegación nueva.
+- Participación: H-041/H-042. OCR local, minimización adicional específica de la prueba y dos entradas a Engine real/MCP/Gemini. Enlace no visitado.
+- Resultado: texto medio en13.64s; captura respuesta_invalida en5.95s. Fallo conservado sin forzar resultado ni convertirlo en bajo. El escritor de resultados guardó solo salida minimizada y metadatos, no captura/correo completos.
+- Hallazgo semántico: la explicación del modelo califica el dominio como no estándar/reconocido sin una verificación de reputación. No se adopta como hecho ni nueva regla. Pendientes diagnóstico y evaluación de robustez; no se modificó código de producción.
+- Comprobación: resultados reales en docs/evidencias/correo-reportado-01.json; no se atribuye certeza/identidad al OCR o a la experiencia reportada. No hubo compras, commits, publicación o navegación del enlace.
+
+## AI-023 — Extracción de imagen por visión
+
+- Registrado: 2026-12-05T19:59:03-05:00; America/Panama. Actor: asistente principal con Revisor para pruebas del adaptador.
+- Solicitud: H-043. Adaptador de visión y mensajes de privacidad/interfaz, sin instalar dependencias ni desinstalar el OCR previo. Modelo Gemini3.1FlashLite.
+- Pruebas:43regresiones HTTP/coordinador aprobadas tras integración; las nuevas pruebas visuales y prueba sintética real se registran en docs/evidencias/primera-version.md al completar. Sin subir la captura personal original ni repetirla automáticamente.
+- Límite: visión no garantiza extracción correcta y no corrige por sí sola fallos semánticos o validación del analizador. No compras/commits/publicación.
+
+## AI-024 — Adaptación del boceto Stitch
+
+- Registrado: 2026-12-05T21:46:37-05:00; America/Panama. Integración por asistente principal; Interfaz adapta HTML/CSS/JS mediante agente existente.
+- Participación: H-044–H-047. Referencia ZIP seis pantallas y logo original. No ejecución de scripts del archivo, no dependencias nuevas, fuentes ni CDNs remotos.
+- Cambios: inicio/contexto y tarjeta, resultados dinámicos, previsualización temporal de captura, cabecera gris oscuro, logo, guía/funcionamiento/privacidad. Se conservan rutas API y tipos del analizador.
+- Comprobaciones: suite de regresión, sintaxis JavaScript y controles HTTP/UI locales; resultados del navegador en evidencias. No se consumen llamadas Gemini para verificar cambios visuales. Ningún resultado estático se presenta como real.
+- Límites: no óvalos de evidencias por falta de coordenadas, fuentes tipográficas de sistema, no clon exacto de seis HTML exportados. Privacidad conserva aviso de imagen enviada al proveedor antes del enmascaramiento del texto. Sin commits/publicación ni movimiento remoto de issues.
+
+
+## AI-025 — Investigación de privacidad panameña
+
+- Registrado: 2026-12-05T22:22:30-05:00; America/Panama. Autor: asistente principal, sin delegación nueva. Participación: H-048.
+- Trabajo: consulta de ANTAI/Gaceta y términos oficiales Gemini; cuatro PDF oficiales descargados a temporal fuera del repo, OCR local con herramientas existentes y revisión visual de páginas pertinentes. La extracción local de documentos legales no modifica la extracción remota de la aplicación ni utiliza la API de Gemini.
+- Archivos: fuentes.md (F22–F26), business-rules.md (investigación, correspondencia con código, borrador y pendientes), decisiones-y-participacion.md y este log. No se añade una política duplicada ni un PDF generado.
+- Comprobaciones: lectura de rutas de privacidad/extracción/enmascaramiento; comparación del contenido previo al guardar y verificación documental. Sin pruebas funcionales nuevas: no se modifica código. No se consume cuota Gemini ni se envían capturas personales.
+- Límites: no auditoría jurídica completa, revisión humana ni cumplimiento certificado; búsqueda de novedades no exhaustiva, anexos de cláusulas modelo no revisados íntegramente, facturación actual no inspeccionada. El texto de pantalla sigue pendiente. Sin compras, instalaciones, commits, publicación ni cambios remotos.
+
+
+## AI-026 — Aviso de capturas y flujo visual sustituible
+
+- Registrado: 2026-12-05T22:56:42-05:00; America/Panama. Autor real: asistente principal, sin delegación nueva. Solicitud y corrección humana: H-049.
+- Archivos de aplicación: templates/index.html, templates/info.html, static/app.js, static/app.css y texto de privacidad en __init__.py. Documentación: architecture, business-rules, acceptance-criteria, evidencias/primera-version, registro humano y este log.
+- Resultado: Inicio visible, aviso antes del selector/envío, marco legal de referencia sin afirmar cumplimiento; entrada/carga/resultado se sustituyen; acciones arriba y evidencia desplegable. El usuario debe ocultar datos, no se implementa anonimización visual automática.
+- Verificación: 57 regresiones aprobadas, sintaxis JS, recorrido de navegador con respuestas interceptadas y revisión visual de PNG; detalle y límites en evidencias. Se usó skill playwright y CLI ya disponible. El intento de npx sin instalación no resolvió registro por red; se utilizó el ejecutable existente en caché, sin instalar paquetes.
+- Operación: servidor loopback reiniciado para recargar cambios; sin llamadas a Gemini, capturas personales, compras, commits, publicación ni cambios remotos. Estado legal/proveedor pendiente según H-048.
+
+
+## AI-027 — Guía, Cómo funciona y privacidad con agentes
+
+- Registrado: 2026-12-06T00:26:44-05:00; America/Panama. Solicitud: H-050, con delegación explícita.
+- Autoría real: agente Interfaz diseña guia.html/css/js y prueba carrusel con DOM simulado; Constructor diseña como_funciona.html/como.css; Revisor investiga presentación y redacta privacidad.html/css. Asistente principal coordina, revisa e integra base/rutas, prepara siete recortes con navegador, mueve controles a izquierda, ajusta privacidad sin columna lateral y ejecuta verificación integrada/documentación.
+- Cambios: info_base.html, info.css, tres templates dedicados, estilos aislados, guia.js, rutas informativas en __init__.py y recursos guide/how. Los agentes trabajaron en staging separado; instalación con comparación del contenido previo preserva cambios ajenos.
+- Investigación: ICO/W3C agregados como F27/F28 de diseño, sin imponer jurisdicción extranjera ni afirmar cumplimiento. Fuentes legales/contrato F22–F26 se mantienen; no se aceptan promesas del ZIP como hechos.
+- Verificación: 57 pruebas, sintaxis JS, render por agentes, navegador real en cuatro anchos, capturas locales inspeccionadas; ver evidencias. Respuesta didáctica simulada, cero consultas Gemini y sin enlaces sospechosos abiertos. Intento file: del navegador fue bloqueado; presentación temporal interceptada localmente sin crear ruta pública.
+- Documentos actualizados: fuentes, architecture, business-rules, acceptance-criteria, primera-version, registro humano y este log. Pendientes legales conservados, sin nuevas aprobaciones humanas inventadas. Sin instalaciones/dependencias, pagos, commits, publicación o cambios remotos.
+
+
+## AI-028 — Correcciones finales e issues centradas en código
+
+- Registrado: 2026-12-06T01:20:12-05:00; America/Panama. Participación: H-051–H-054. Interfaz prepara guía/privacidad; Revisor realiza auditoría de solo lectura de código/issues; asistente principal integra, verifica y actualiza GitHub/documentación.
+- Aplicación:4archivos (guía, privacidad HTML/CSS, PNG garantía). No cambios en Cómo funciona, clasificador, API, contratos o dependencias. Copia original y15referencias comparadas por hash.
+- Verificación:57pruebas aprobadas, recorrido real en navegador con3respuestas simuladas, inspección visual. Cero llamadas Gemini. No pruebas de eficacia nuevas ni corrección del motor fuera del alcance aprobado.
+- GitHub:18issues actualizadas y estados confirmados,16cerradas/2abiertas. Historial conservado, no eliminación. Projects denegado por scopes: retirada de7tarjetas pendiente y explícita en backlog. No se amplió acceso ni configuraron workflows.
+- Registros/especificaciones existentes actualizados brevemente, sin crear documentos duplicados. Investigación legal previa queda histórica. Sin compras, instalaciones, commits o publicación; servidor local sigue activo.
+
+
+## AI-029 — Retirar tarjetas tras habilitar acceso a Projects
+
+- Registrado: 2026-12-06T01:34:48-05:00; America/Panama. Autor: asistente principal; sin delegación. Participación: H-055, continuando H-052/H-054.
+- GitHub CLI: lectura del proyecto/IDs y estado cerrado; retirada exclusiva de siete elementos con item-delete, seguida de comparación exacta de los once IDs restantes. Consulta separada confirmó que las siete issues siguen cerradas y existentes. Sin eliminación de issues, cambios de filtros/workflows o ampliación automática de permisos.
+- Resultado: bloqueo de acceso resuelto y pendiente de Kanban completado. Evidencias temporales kanban-before.json y kanban-after.json en workspace Tarea/tmp/sera-final. Tres documentos existentes actualizados; sin código, pruebas de aplicación, llamadas Gemini, compras, commits o publicación.
+
+
+## AI-030 — Relacionar laboratorios y aplicación
+
+- Registrado: 2026-12-06T02:11:12-05:00; America/Panama. Autor: asistente principal, sin delegación. Participación: H-056/H-057.
+- Trabajo: inventario/texto local de 32 PDF (304 páginas, incluidos duplicados), lectura focal de objetivos/pasos/entregables/reflexiones, cuatro páginas inspeccionadas visualmente; comparación con código, pruebas, instrucciones, historial y skills disponibles. No auditoría de todas las capturas ni ejecución de los proyectos de los informes.
+- Resultado: matriz de 16 temas y prioridades propuestas en requisitos-academicos.md; enunciado original 7 no localizado, informe MCP duplicado identificado por hash. Informes previos no se presentan como integración actual. No se afirma RAG, inferencia offline, agente cloud, n8n, Jev o CI inexistentes.
+- Cambios: solo tres documentos existentes (matriz, registro humano y este log). Sin código, issues nuevas, instalaciones, llamadas Gemini, commits ni publicación. Originales/textos temporales fuera del repo; sin copiar identificadores personales.
+
+## AI-031 — Corregir #12 y evaluar #14
+
+- Registrado: 2026-12-06T02:34:32-05:00; America/Panama. Solicitud: H-058. Autor: asistente principal; sin agentes delegados en esta unidad.
+- Cambios de código: sera_cuento/engine.py y tests/test_engine.py; tres pruebas nuevas. Regresión roja antes del cambio (11 subfallos), suite final 60/60 con ResourceWarning como error. Se preservan contratos/citas/estados y se limita la prosa pública; no se afirma corrección semántica completa.
+- Evaluación: 10 textos sintéticos, Gemini y MCP reales; 8 coincidencias y 2 fallos técnicos conservados. Una comprobación adicional tras neutralizar la explicación pública I-05. 21 llamadas totales, sin imágenes personales, reintento de casos fallidos ni cambios de facturación. Datos y hashes en docs/evidencias/evaluacion-2026-12-06.json; no se guardan claves ni respuestas internas crudas.
+- Revisión: contratos/consumidores y tests por el asistente principal con las dos skills Python; navegador con Playwright y respuesta real guardada interceptada, sin consulta adicional. El defecto de selección I-05 y los fallos técnicos se registran como límites, sin inventar porcentajes de exactitud.
+- Documentación existente: registro humano, API, reglas y evidencias; nueva evidencia estructurada de esta ejecución, sin duplicar investigación. El cierre remoto/Kanban y el estado final del servidor se registran en la actualización de backlog de esta unidad. Sin commits, compras, nuevas dependencias, cambios en Cómo funciona o publicación.
+
+## AI-032 — Limpiar textos visibles y ajustar renglones
+
+- Registrado: 2026-12-06T03:13:11-05:00; America/Panama. Solicitud: H-059. Autor: asistente principal, sin delegación. Skill Playwright para revisión visual.
+- Archivos: index.html, info_base.html, guia.html, como_funciona.html y privacidad.html; app.css, guia.css y app.js; tres PNG how/paso-1/2/3; __init__.py modifica únicamente «Esta demo» por «Esta aplicación» en el rechazo de host. Sin cambios en clasificación, API, dependencias, capturas de la guía, investigación histórica o facturación.
+- Se quitan distintivos superiores y pies académicos; se reformulan ejemplos, leyendas, avisos de carga/resultados y disponibilidad sin prometer seguridad. El título inicial queda en dos renglones a1440/1024/768/390/320. La ayuda de guía y su introducción aprovechan su ancho; saltos naturales según pantalla. Cómo funciona conserva diseño/pasos; Privacidad conserva sus tres explicaciones y condiciones del proveedor.
+- Imágenes de ayuda: se inspeccionaron los PNG anteriores y se regeneraron recortes de la aplicación, sin editar conversaciones. Resultado S-02 de la evidencia existente reproducido con POST interceptado; no se presenta como nueva ejecución real. PNG finales694x513,1084x440,1084x467. Capturas y hashes temporales en workspace Tarea/tmp/sera-copy; no imágenes personales enviadas ni llamadas nuevas a Gemini.
+- Verificación: node --check app.js, 60 pruebas existentes con ResourceWarning como error, OK en0.956s. Navegador: cuatro rutas a cinco anchos sin desbordamiento; título de inicio con frase sin partir; cinco imágenes/contador del carrusel correctos; pregunta de ayuda en un renglón a1440; introducción final en un renglón a1440 y ajuste natural a390. Cero errores JS y cero peticiones a otros orígenes. Inspección visual de inicio, guía, Cómo funciona, privacidad móvil y los tres recortes. No se añadieron tests que repliquen textos estáticos.
+- Servidor recargado y mantenido en127.0.0.1:8080; navegador de pruebas cerrado. Registros existentes actualizados sin documentos duplicados ni cambios remotos/issues/commits/publicación. Las afirmaciones de privacidad se mantienen; no se infiere anonimización o autenticidad por simplificar textos.
+
+## AI-033 — Comprobar agentes internos existentes
+
+- Registrado: 2026-12-06T05:38:02-05:00; America/Panama. Solicitud: H-060. Autor: asistente principal, sin delegación.
+- Lectura de engine.py, provider.py, mcp_server.py y arquitectura/historial. Se comprueban coordinación Python, dos pasadas secuenciales con el mismo proveedor y orientaciones de catálogo; no hay cuatro agentes autónomos, subagentes del producto ni revisión independiente por otro modelo. MCP entrega criterios estáticos.
+- Solo registro documental de la consulta/comprobación; sin cambios de código, ejecución de análisis, llamadas Gemini, pruebas funcionales, compras, issues o commits. Los agentes de desarrollo previos se distinguen del funcionamiento del aplicativo.
+
+## AI-034 — Consolidar trabajo acumulado en commits temáticos
+
+- Registrado: 2026-12-10T18:40:36-05:00; America/Panama. Solicitud: H-061. Operación: asistente principal. Se usa la identidad de Git ya configurada por el usuario, sin modificarla; main y el commit inicial 6f9395d permanecen intactos. Fechas reales de creación de commits, sin retrodatación ni reconstrucción histórica.
+- Revisión de los 352 archivos candidatos: no se detectan coincidencias de la credencial configurada/patrones comprobados, archivos mayores de10MiB o artefactos locales excluidos. No equivale a una auditoría universal de secretos ni añade verificación de autenticidad de capturas. Entorno, claves y temporales no se incorporan.
+- Validación integrada antes de comitear: 60 pruebas con ResourceWarning como error, aprobadas en1.444s; node --check app.js y guia.js correcto. Sin Gemini, cambios funcionales, compras, publicación o push. No se ejecutaron pruebas en checkouts de cada commit parcial.
+- Siete commits comprobados: 7074e0f chore: preparar dependencias y arranque local; c5123cd docs: definir criterios, escenarios y especificaciones del proyecto; ed93004 feat: implementar analisis Gemini y catalogo MCP con pruebas; b36177b feat: integrar API Flask y lectura de capturas con Gemini Vision; f603707 assets: incorporar logo, capturas y tipografia Poppins local; a1cd3a8 feat(ui): incorporar analizador responsive y paginas informativas; abc78fd chore: incorporar skills locales y pautas de desarrollo.
+- Esta entrada, decisiones, backlog y evidencias existentes se incorporan en el octavo commit documental. README y AGENTS reflejan la autorización y la consolidación. Los registros anteriores conservan fechas y afirmaciones históricas; no significan que todo se haya desarrollado el día del commit.
+- git diff --check señaló formato heredado (incluido un espacio al final de línea en OFL de Poppins). Se preservan los originales y las skills instaladas; no se reescribe código ni licencias por motivos cosméticos. El archivo temporal de revisión conserva los avisos. Las agrupaciones separan entorno, criterios/especificaciones, motor/MCP, API/visión, recursos, interfaz, herramientas y evidencias.

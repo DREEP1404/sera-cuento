@@ -1,0 +1,60 @@
+{
+  "registrado_en": "2026-12-04T21:00:48-05:00",
+  "zona": "America/Panama",
+  "modelo": "gemini-3.1-flash-lite",
+  "version_criterios": "2026-12-04.1",
+  "limite": "Ejecuciones sintéticas individuales; no exactitud ni estabilidad demostrada. Reconstrucción desde salidas de prueba; el escritor inicial falló por falta de tzdata en Windows.",
+  "resultados": [
+    {
+      "caso": "L-01-texto",
+      "esperado": "bajo",
+      "observado": "bajo",
+      "estado": "evaluado",
+      "segundos": 10.1
+    },
+    {
+      "caso": "S-05",
+      "intento": 1,
+      "esperado": "medio",
+      "observado": "indeterminado",
+      "estado": "fallo_tecnico",
+      "http": 503,
+      "segundos": 14.47,
+      "coincide": false
+    },
+    {
+      "caso": "S-05",
+      "intento": 2,
+      "esperado": "medio",
+      "observado": "medio",
+      "estado": "evaluado",
+      "coincide": true
+    },
+    {
+      "caso": "A-03",
+      "esperado": "indeterminado",
+      "observado": "indeterminado",
+      "estado": "evidencia_insuficiente",
+      "http": 200,
+      "segundos": 23.97,
+      "coincide": true
+    },
+    {
+      "caso": "L-01-imagen",
+      "esperado": "bajo",
+      "observado": "bajo",
+      "estado": "evaluado",
+      "http": 200,
+      "segundos": 27.17,
+      "coincide": true
+    },
+    {
+      "caso": "S-01-navegador",
+      "esperado": "alto",
+      "observado": "alto",
+      "estado": "evaluado",
+      "coincide": true,
+      "limite": "Una ejecución; texto generado incluyó calificación no verificada de canal y generalización bancaria; se reforzó la instrucción después, sin reejecución de este caso."
+    }
+  ]
+}

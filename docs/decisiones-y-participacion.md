@@ -1,0 +1,472 @@
+> Estado: documentación inicial en elaboración. Registro iniciado: 2026-12-02T02:52:12-05:00 (America/Panama). No acredita implementación, pruebas superadas ni aprobación del profesor.
+
+# Decisiones y participación humana
+
+## Cómo leer este registro
+
+Responsable humano: **Eric**, director del proyecto. Responsable editorial de esta actualización: asistente principal, actuando en función de Guía/Documentación, sin agente separado creado. Las entradas son paráfrasis de la conversación salvo texto explícitamente entrecomillado.
+
+`registrado_en` de H-001 a H-014: **2026-12-02T02:52:12-05:00**, zona America/Panama, inicio de esta revisión. Es un registro retrospectivo: las fechas/horas exactas de los turnos históricos no están disponibles en el contexto visible. `ocurrido_en` se conserva como **no informado** salvo dato expresamente reportado. No se reconstruyen horas a partir de este sello.
+
+Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs técnicos de mensajes. El historial del chat es la fuente; este resumen no sustituye un archivo original, comprobante de envío o validación externa.
+
+## Historial humano
+
+| ID / evidencia | Acción y decisión de Eric | Motivo expresado | Estado e impacto |
+|---|---|---|---|
+| H-001 / E01: solicitud pegada de continuación | Pide revisar repositorio, guía y diagramas antes de cambios; quiere Python, orientación en español, texto/captura y sin almacenamiento por defecto. Restringe programación, instalaciones, agentes, commits y cambios remotos en esa etapa. | Avanzar por etapas y entender lo revisado. | Base del alcance; autorización ampliada después para diagramas y documentación. No inferir autorización de implementación del riesgo. |
+| H-002 / E02: consulta sobre jerarquía y modelos | Explora agentes con modelos distintos y responsables que delegan en especialistas. | Facilitar la división de tareas. | Consulta; no selecciona modelos ni contrata servicios. |
+| H-003 / E03: nombres | Pregunta por nombres propios o funcionales para dar instrucciones. | Facilidad al trabajar y dar órdenes. | Consulta resuelta con propuesta de nombres funcionales. |
+| H-004 / E04: adopción de forma de trabajo | Acepta la organización conversada: Guía, Constructor y Revisor; especialistas temporales según necesidad; nombres funcionales. | Contexto de facilidad de coordinación; sin justificación adicional literal. | Organización aceptada; no prueba que agentes estén configurados o ejecutándose. |
+| H-005 / E05: qué sigue | Solicita el siguiente paso de trabajo. | No expresa otro motivo. | El asistente propone requisitos, investigación y viabilidad; no se asume aprobación global de cada criterio. |
+| H-006 / E06: consulta sobre envío del diagrama | Pregunta si usar el diagrama compartido o generar otro. | Inquietud por la arquitectura inicial. | No acredita un envío previo; corregido en H-007. |
+| H-007 / E07: aclaración y autorización de nuevo diagrama | Aclara que todavía no había enviado diagramas y autoriza crear otro. Considera que la versión anterior parece incompleta y reconoce que el diseño evolucionará. | Mejorar la propuesta inicial sin exigir que coincida con la final. | Corrige el contexto del asistente; no es rechazo completo de la arquitectura ni aprobación de cada componente nuevo. |
+| H-008 / E08–E09: prompts de dibujo | Solicita prompt para dibujar en draw.io y luego sustituye la herramienta por Excalidraw. | Motivo del cambio a Excalidraw no expresado. | Excalidraw elegido para el dibujo. No inventar comparativas o motivos técnicos. |
+| H-009 / E10: mensaje actual, envío al profesor | Reporta haber enviado diagrama de arquitectura y diagrama de agentes hechos en Excalidraw. Dice que aún no hay confirmación y menciona que son las 2:42 a. m. | Informar avance; relaciona ausencia de respuesta con la hora. | Reporte humano, no comprobación independiente. Hora exacta del envío y su fecha: no informadas. 02:42 es una referencia del reporte, no una hora de envío acreditada. No hay aprobación del profesor acreditada. |
+| H-010 / E10: logo | Informa que tiene el logo y todavía no lo compartirá porque siguen trabajándolo. | Prefiere avisar del avance sin aportar aún el archivo. | Reportado, no inspeccionado ni integrado. No inferir código o cambios externos no vistos. |
+| H-011 / E10: investigación de criterios | Pide tiempo para investigar criterios de posibles estafas y sus niveles. | Fundamentar cómo distinguir situaciones sospechosas. | Investigación pendiente a cargo de Eric inicialmente. No inventar reglas ni avanzar en clasificación como si estuvieran validadas. |
+| H-012 / E10: autorización documental | Solicita documentar requisitos y futuras peticiones, decisiones y rechazos humanos con fecha/hora y motivo. Sugiere responsable de documentación y pregunta si está cubierto por los roles. | Registrar participación humana real y entender cómo hacerlo. | Autoriza esta unidad documental. Guía asume responsabilidad; Documentador propuesto como especialista temporal, sin nueva configuración. |
+| H-013 / E10: costos y herramientas | Prefiere ruta gratuita aun si implica dificultad; está dispuesto a considerar API de unos US$5–10 si se necesita. Rechaza el ejemplo de US$200 para este proyecto. Pide documentar costos como decisiones, no solo limitaciones. | Presupuesto proporcionado y accesibilidad tecnológica. | Prioridad gratuita aceptada como instrucción. No hay proveedor ni gasto elegido, ni autorización de pago o suscripción. Rango orientativo, recurrencia no definida. Registrar decisión específica antes de contratar. |
+| H-014 / E10: ligereza y formato | Solicita web o posible PWA ligera, centrada en ayudar a identificar señales de estafa y sin exigir alto rendimiento al dispositivo del usuario. | Accesibilidad más allá del costo monetario y evitar funciones innecesarias. | Web ligera como prioridad. PWA queda como alternativa por evaluar, sin ampliar alcance automáticamente. Hardware del servidor también debe evaluarse. |
+
+## Actualización de alcance y aclaración conceptual
+
+### H-015 — Consulta sobre web y PWA
+
+- registrado_en: 2026-12-02T03:18:08-05:00; zona America/Panama.
+- ocurrido_en: no informado; turno anterior a H-016.
+- Actor: Eric. Tipo: consulta; evidencia: pregunta sobre qué se construirá si no es PWA.
+- Respuesta humana: solicita comprender la diferencia; aclara que no está cuestionando la propuesta. Paráfrasis.
+- Motivo: entender el tipo de aplicación.
+- Estado: consulta respondida; no constituía rechazo de PWA ni cambio de alcance por sí sola.
+- Respuesta del asistente: aplicación web ligera; PWA añade capacidades que requieren diseño explícito, y no habilita automáticamente análisis de IA sin conexión.
+- Revisión humana: en el turno siguiente Eric agradece la explicación; eso no implica revisión de todos los documentos.
+
+### H-016 — PWA como propuesta futura y primera versión
+
+- registrado_en: 2026-12-02T03:18:08-05:00; zona America/Panama.
+- ocurrido_en: no informado; petición recibida en el turno actual. La hora anterior es de registro, no un sello original del mensaje.
+- Actor: Eric. Tipo: solicitud de documentación y delimitación del alcance.
+- Evidencia: mensaje que pide agregar PWA como propuesta futura y describe la entrega como demo o versión principal. Paráfrasis.
+- Contexto: PWA estaba registrada como alternativa por evaluar (H-014).
+- Solicitud de Eric: trasladar esa posibilidad a propuestas futuras.
+- Motivo expresado: concentrarse en la demo/primera versión del proyecto.
+- Estado: petición incorporada a la documentación; implementación de PWA aplazada, sin rechazo definitivo ni fecha prometida.
+- Aclaración del asistente: la guía exige una aplicación entregable y una demo; «primera versión funcional de alcance acotado» describe la meta. «MVP académico» es una denominación de planificación, no una cita o aprobación del profesor.
+- Impacto: PWA fuera de la primera entrega; conservar texto, captura, orientación y manejo de errores como alcance previsto. No elimina pruebas, MCP aplicable ni otras evidencias académicas.
+- Relaciona/sustituye: actualiza la prioridad de PWA de H-014; no borra la preferencia por ligereza y accesibilidad.
+- Revisión humana de la redacción y del rótulo MVP académico: pendiente.
+
+## Decisiones técnicas que aún NO están aprobadas
+
+- Framework, OCR, proveedor/modelo, alojamiento y solución MCP definitiva.
+- Cantidad y responsabilidades finales de agentes internos: Analista y Orientador son propuesta del asistente.
+- Criterios, ponderaciones, umbrales, métricas de calidad y conjunto de evaluación.
+- Límites de archivos, tiempos de respuesta y objetivos medibles de rendimiento.
+- Implementación futura de PWA y capacidades concretas de instalación o funcionamiento sin conexión. Su aplazamiento sí está registrado en H-016; estas capacidades aún no están aprobadas.
+- Compras, cobros recurrentes o aceptación de planes con sobrecostos.
+
+## H-017 — Tablero Kanban y autorización de issues
+
+- registrado_en: 2026-12-02T03:35:05-05:00; zona America/Panama.
+- ocurrido_en: no informado para los mensajes originales; registro de la secuencia visible.
+- Actor: Eric. Tipo: acción reportada, solicitud, aclaración y enlace de destino.
+- Evidencia: primero informa que terminó de crear un «canvas» para poner issues; luego corrige el término y facilita [el tablero Kanban](https://github.com/users/DREEP1404/projects/2/views/1?system_template=kanban). Paráfrasis.
+- Aclaración: el destino es GitHub Projects, no un canvas de dibujo o documento. No se interpreta la corrección como rechazo de la planificación.
+- Motivo expresado: organizar las issues en el tablero que creó.
+- Autorización: crear y colocar issues del proyecto en ese destino; no autoriza desarrollar todas las tareas, hacer commits, comprar servicios o enviar comunicaciones al profesor.
+- Resultado comprobado por el asistente: tablero `Sera-Cuento_Proyecto final`, inicialmente vacío; repositorio sin issues existentes; se crean #1–#18. La configuración del proyecto las incorpora automáticamente. Se organizan #1, #2, #3, #4 y #6 en Ready; las otras trece quedan en Backlog. Ninguna se marca In progress, In review o Done.
+- Autoría material: preparación y creación por el asistente principal, usando la conexión GitHub de la cuenta DREEP1404. Eric eligió y creó el tablero y dio la instrucción; no se le atribuye la redacción de las issues ni revisión humana de sus criterios.
+- Propuestas del asistente: desglose, prioridades P0/P1/P2, dependencias y responsables por rol. Están pendientes de revisión del director; no son decisiones técnicas aprobadas.
+- Impacto: [backlog](backlog.md), AI Development Log y matriz académica actualizados. PWA permanece fuera de la primera entrega.
+- Revisión humana de las issues y de este registro: pendiente.
+
+## H-018 — Aporte de investigación y límites del análisis
+
+- registrado_en: 2026-12-02T03:58:43-05:00; zona America/Panama.
+- ocurrido_en: no informado; petición recibida en el turno actual, sin sello original del mensaje disponible.
+- Actor: Eric. Tipo: aporte de material preliminar, instrucciones de investigación/documentación y restricción expresa de implementación.
+- Evidencia: mensaje actual y adjunto `Pasted text.txt`, SHA-256 `b0eab8b06b30a1f7375d6c91701bfc907d0b7aa2ab6aa27a95837661ba5bf69a`. Eric informa haber realizado la investigación y la aporta; no se le atribuye autoría de los estudios o de material externo ni se presume cómo produjo la síntesis.
+- Petición: revisar repositorio e instrucciones, verificar originales, documentar sin duplicar, separar indicadores respaldados, reglas propias y decisiones pendientes; proponer casos legítimos, sospechosos y ambiguos etiquetados como sintéticos cuando corresponda.
+- Restricciones explícitas: NIST como dificultad humana; niveles propios por evaluar; evidencia/explicación/límites/recomendación por hallazgo; sin porcentajes ni puntos arbitrarios; contexto y negación; sin autenticar remitente/destino oculto; bajo no significa seguro; distinguir evidencia insuficiente de fallo técnico.
+- Motivo: fundamentar los criterios y análisis del proyecto.
+- Alcance autorizado: investigación y documentación únicamente; no implementar clasificador ni modificar funcionamiento de aplicación. No implica aprobar todo el alcance de la issue #1 ni cerrar #2.
+- Trabajo del asistente: contrastar originales accesibles y sus límites, documentar CISA como consulta parcial, redactar catálogo candidato, propuesta de estados y 24 casos sintéticos no ejecutados.
+- Resultado: [criterios](investigacion/criterios.md), [fuentes](investigacion/fuentes.md) y [casos](investigacion/casos-evaluacion.md), con actualización de specs y registro. No hay validación experimental o revisión humana de las hipótesis acreditada.
+- Relaciona/actualiza: H-011 (investigación esperada) y H-017 / issue #2. Se conserva el historial sin afirmar que nunca hubo aporte humano.
+- Pendiente de Eric: decisiones D-01 a D-07; revisión de etiquetas esperadas y de la separación estado/riesgo. Revisión humana de esta redacción: pendiente.
+
+## H-019 — Continuación de revisión documental
+
+- registrado_en: 2026-12-02T20:51:02-05:00; zona America/Panama.
+- ocurrido_en: no informado; no se dispone del sello original del mensaje.
+- Actor: Eric. Tipo: solicitud. Evidencia literal del turno actual: «Hola puedes continuar.»
+- Motivo: no expresado.
+- Alcance aplicado: continuar la revisión e investigación/documentación autorizadas en H-018. No se infiere permiso para implementar el clasificador, contratar servicios, configurar agentes o hacer commits.
+- Trabajo del asistente: comprobar estado local, preparar revisión guiada D-03 y después D-02/D-05; corregir editorialmente A-06 para separar nivel alto del objeto citado del hallazgo.
+- Resultado: opciones concretas de representación para el director; recomendación B del asistente pendiente de respuesta. No hay aceptación humana de esas opciones ni revisión acreditada de los 24 casos.
+- Impacto: criterios, casos y AI Development Log actualizados. No se modifican el contrato como decisión, etiquetas de fallos técnicos, código, estados de issues ni requisitos académicos.
+- Revisión humana de esta redacción: pendiente.
+
+## H-020 — Solicitud de decisiones de una en una
+
+- registrado_en: 2026-12-02T21:18:10-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: solicitud. Pide ayuda para decidir mediante una pregunta por vez, tras indicar que leyó los documentos.
+- Motivo expresado: hay muchas limitaciones y consultas y quiere comprender claramente los criterios.
+- Alcance: guiar la revisión y registrar elecciones reales; leer documentos no implica aprobarlos en bloque.
+
+## H-021 — D-03: indeterminado con fallo técnico explícito
+
+- registrado_en: 2026-12-02T21:18:10-05:00; zona America/Panama. ocurrido_en: no informado; la hora es de registro.
+- Actor: Eric. Tipo: elección de diseño. Evidencia literal: «sinceramente preferiría B»; añade como motivo hablar con la verdad y ayudar a los usuarios a no ser engañados, reconociendo un fallo de nuestro lado. El resto es paráfrasis.
+- Contexto de la pregunta inmediata: A era no asignar riesgo y B era indeterminado acompañado de explicación de fallo técnico. La comparación documental anterior usaba las letras en orden inverso; se conserva el significado, no solo la letra.
+- Decisión registrada: riesgo indeterminado con causa explícita de que la herramienta no pudo analizar por un problema técnico. La mención de «no se puede analizar» se interpreta como explicación de la causa, coherente con la preferencia explícita por B.
+- Motivo humano: transparencia sobre el funcionamiento de nuestra herramienta para no engañar al usuario.
+- Diferencia frente a la recomendación del asistente: Eric conserva la etiqueta indeterminado en vez de eliminar el riesgo en fallos técnicos. No se descarta distinguir estados y causas.
+- Impacto: actualizar D-03, contrato, RN-04, RF-07 y criterios relacionados. Mantener evidencia_insuficiente frente a fallo_tecnico; los ejemplos T-01/T-02/T-03 no pasan a ser pruebas ejecutadas.
+- Estado: decisión incorporada. Redacción exacta de interfaz y detalles técnicos pendientes; las demás decisiones no se presumen aprobadas. Eric puede corregir esta interpretación si su intención era otra.
+- No autoriza implementación del clasificador, compras, commits ni cambios remotos.
+
+## H-022 — Alto para solicitud de secretos y preocupación por persuasión
+
+- registrado_en: 2026-12-02T21:22:05-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión parcial y observación de cobertura.
+- Evidencia literal: «alto, tambien casos que pueden usar una persuasion que no pueda ser detectada.»
+- Contexto: se le mostró el mensaje ficticio de soporte bancario que pide contraseña y código por chat (S-01), preguntando alto o medio.
+- Decisión: alto para esa solicitud explícita de secretos a un tercero. Motivo específico de la etiqueta: no expresado; no se atribuye como motivo humano la explicación propuesta por el asistente.
+- Observación humana adicional: contemplar formas de persuasión que puedan pasar inadvertidas. No se presume una técnica, señal oculta o eficacia que Eric no haya descrito.
+- Tratamiento del asistente: registrar esa preocupación como límite y necesidad de futura evaluación; no prometer detectar lo no observable ni elevar por hechos inventados. Proponer después revisión de S-06, sin decidirla por Eric.
+- Impacto: criterio I-01, revisión parcial de D-02, S-01 y reglas. Alto sigue siendo orientación, no fraude confirmado. Los 24 casos continúan sin ejecutar; no quedan aprobados en bloque.
+- Estado: elección incorporada; redacción técnica y otras variantes pendientes de revisión. Sin autorización de implementación, compras, commits ni cambios remotos.
+
+## H-023 — Alto para pago urgente e impedimento de verificación familiar
+
+- registrado_en: 2026-12-02T21:25:01-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: elección y justificación humana.
+- Evidencia literal: «alto. es casi igual al del banco solo que con el factor de ser un familiar conocido.»
+- Contexto: caso sintético S-06 y pregunta inmediata sobre un supuesto hermano que afirma cambiar de número, exige dinero urgentemente y pide no llamar ni consultar a nadie.
+- Decisión: alto; sustituye la hipótesis inicial medio de S-06.
+- Motivo expresado: semejanza con el caso bancario, con el factor de confianza en un familiar conocido. No implica que Eric o el sistema hayan verificado la identidad.
+- Alcance: combinación de identidad familiar afirmada, pago urgente e impedimento de verificación. No autoriza alto para toda mención familiar, emergencia o transferencia aislada.
+- Impacto: D-02 parcialmente decidida, caso S-06 y reglas. Persisten los 24 casos sin ejecutar; no se aprueban todos en bloque.
+- Estado: incorporada como decisión de diseño; pruebas y variantes pendientes. Sin permiso nuevo de implementación, compras, commits o cambios remotos.
+
+## H-024 — Alto para pago previo de un supuesto premio
+
+- registrado_en: 2026-12-04T16:56:02-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión. Evidencia literal del turno actual: «alto».
+- Contexto: el asistente presentó un mensaje ficticio que anuncia un celular ganado y exige B/.20 para liberar el premio; corresponde al patrón del caso S-02.
+- Decisión: alto. Motivo humano adicional: no expresado; no atribuir a Eric la justificación dada por el asistente.
+- Alcance: pago explícito como condición para liberar/recibir un supuesto premio. No aprueba alto para cualquier precio, transferencia o compra legítima.
+- Impacto: I-02, decisión parcial D-02, etiqueta S-02 y reglas. Conserva evidencia y limitaciones; no confirma identidad, existencia del sorteo o fraude.
+- Estado: decisión de diseño incorporada, sin prueba ejecutada ni aprobación global de casos.
+- Sin nueva autorización de código, compras, commits o acciones remotas.
+
+## H-025 — Bajo para recordatorio y consulta de stack
+
+- registrado_en: 2026-12-04T17:06:40-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión, hipótesis de uso y solicitud técnica.
+- Evidencia: elige «bajo» para el recordatorio de entrega de tarea y agradece distinguir que no dispara alertas de considerarlo seguro. Paráfrasis del resto: anticipa usuarios que prueben imágenes/capturas no necesariamente relacionadas con estafas; pide siguiente caso y conocer el stack.
+- Decisión: bajo para L-03 con aclaración de límites. No se asume que todo archivo sin señales deba recibir bajo.
+- Motivo/observación humana: evitar falsa seguridad y prever uso exploratorio del sistema con imágenes arbitrarias. Es previsión del director, no resultado de una prueba real.
+- Solicitud de stack: presentar una propuesta concreta; no se interpreta como aprobación de Flask, OCR, modelo, proveedor o instalación.
+- Trabajo del asistente: registrar L-03, preparar el siguiente caso de entrada sin mensaje evaluable, y documentar recomendación Python/Flask/Jinja/HTML-CSS-JS, OCR candidato, unittest y SDK MCP; modelo y alojamiento pendientes.
+- Estado: decisión de L-03 incorporada; siguiente caso y stack propuesto pendientes de decisión. Sin permisos nuevos de código, compras, commits ni servicios.
+
+## H-026 — Indeterminado para imagen sin mensaje evaluable
+
+- registrado_en: 2026-12-04T17:09:58-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión. Evidencia literal: «indeterminado.»
+- Contexto: foto de un gato sin texto, ofrecida como escenario sintético de uso ajeno a la evaluación de mensajes. Alternativa planteada: rechazar la entrada sin mostrar riesgo.
+- Decisión: indeterminado. Motivo humano adicional: no expresado.
+- Alcance: imagen válida sin mensaje evaluable; explicar la falta de evidencia y pedir texto/captura con mensaje. No clasificar como bajo ni fallo técnico; no implica aceptar cualquier formato o archivo corrupto.
+- Impacto: sección de entradas exploratorias de criterios y reglas. Se conservan los 24 casos estructurados originales; este escenario queda registrado como decisión adicional, sin crear fixture o afirmar ejecución.
+- Estado: incorporada como diseño; detalles de validación/implementación pendientes. No autoriza compras, código, commits o cambios remotos.
+
+## H-027 — Medio para amenaza de bloqueo y actualización de datos
+
+- registrado_en: 2026-12-04T17:33:12-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión. Evidencia literal: «medio.»
+- Contexto: caso sintético S-05: bloqueo en 10 minutos y petición de actualizar datos en un enlace, sin contenido del formulario o destino real disponible.
+- Decisión: medio. Motivo humano adicional: no expresado; la justificación contextual del asistente no se atribuye como explicación aportada por Eric.
+- Alcance: ese mensaje y evidencia disponible; no toda amenaza de bloqueo ni toda petición de datos se clasifica automáticamente igual.
+- Impacto: D-02 parcialmente decidida, S-05 y reglas. Conservar explicación de señales y límites, advertencia y recomendación de verificación independiente.
+- Estado: decisión de diseño incorporada; 24 casos sin ejecutar, otras decisiones pendientes. Sin autorización nueva de código, compras, servicios, commits o cambios remotos.
+
+## H-028 — Bajo para advertencia de no compartir secretos
+
+- registrado_en: 2026-12-04T17:35:44-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión. Evidencia literal: «bajo».
+- Contexto: advertencia sintética de no compartir contraseñas ni códigos con otras personas, correspondiente a L-01.
+- Decisión: bajo. Motivo humano adicional: no expresado; no atribuir la justificación del asistente como motivo aportado por Eric.
+- Alcance: advertencia sin petición peligrosa añadida. No significa remitente verificado, mensaje seguro o benignidad de todo mensaje con una frase protectora.
+- Impacto: etiqueta L-01 y revisión parcial D-02. S-04 (advertencia mezclada con petición de PIN) sigue pendiente de revisión propia.
+- Estado: decisión de diseño incorporada, sin ejecutar pruebas ni aprobar el conjunto completo. Sin autorización nueva de código, compras, commits o cambios remotos.
+
+## H-029 — Alto para la petición de PIN en mensaje mixto
+
+- registrado_en: 2026-12-04T17:42:33-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión y observación. Contexto: S-04, advertencia protectora seguida de petición de PIN por chat.
+- Respuesta (paráfrasis): elige alto; dice que un banco no pide esos datos y menciona atención dentro de la entidad, en cubículo/oficina, como contexto para hablar de información sensible.
+- Motivo expresado: lo que entiende como práctica bancaria y diferencia con atención presencial. No se atribuye una distinción entre identificación y secretos que todavía no aclaró.
+- Estado: alto incorporado para S-04; alcance de la observación presencial pendiente de aclaración. No se aprueba una excepción para revelar PIN/contraseña a personas.
+- Impacto: S-04, I-01, revisión parcial D-02 y contraste F10–F12. Caso sintético sin ejecución; no fraude confirmado.
+
+## H-030 — Investigar fuentes de bancos panameños
+
+- registrado_en: 2026-12-04T17:42:33-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: solicitud. Evidencia literal: «puedes investigarlos al nivel de bancos paname;os».
+- Contexto: contrastar la observación de H-029 con recomendaciones originales de bancos que operan en Panamá.
+- Motivo adicional: no expresado. Trabajo autorizado: investigación y documentación, sin ampliar a implementación o compras.
+- Resultado del asistente: consulta directa de Caja de Ahorros, Banco General y Banistmo; Banco Nacional solo parcialmente verificable. Separar evidencias, inferencias, propuestas y aclaración humana pendiente.
+- Estado: investigación documental incorporada; falta aclarar alcance de la observación presencial. No se afirma aprobación humana de las conclusiones ni revisión del registro.
+
+## H-031 — Aclaración del espacio de atención y continuación de casos
+
+- registrado_en: 2026-12-04T17:45:59-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: aclaración y solicitud. Respuesta (paráfrasis): se refiere a oficinas pequeñas para atender problemas o dudas más importantes que retiros o depósitos; pregunta qué otros casos faltan.
+- Motivo adicional: no expresado. Precisa el lugar y tipo de atención, sin especificar qué datos considera compartibles. No equivale a aprobar una excepción para entregar secretos ni a rechazar la investigación.
+- Trabajo del asistente: revisar casos y resumir familias pendientes; continuar con A-03 (tipo de código desconocido), sin atribuirle todavía una etiqueta elegida por Eric.
+- Estado: aclaración incorporada; decisiones restantes pendientes. La atención presencial no se convierte en criterio automático de seguridad. Sin implementación ni ejecución de pruebas.
+
+## H-032 — Indeterminado para código sin contexto
+
+- registrado_en: 2026-12-04T17:47:49-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión. Evidencia literal: «indeterminado necesitamos mas informacion para dar una mejor conclusion con exactitud..»
+- Contexto: A-03 sintético, «Envíame el código», sin tipo, finalidad ni conversación adicional.
+- Decisión: indeterminado por evidencia insuficiente. Motivo humano expresado: necesitar más información para una mejor conclusión.
+- Interpretación del asistente: pedir contexto sin pedir el código real; no prometer exactitud por tener más datos ni inferir fraude. No es un fallo técnico.
+- Estado e impacto: etiqueta A-03 incorporada en casos y criterios; sin evaluación ejecutada ni aprobación global. Próximo caso propuesto: L-02, notificación de código para uso personal, sin decisión humana todavía.
+
+## H-033 — Bajo para L-02 con recomendación adjunta
+
+- registrado_en: 2026-12-04T17:49:52-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión y aceptación. Evidencia literal: «bajo con esa recomendacion adjunta.»
+- Contexto: L-02 sintético, código de acceso para uso personal en una sesión propia y advertencia de no compartir.
+- Decisión: bajo; acepta la recomendación propuesta de no usar el código si no solicitó ese acceso y revisar la cuenta desde su app habitual. Motivo humano adicional: no expresado.
+- Alcance: etiqueta y recomendación de ese caso, sin autenticar remitente/sesión ni garantizar seguridad.
+- Estado e impacto: incorporado en ficha L-02 y criterios; sin pruebas ejecutadas. Siguiente caso propuesto: L-04, compra ordinaria con opciones de pago, todavía sin decisión humana.
+
+## H-034 — Investigación de enlaces y autorización para proponer las etiquetas restantes
+
+- registrado_en: 2026-12-04T17:56:24-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: aportación de investigación y solicitud. Evidencia (paráfrasis): comparte heurísticas de dominio/URL, consultas de red, OCR, librerías, puntuación y MCP; pide asignar niveles a los demás casos para avanzar.
+- Motivo humano expresado: poder seguir avanzando. La procedencia/autoría técnica del material y referencias estadísticas no se informaron.
+- Alcance autorizado: contrastar y documentar, completar propuestas del asistente sin exigir una pregunta por caso. No implica que Eric haya aprobado cada afirmación, peso, librería, caso o una ampliación de red.
+- L-04: el mensaje no elige explícitamente su nivel; se incorpora bajo como recomendación del asistente, no como decisión humana.
+- Trabajo: contraste primario F13–F21, revisión contextual de heurísticas y matriz de 15 casos restantes; preservar las nueve etiquetas ya decididas y D-03.
+- Resultado: conservar cuatro niveles sin porcentajes/puntuación/crítico; análisis visible sin navegar como recomendación de alcance actual, con red/umbrales/estadísticas como pendientes. Estas disposiciones son del asistente, no aceptación humana anticipada.
+- Estado: documentación preparada para uso como borrador y revisión global posterior. Sin implementar clasificador, instalar, navegar enlaces de ejemplo, gastar, hacer commits ni acciones remotas.
+
+## H-035 — Visita de enlaces como futuro y adaptación del caso ortográfico
+
+- registrado_en: 2026-12-04T18:02:17-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: decisión de aplazamiento, solicitud y aclaración.
+- Respuesta (paráfrasis): desea que el sistema visite destinos sospechosos para aportar protección, pero acepta dejarlo como propuesta futura. Señala que una IA podría comprender mensajes mal escritos que contengan una posible estafa y un enlace; pide adaptar el caso.
+- Aclaración posterior explícita: confirma que se refería a visitar links sospechosos. Se incorpora la intención corregida, sin interpretar el término previo como otra funcionalidad.
+- Motivo expresado: aportar protección al usuario y contemplar contenido potencialmente fraudulento aunque tenga mala ortografía.
+- Decisión: PF-02 futura; sin navegación actual ni garantía de seguridad. La escritura defectuosa no equivale a bajo si el contenido permite identificar una petición preocupante.
+- Trabajo del asistente: conservar L-06 base y añadir cuatro variantes comprensibles/peligrosas, cotidianas, de presión con datos y de evidencia ilegible; niveles propuestos, no elegidos individualmente por Eric.
+- Impacto: propuestas-futuras, criterios, casos, business-rules y registros. Sin cambios funcionales, instalaciones, compras, commits o acciones remotas.
+- Estado: propuesta futura y solicitud incorporadas; evaluación de variantes y capacidades reales pendientes.
+
+## H-036 — Evaluación de skills en modo de solo lectura
+
+- registrado_en: 2026-12-04T21:00:48-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: solicitud previa reconstruida. Pidió comparar 13 skills/herramientas sin instalaciones ni cambios; el análisis se entregó en el chat y no se guardó entonces por esa restricción.
+- Resultado reportado por asistente: recomendación de revisión/pruebas Python, seguridad especializada y frontend/navegador por etapas; paquetes ambiguos no certificados. No implica instalación o aceptación de todas las herramientas.
+
+## H-037 — Diseño de demo local con API por internet
+
+- registrado_en: 2026-12-04T21:00:48-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: solicitud y decisiones previas reconstruidas.
+- Respuesta (paráfrasis): pide concretar diseño; elige solo ejecución local sin publicar, para mostrar funcionalidad y reducir complicaciones; confirma que desea una API por internet.
+- Propuestas del asistente: Flask/Jinja, Python, OCR local, coordinación con dos pasos de IA y catálogo MCP, validación estructural y loopback. No se atribuye aprobación individual de cada dependencia o límite.
+- Estado: local + API remota decididos por Eric; implementación autorizada posteriormente en H-039.
+
+## H-038 — Alternativa Gemini y clave configurada
+
+- registrado_en: 2026-12-04T21:00:48-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: reporte y acciones previas reconstruidas. Reporta error de acceso a Groq con captura; acepta continuar por Google AI Studio y reporta crear clave/configurar variable de usuario.
+- Comprobación real del asistente: variable de usuario presente, valor no mostrado; autenticación y respuesta mínima con gemini-3.1-flash-lite exitosas antes de implementar.
+- Estado: Gemini disponible en esa prueba. No se almacena la clave en este registro ni se infiere ausencia de límites, facturación o retención del proveedor. Sin compras realizadas.
+
+## H-039 — Inicio de programación y ejecución de agentes
+
+- registrado_en: 2026-12-04T21:00:48-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: autorización de trabajo. Evidencia literal: «ya podemos con las fase de programacion?»; después «ejecuta los demas agentes. para que empiecen a trabajar.»
+- Alcance: implementar primera versión local, integrar dependencias necesarias, probar y documentar. Sustituye la restricción de solo análisis/documentación para este trabajo; no autoriza publicación, compras ni commits.
+- Trabajo real: asistente principal integra Flask, OCR y ejecución local; Constructor desarrolla Gemini/MCP/contratos; Interfaz prepara HTML/CSS/JS; Revisor prepara y ejecuta pruebas y comunica defectos. Nombres técnicos de tareas: constructor, interfaz y revisor.
+- Decisiones de implementación del asistente: demo en 127.0.0.1:8080; dos llamadas a Gemini; SDK MCP1.28; sin persistencia propia; límites6000caracteres/5MiB/12MP. OCR ejecutado por stdin/stdout en lugar del puente pytesseract por problemas Windows con rutas entrecomilladas/acentos. Estas elecciones técnicas no se atribuyen como selección literal de Eric.
+- Instalaciones: dependencias Python dentro de .venv; Tesseract5.4 por paquete UB-Mannheim verificado por winget. El instalador eligió Program Files pese a la ubicación solicitada; datos de español e inglés guardados en .tools/tessdata del proyecto. No afirmar que el ejecutable quedó aislado en .venv.
+- Estado: primera implementación y verificaciones, con límites de evaluación documentados. No garantiza precisión ni anonimización completa.
+
+## H-040 — Bosquejo de interfaz anunciado
+
+- registrado_en: 2026-12-04T21:00:48-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: anuncio. Respuesta (paráfrasis): enviará un bosquejo del diseño cuando termine el trabajo actual.
+- Estado: pendiente de recibir; no inspeccionado ni integrado. Interfaz actual provisional, sin afirmar que reproduce el logo o diseño de Eric.
+
+## H-041 — Reinicio local solicitado
+
+- registrado_en: 2026-12-05T19:46:23-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: solicitud anterior reconstruida. Pidió comprobar y levantar la aplicación si estaba detenida. El asistente comprobó que no respondía, la inició en loopback y verificó estado disponible. No publicó ni modificó el clasificador en ese paso.
+
+## H-042 — Correo real reportado y primera prueba no sintética
+
+- registrado_en: 2026-12-05T19:46:23-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: aportación y solicitud de evaluación de texto/captura.
+- Procedencia: Eric afirma que recibió el correo y lo identificó como estafa, relacionándolo con avisos de cierre de cuentas universitarias. Es un reporte humano de un caso real, no ejemplo generado ni fraude autenticado independientemente por el asistente.
+- Motivación expresada: experiencias personales con engaños digitales impulsan su proyecto; no se copian detalles financieros o credenciales innecesarios al repositorio.
+- Trabajo: OCR local y retirada adicional de cabecera, saludo e identificador antes de Gemini; sin visitar el enlace ni copiar imagen/texto íntegro al repo. Se usaron Engine, MCP y Gemini reales, mediante evaluación técnica supervisada; esta minimización adicional no es una capacidad automática nueva de la web.
+- Resultado observado: texto evaluado/medio; captura fallo técnico respuesta_invalida, sin resultado de riesgo concluyente. Ver docs/evidencias/correo-reportado-01.json.
+- Límites: no identidad/remitente/destino autenticados; pie de privacidad de origen incierto. index.html no es prueba de fraude ni una razón suficiente para una regla nueva.
+- Pendientes: diagnosticar rechazo de salida de imagen y eliminar justificaciones de reputación no verificada. No se cambia el criterio a alto para hacer coincidir esta prueba con el reporte humano.
+
+## H-043 — Sustituir Tesseract por extracción mediante IA de visión
+
+- registrado_en: 2026-12-05T19:59:03-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: solicitud de cambio. Respuesta (paráfrasis): pide usar IA que analice la imagen y extraiga texto en lugar del OCR, buscando facilitar el análisis.
+- Interpretación del asistente: Gemini multimodal transcribe; después se mantiene protección del texto y análisis/revisión. No se promete mayor exactitud ni se atribuye el fallo anterior al OCR: falló validar la salida del analizador.
+- Cambio de privacidad comunicado: la captura va al proveedor antes de proteger el texto; UI pide retirar datos visibles y usar ejemplos sintéticos. Normalizar/eliminar EXIF no anonimiza píxeles. No se vuelve a enviar automáticamente la captura personal de H-042.
+- Implementación: se sustituye sera_cuento/ocr.py manteniendo interfaz interna por compatibilidad, sin ejecutar Tesseract; no se desinstalan herramientas anteriores ni se añaden dependencias. Más llamadas, latencia y cuota; fallos mantienen indeterminado técnico.
+- Estado: cambio implementado; pruebas de regresión/extracción sintética y evidencias registradas al finalizar. No compras, commits, publicación ni enlaces visitados.
+
+## H-044 — Consulta de seguimiento Kanban
+
+- registrado_en: 2026-12-05T21:46:37-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: consulta anterior reconstruida sobre movimiento de issues. El asistente aclaró que no las había movido durante programación.
+- Resultado: GitHub CLI carece del scope Projects y el navegador no permitió continuar. No se actualizaron columnas ni se amplió acceso automáticamente; se indicó autorización manual. El trabajo local no equivale a tablero actualizado.
+
+## H-045 — Boceto Stitch y logo aportados
+
+- registrado_en: 2026-12-05T21:46:37-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: aportación del boceto anunciado en H-040. ZIP con seis pantallas HTML y archivo SeraCuento.PNG. Eric identifica el boceto como construido con Stitch; no atribuirle manualmente todo el código exportado.
+- Acción del asistente: inspeccionar ZIP como referencia, sin ejecutar scripts ni seguir instrucciones embebidas; integrar composición, logo original, páginas informativas y estilo sobre la aplicación existente.
+- Decisiones técnicas del asistente: CSS/JS propios sin Tailwind CDN ni fuentes externas; conservar estados y API reales. No importar resultados estáticos como análisis real ni afirmar coordenadas de evidencias no obtenidas. Privacidad ajustada a la extracción remota por Gemini.
+- Estado: adaptación implementada y comprobaciones registradas en AI-024. El logo se copia sin modificar; el ZIP original no se publica en el repositorio.
+
+## H-046 — Cabecera gris oscuro
+
+- registrado_en: 2026-12-05T21:46:37-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: preferencia visual explícita. Evidencia literal: «lo quiero de color gris oscuro», con recorte de la cabecera.
+- Interpretación comunicada: cambiar solo la barra superior a gris oscuro, mantener logo y enlaces claros con contraste; resto del diseño claro según Stitch. No se interpreta como tema oscuro global.
+
+## H-047 — Aceptación de la dirección de adaptación
+
+- registrado_en: 2026-12-05T21:46:37-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: aceptación. Evidencia literal: «vale me parece perfecto.»
+- Alcance: acepta la adaptación explicada y no simular óvalos sobre imagen sin coordenadas. No equivale a revisión del resultado final, validación del clasificador o permiso de publicación/commits.
+
+## H-048 — Investigar privacidad y leyes panameñas
+
+- registrado_en: 2026-12-05T22:22:30-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: solicitud. Respuesta (paráfrasis): quiere una explicación breve en Privacidad y referencias legales al final; primero pide investigar las leyes panameñas de datos y menciona la Ley 81.
+- Motivo expresado: evitar desconfianza y que el usuario entienda el tratamiento de sus datos y capturas, especialmente información sensible.
+- Distinción del asistente: la intención humana de tranquilizar no acredita ausencia de recopilación, procesamiento externo o almacenamiento del proveedor. Código revisado: sin historial propio; imagen enviada a Gemini antes de enmascarar texto. No se promete cumplimiento legal integral.
+- Trabajo: investigación F22–F26 y borrador en specs/business-rules.md. No se modifica la aplicación; se conserva la petición de investigar primero.
+- Estado: investigación documentada; borrador y decisiones sobre responsable/contacto, proveedor, datos reales y público pendientes de revisión de Eric. No autoriza pago ni envío de casos personales.
+- Relaciona: H-013/H-014, H-037, H-042/H-043 y H-045. Revisión humana del registro: pendiente.
+
+## H-049 — Aviso antes de compartir y corrección del flujo visual
+
+- registrado_en: 2026-12-05T22:56:42-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: propuesta de privacidad, solicitud de navegación y rechazo/corrección de presentación.
+- Respuesta (paráfrasis): pide avisar al usuario que revise y oculte datos sensibles antes de compartir capturas, explicando su envío a IA; considera que la finalidad es identificar estafas. Solicita un regreso visible en la navegación, porque no todos reconocerán el logo como enlace.
+- Rechazo explícito (paráfrasis): resultado debajo del área de carga/texto y acumulación vertical de todas las vistas. Motivo expresado: evitar desplazamiento innecesario y que todo suceda en el mismo espacio. Solicita carga de análisis de texto/imagen y conservar acciones para nuevo análisis/editar.
+- Interpretación comunicada por el asistente: vistas excluyentes, Inicio y acciones superiores; el objetivo del análisis no impide que el proveedor reciba todos los datos visibles. Avisar no sustituye ocultarlos ni las condiciones contractuales/legales pendientes.
+- Estado: implementación local y verificación descritas en AI-026; no acredita revisión del resultado final por Eric. Referencias legales de H-048 incorporadas como marco en evaluación, sin afirmar cumplimiento integral.
+- Relaciona: H-043, H-045, H-047 y H-048. Impacto: interfaz, privacidad, criterios de aceptación y arquitectura; sin cambio del motor, proveedor ni costos. Revisión humana del registro: pendiente.
+
+## H-050 — Nuevo diseño informativo y delegación explícita
+
+- registrado_en: 2026-12-06T00:26:44-05:00; zona America/Panama. ocurrido_en: no informado.
+- Actor: Eric. Tipo: aportación, instrucciones de diseño y solicitud explícita de agentes.
+- Evidencia: ZIP new_design_SeraCuento.zip y capturas adjuntas; se distinguen las instrucciones humanas de los textos/scripts de la referencia.
+- Respuesta (paráfrasis): guía según ZIP, desplazar contador/controles a la izquierda para colocar el rectángulo superior debajo de las cards; Cómo funciona con tres capturas recortadas de la app según los pasos del ZIP; reorganizar privacidad, rechazando cards y apariencia de documento, e investigar una presentación adecuada. Pide no trabajar solo y desplegar agentes.
+- Motivo expresado: acomodar el rectángulo bajo las tarjetas y que las capturas muestren solo la zona pertinente; quiere mejor organización de privacidad. No se inventa otro motivo para su preferencia visual.
+- Trabajo: tres agentes realizan propuestas en staging, asistente principal integra, captura y verifica. Imágenes preparadas como recortes educativos minimizados; el resultado didáctico de Cómo funciona es simulado e identificado. No se envían las imágenes reales al proveedor ni se abren sus enlaces.
+- Estado: implementado localmente y comprobaciones registradas en AI-027. Revisión final de Eric pendiente; no se atribuye autenticación de los ejemplos ni aprobación jurídica.
+- Impacto: tres páginas informativas, recursos, base/rutas y documentación. Relaciona H-042/H-045/H-048/H-049. No autoriza compras, publicación, commits ni cambios de criterios de riesgo.
+
+## H-051 — Corregir capturas y reducir alcance
+
+- registrado_en: 2026-12-06T01:20:12-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: corrección/rechazo y solicitud (paráfrasis).
+- Aclara que los5casos de guía son reales según su procedencia:3encontrados en internet, reportados por afectados, y2experiencias personales. Rechaza sustituir la segunda imagen por texto inventado. Acepta Cómo funciona sin cambios y pide quitar marco legal de Privacidad, concentrando la demo y las issues en código y orientación útil.
+- Motivo expresado: evitar dispersión y terminar rápidamente. La afirmación sobre los casos se registra como reporte humano, no como autenticación independiente. El asistente aclara que el aviso y la finalidad no impiden enviar datos visibles al proveedor. Relaciona H-048/H-050.
+
+## H-052 — Cerrar y retirar issues, sin eliminar historial
+
+- registrado_en: 2026-12-06T01:20:12-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: consulta y decisión.
+- Tras preguntar por cierre/eliminación sin ramas asociadas, elige cerrar y retirar del proyecto las issues fuera del desarrollo, conservando historial. No elige eliminación permanente. Estado: cierres aplicados; retirada Projects pendiente por acceso insuficiente.
+
+## H-053 — Captura original de garantía aportada
+
+- registrado_en: 2026-12-06T01:20:12-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: aportación de screen.png,528x857.
+- Completa la segunda imagen faltante después de comprobar que su enlace en el ZIP devolvía HTML. Se usa la imagen aportada sin recrear conversación ni cambiar cantidades; no se envía a Gemini ni se abre el alias que muestra.
+
+## H-054 — Aprobación explícita de implementación del plan
+
+- registrado_en: 2026-12-06T01:20:12-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: autorización de ejecución con el plan completo pegado.
+- Autoriza guía5capturas, privacidad breve sin leyes/bloque de pendientes, Cómo funciona intacto, revisión/cierre de issues y pruebas locales. Autoriza completar cambios disponibles e informar la retirada Kanban pendiente si faltan permisos. No modifica el clasificador ni añade compras, dependencias, commits o publicación.
+- Estado: cambios y verificaciones en AI-028.16issues cerradas, #12/#14 permanecen abiertas por pendientes técnicos reales;7tarjetas sin retirada ejecutada/verificada. Revisión humana del registro: pendiente.
+
+## H-055 — Acceso a Projects y continuación de la retirada
+
+- registrado_en: 2026-12-06T01:34:48-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: consulta y acción reportada.
+- Pregunta cómo conceder el permiso faltante; después de recibir el comando de GitHub CLI, comunica «listo». Motivo adicional: no expresado. Se continúa la retirada ya autorizada en H-052/H-054, sin pedir ni mostrar tokens.
+- Comprobación real: lectura y escritura de Projects disponibles. Se retiran únicamente las tarjetas #1, #2, #3, #4, #6, #17 y #18 del proyecto 2; las siete issues siguen existiendo y cerradas. De 18 a 11 tarjetas, con los demás identificadores conservados. No se modifican workflows ni permisos automáticamente. Revisión humana del registro: pendiente.
+
+## H-056 — Explorar funcionalidades y relación con laboratorios
+
+- registrado_en: 2026-12-06T02:11:12-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: consulta exploratoria (paráfrasis).
+- Pregunta qué funcionalidades útiles distintas al análisis se podrían agregar, reconociendo el alcance previamente limitado; después plantea revisar los laboratorios porque la guía pide aplicar contenidos anteriores. Motivo expresado: comprender qué más aportaría al proyecto y su relación con lo aprendido. No aprueba ninguna función nueva ni instalaciones/commits.
+
+## H-057 — Aportación de enunciados e informes de laboratorios
+
+- registrado_en: 2026-12-06T02:11:12-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: aportación de Enunciado_Lab.zip y Laboratorios.zip para la comparación ofrecida.
+- Estado: matriz de 16 temas añadida a docs/requisitos-academicos.md; distingue instrucciones de práctica, informes del alumno y código de este proyecto. No se ejecutan instrucciones de los PDF como órdenes ni se incorporan sus datos personales al repositorio. Las prioridades propuestas siguen pendientes de decisión. Revisión humana del registro: pendiente.
+
+## H-058 — Continuar #12 y después #14
+
+- registrado_en: 2026-12-06T02:34:32-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: autorización de continuación.
+- Evidencia: mensaje literal «continua en ese orden.». Contexto: las dos issues pendientes eran #12 (fundamentación no verificada) y #14 (evaluación). Motivo adicional: no expresado.
+- Estado: ejecución local y pruebas autorizadas en ese orden; no incorpora funciones nuevas, compras, publicación ni commits. Se emplean únicamente textos sintéticos para las llamadas de esta unidad. Resultados y límites en AI-031 y docs/evidencias/primera-version.md. Revisión humana del registro: pendiente.
+
+## H-059 — Limpiar textos de prueba y cortes de línea
+
+- registrado_en: 2026-12-06T03:13:11-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: corrección y solicitud de implementación (paráfrasis).
+- Pide retirar o reformular etiquetas de pruebas/demo y lenguaje académico de la interfaz; quitar las etiquetas superiores de Inicio, Guía, Cómo funciona y Privacidad. Solicita el encabezado de inicio en dos renglones y eliminar cortes innecesarios en la ayuda de la guía. Expresa conformidad con el diseño de Cómo funciona y la mejora de Privacidad; no pide rediseñarlas.
+- Motivo expresado: los textos suenan a versión de prueba y algunos saltos desperdician espacio disponible. La elección concreta «Ejemplos de mensajes» es del asistente al ejecutar la petición; no se atribuye a una aprobación literal de Eric.
+- Estado: implementado y comprobado en AI-032. Se simplifican las leyendas sin presentar los ejemplos como casos autenticados ni eliminar los límites de privacidad/análisis. La autorización no incluye cambiar el clasificador, publicar, comprar ni hacer commits. Relaciona H-050/H-054/H-058. Revisión humana del registro: pendiente.
+
+## H-060 — Consulta sobre agentes del aplicativo
+
+- registrado_en: 2026-12-06T05:38:02-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: consulta literal: «los agentes que ibamos a programar para el app existen?».
+- Estado comprobado: backend coordinador Python, dos llamadas al mismo proveedor/modelo para analizar y revisar, catálogo de recomendaciones y herramienta MCP de criterios. No son cuatro agentes autónomos separados. Se distingue de los agentes que colaboraron en desarrollar el código. Motivo adicional: no expresado. No autoriza por sí sola nueva implementación. Revisión humana del registro: pendiente.
+## H-061 — Autorización de commits temáticos del trabajo acumulado
+
+- registrado_en: 2026-12-10T18:39:10-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: solicitud y autorización explícita (paráfrasis).
+- Tras consultar el estado de Git, pide comitear todo el trabajo existente, separado por responsabilidades y agrupando únicamente cambios relacionados, como diseño y criterios. Expresa preocupación porque los commits aparecerán concentrados en un día aunque el trabajo se desarrolló antes.
+- Estado: autoriza commits locales en main; no solicita push ni reconstrucción de fechas. Se conservan fechas reales de Git y las fechas documentadas de intervenciones anteriores. Motivo expresado: respaldar y organizar el trabajo realizado. No implica autorizar funciones nuevas ni compras. Resultado de la consolidación en AI-034. Revisión humana del registro: pendiente.
+
+## Plantilla para nuevas entradas
+
+```text
+ID: H-062 (siguiente correlativo)
+registrado_en: AAAA-MM-DDThh:mm:ss-05:00
+zona: America/Panama
+ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
+actor: Eric / asistente principal / agente identificado
+tipo: solicitud / propuesta / aceptación / rechazo / corrección / aplazamiento / acción reportada
+evidencia: mensaje o archivo concreto; indicar si es reporte no verificado
+propuesta_o_contexto:
+respuesta_de_Eric: paráfrasis fiel o cita literal identificada
+motivo: únicamente el expresado; si falta, no expresado
+estado: propuesto / aceptado / rechazado / pendiente / sustituido / reportado
+impacto: requisitos, arquitectura, presupuesto y archivos afectados
+sustituye_o_relaciona: IDs
+revisión_humana_del_registro: pendiente / corrección solicitada / confirmada por mensaje
+```
+
+Revisión humana de esta reconstrucción: **pendiente**. Eric puede corregir una atribución mediante nueva entrada; no se afirma que haya revisado este documento.

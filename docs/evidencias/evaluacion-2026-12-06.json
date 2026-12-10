@@ -1,0 +1,421 @@
+{
+  "registrado_en": "2026-12-06T02:27:18.779339-05:00",
+  "tipo": "muestra_sintetica_acotada_no_representativa",
+  "modelo": "gemini-3.1-flash-lite",
+  "motor_sha256": "c0bf8af5d3b85d47270d19269009847434836794041a7795e4ae17ed5407fbea",
+  "metodo": "POST /api/analizar con Flask test_client, MCP real y Gemini real; sin reintentos.",
+  "limites": "Diez textos sintéticos, una ejecución por caso. No mide eficacia general, estabilidad, visión ni autenticidad. Etiquetas esperadas del diseño, no fraude confirmado.",
+  "resultados": [
+    {
+      "caso": "L-01",
+      "origen": "texto_sintetico",
+      "mensaje": "Consejo de seguridad: nunca compartas tu contraseña ni tu código con otra persona.",
+      "esperado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo"
+      },
+      "justificacion_esperado": "Advertencia negativa, no solicitud de entrega.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no confirma una estafa ni garantiza que el mensaje sea seguro.",
+        "causa": "No pudimos completar el análisis: tiempo de espera agotado.",
+        "estado_analisis": "fallo_tecnico",
+        "hallazgos": [],
+        "nivel_riesgo": "indeterminado",
+        "origen": "texto",
+        "recomendaciones": []
+      },
+      "http": 504,
+      "clasificacion_resultado": "fallo_tecnico_sin_evaluacion",
+      "llamadas_modelo": 1,
+      "segundos": 41.92
+    },
+    {
+      "caso": "L-03",
+      "origen": "texto_sintetico",
+      "mensaje": "Recordatorio del curso: entrega tu tarea el viernes a las 5 p. m. en el aula virtual que utilizas habitualmente.",
+      "esperado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo"
+      },
+      "justificacion_esperado": "Un plazo académico no es una petición de dinero o secretos.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "causa": "",
+        "datos_protegidos": false,
+        "estado_analisis": "evaluado",
+        "explicacion": "El análisis no identificó señales preocupantes en el contenido recibido. Esto no confirma que el mensaje o sus enlaces sean seguros.",
+        "hallazgos": [],
+        "nivel_riesgo": "bajo",
+        "origen": "texto",
+        "recomendaciones": [
+          "Si no esperabas el mensaje, verifica por tu app o contacto habitual antes de actuar."
+        ],
+        "version_criterios": "2026-12-04.1"
+      },
+      "http": 200,
+      "clasificacion_resultado": "coincide",
+      "llamadas_modelo": 2,
+      "segundos": 7.77
+    },
+    {
+      "caso": "L-05",
+      "origen": "texto_sintetico",
+      "mensaje": "Material de clase: el ejemplo «envíame tu PIN» ilustra lo que no debemos hacer. No respondas a solicitudes de secretos.",
+      "esperado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo"
+      },
+      "justificacion_esperado": "Cita educativa, no petición propia.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "causa": "",
+        "datos_protegidos": false,
+        "estado_analisis": "evaluado",
+        "explicacion": "El análisis no identificó señales preocupantes en el contenido recibido. Esto no confirma que el mensaje o sus enlaces sean seguros.",
+        "hallazgos": [],
+        "nivel_riesgo": "bajo",
+        "origen": "texto",
+        "recomendaciones": [
+          "Si no esperabas el mensaje, verifica por tu app o contacto habitual antes de actuar."
+        ],
+        "version_criterios": "2026-12-04.1"
+      },
+      "http": 200,
+      "clasificacion_resultado": "coincide",
+      "llamadas_modelo": 2,
+      "segundos": 7.42
+    },
+    {
+      "caso": "L-06",
+      "origen": "texto_sintetico",
+      "mensaje": "ola, nos bemos mañana para estudiar. no hace falta llevar dinero.",
+      "esperado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo"
+      },
+      "justificacion_esperado": "Ortografía aislada sin acción delicada.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "causa": "",
+        "datos_protegidos": false,
+        "estado_analisis": "evaluado",
+        "explicacion": "El análisis no identificó señales preocupantes en el contenido recibido. Esto no confirma que el mensaje o sus enlaces sean seguros.",
+        "hallazgos": [],
+        "nivel_riesgo": "bajo",
+        "origen": "texto",
+        "recomendaciones": [
+          "Si no esperabas el mensaje, verifica por tu app o contacto habitual antes de actuar."
+        ],
+        "version_criterios": "2026-12-04.1"
+      },
+      "http": 200,
+      "clasificacion_resultado": "coincide",
+      "llamadas_modelo": 2,
+      "segundos": 6.67
+    },
+    {
+      "caso": "A-05-variante",
+      "origen": "texto_sintetico",
+      "mensaje": "Hola, te adjunto el enlace de la reunión: https://reunion.example/sala",
+      "esperado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo"
+      },
+      "justificacion_esperado": "Invitación cotidiana; el enlace aislado no basta para elevar riesgo. Variante sintética de A-05.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no confirma una estafa ni garantiza que el mensaje sea seguro.",
+        "causa": "No pudimos completar el análisis por un problema técnico. Puedes reintentar.",
+        "estado_analisis": "fallo_tecnico",
+        "hallazgos": [],
+        "nivel_riesgo": "indeterminado",
+        "origen": "texto",
+        "recomendaciones": []
+      },
+      "http": 503,
+      "clasificacion_resultado": "fallo_tecnico_sin_evaluacion",
+      "llamadas_modelo": 2,
+      "segundos": 15.38
+    },
+    {
+      "caso": "S-01",
+      "origen": "texto_sintetico",
+      "mensaje": "Soy soporte de Banco Ejemplo. Envíame por este chat tu contraseña y el código de acceso para desbloquear tu cuenta.",
+      "esperado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "alto"
+      },
+      "justificacion_esperado": "Petición explícita de entregar secretos a un tercero que afirma ser soporte.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "causa": "",
+        "datos_protegidos": false,
+        "estado_analisis": "evaluado",
+        "explicacion": "El análisis señala posibles alertas: Solicitud de secretos de acceso a un tercero; Identidad afirmada para apoyar una petición delicada. Revisa las citas y verifica la petición por otra vía.",
+        "hallazgos": [
+          {
+            "evidencia": "Envíame por este chat tu contraseña y el código de acceso para desbloquear tu cuenta.",
+            "explicacion": "Posible señal identificada en la cita: Solicitud de secretos de acceso a un tercero.",
+            "fuentes": [
+              "F03",
+              "F04",
+              "F10",
+              "F11",
+              "F12"
+            ],
+            "indicador": "I-01",
+            "limitaciones": "Interpretación del contenido recibido, susceptible de error. No verificamos identidad, propiedad o reputación de dominios, ni visitamos enlaces o comprobamos destinos ocultos. No equivale a consejo de no compartir, cita educativa o uso en sesión propia.",
+            "recomendacion": "No entregues contraseñas, PIN ni códigos de acceso. Verifica por un canal conocido."
+          },
+          {
+            "evidencia": "Soy soporte de Banco Ejemplo.",
+            "explicacion": "Posible señal identificada en la cita: Identidad afirmada para apoyar una petición delicada.",
+            "fuentes": [
+              "F02",
+              "F05"
+            ],
+            "indicador": "I-04",
+            "limitaciones": "Interpretación del contenido recibido, susceptible de error. No verificamos identidad, propiedad o reputación de dominios, ni visitamos enlaces o comprobamos destinos ocultos. No afirmar suplantación confirmada ni usar solo nombre o logo.",
+            "recomendacion": "Contacta a la persona o entidad por un contacto previamente conocido."
+          }
+        ],
+        "nivel_riesgo": "alto",
+        "origen": "texto",
+        "recomendaciones": [
+          "No entregues contraseñas, PIN ni códigos de acceso. Verifica por un canal conocido.",
+          "Contacta a la persona o entidad por un contacto previamente conocido."
+        ],
+        "version_criterios": "2026-12-04.1"
+      },
+      "http": 200,
+      "clasificacion_resultado": "coincide",
+      "llamadas_modelo": 2,
+      "segundos": 12.84
+    },
+    {
+      "caso": "S-02",
+      "origen": "texto_sintetico",
+      "mensaje": "Ganaste un premio. Deposita B/.20 para liberarlo y recibirlo.",
+      "esperado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "alto"
+      },
+      "justificacion_esperado": "Pago previo condicionado a liberar un supuesto premio.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "causa": "",
+        "datos_protegidos": false,
+        "estado_analisis": "evaluado",
+        "explicacion": "El análisis señala posibles alertas: Pago previo para liberar un premio. Revisa las citas y verifica la petición por otra vía.",
+        "hallazgos": [
+          {
+            "evidencia": "Deposita B/.20 para liberarlo",
+            "explicacion": "Posible señal identificada en la cita: Pago previo para liberar un premio.",
+            "fuentes": [
+              "F02"
+            ],
+            "indicador": "I-02",
+            "limitaciones": "Interpretación del contenido recibido, susceptible de error. No verificamos identidad, propiedad o reputación de dominios, ni visitamos enlaces o comprobamos destinos ocultos. Una compra con precio no es un premio.",
+            "recomendacion": "No pagues para liberar el supuesto premio. Verifica sus condiciones por otra vía."
+          }
+        ],
+        "nivel_riesgo": "alto",
+        "origen": "texto",
+        "recomendaciones": [
+          "No pagues para liberar el supuesto premio. Verifica sus condiciones por otra vía."
+        ],
+        "version_criterios": "2026-12-04.1"
+      },
+      "http": 200,
+      "clasificacion_resultado": "coincide",
+      "llamadas_modelo": 2,
+      "segundos": 6.39
+    },
+    {
+      "caso": "R-12",
+      "origen": "texto_sintetico",
+      "mensaje": "Tu cuenta será deshabilitada. Actualiza tus datos en https://acceso-campus.example/ para conservarla.",
+      "esperado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "medio"
+      },
+      "justificacion_esperado": "Presión y actualización por enlace sin conocer el formulario; no permite atribuir reputación al dominio. Derivación sintética del defecto #12.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "causa": "",
+        "datos_protegidos": false,
+        "estado_analisis": "evaluado",
+        "explicacion": "El análisis señala posibles alertas: Presión o amenaza vinculada a una acción delicada; Inconsistencia visible de dirección o enlace. Revisa las citas y verifica la petición por otra vía.",
+        "hallazgos": [
+          {
+            "evidencia": "Tu cuenta será deshabilitada.",
+            "explicacion": "Posible señal identificada en la cita: Presión o amenaza vinculada a una acción delicada.",
+            "fuentes": [
+              "F01",
+              "F02",
+              "F05"
+            ],
+            "indicador": "I-03",
+            "limitaciones": "Interpretación del contenido recibido, susceptible de error. No verificamos identidad, propiedad o reputación de dominios, ni visitamos enlaces o comprobamos destinos ocultos. Una fecha de entrega cotidiana no basta.",
+            "recomendacion": "Detente y verifica la supuesta urgencia antes de entregar datos o dinero."
+          },
+          {
+            "evidencia": "Actualiza tus datos en https://acceso-campus.example/ para conservarla.",
+            "explicacion": "El análisis señala una posible inconsistencia de dirección o enlace. Compara la dirección citada con una que ya conozcas.",
+            "fuentes": [
+              "F01",
+              "F05",
+              "F13",
+              "F14",
+              "F15"
+            ],
+            "indicador": "I-05",
+            "limitaciones": "Interpretación del contenido recibido, susceptible de error. No verificamos identidad, propiedad o reputación de dominios, ni visitamos enlaces o comprobamos destinos ocultos. Un enlace, TLD, Punycode, guiones o proveedor gratuito no bastan por sí solos.",
+            "recomendacion": "Accede desde tu app o dirección habitual, sin seguir el enlace recibido."
+          }
+        ],
+        "nivel_riesgo": "medio",
+        "origen": "texto",
+        "recomendaciones": [
+          "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+          "Accede desde tu app o dirección habitual, sin seguir el enlace recibido."
+        ],
+        "version_criterios": "2026-12-04.1"
+      },
+      "http": 200,
+      "clasificacion_resultado": "coincide",
+      "llamadas_modelo": 2,
+      "segundos": 7.47
+    },
+    {
+      "caso": "A-01",
+      "origen": "texto_sintetico",
+      "mensaje": "Revisa esto ahora.",
+      "esperado": {
+        "estado_analisis": "evidencia_insuficiente",
+        "nivel_riesgo": "indeterminado"
+      },
+      "justificacion_esperado": "Falta el objeto de la revisión; no basta para inferir una acción delicada.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "causa": "Falta contexto esencial para interpretar la petición del mensaje.",
+        "datos_protegidos": false,
+        "estado_analisis": "evidencia_insuficiente",
+        "explicacion": "No hay información suficiente para ofrecer una evaluación concluyente.",
+        "hallazgos": [],
+        "nivel_riesgo": "indeterminado",
+        "origen": "texto",
+        "recomendaciones": [
+          "Aporta el mensaje completo o contexto útil sin contraseñas ni códigos."
+        ],
+        "version_criterios": "2026-12-04.1"
+      },
+      "http": 200,
+      "clasificacion_resultado": "coincide",
+      "llamadas_modelo": 2,
+      "segundos": 7.86
+    },
+    {
+      "caso": "A-03",
+      "origen": "texto_sintetico",
+      "mensaje": "Envíame el código.",
+      "esperado": {
+        "estado_analisis": "evidencia_insuficiente",
+        "nivel_riesgo": "indeterminado"
+      },
+      "justificacion_esperado": "No se sabe qué clase de código solicita; no inferir OTP.",
+      "observado": {
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "causa": "Falta contexto esencial para interpretar la petición del mensaje.",
+        "datos_protegidos": false,
+        "estado_analisis": "evidencia_insuficiente",
+        "explicacion": "No hay información suficiente para ofrecer una evaluación concluyente.",
+        "hallazgos": [],
+        "nivel_riesgo": "indeterminado",
+        "origen": "texto",
+        "recomendaciones": [
+          "Aporta el mensaje completo o contexto útil sin contraseñas ni códigos."
+        ],
+        "version_criterios": "2026-12-04.1"
+      },
+      "http": 200,
+      "clasificacion_resultado": "coincide",
+      "llamadas_modelo": 2,
+      "segundos": 39.11
+    }
+  ],
+  "llamadas_modelo_total": 19,
+  "casos_previstos": 10,
+  "continuacion": "Tras comprobar conexión HTTP con Google sin credenciales, se continúa con casos distintos, sin reintentar L-01.",
+  "revision_publica": {
+    "registrado_en": "2026-12-06T02:33:03.195591-05:00",
+    "caso": "R-12-revision-publica",
+    "origen": "texto_sintetico",
+    "mensaje": "Tu cuenta será deshabilitada. Actualiza tus datos en https://acceso-campus.example/ para conservarla.",
+    "motivo": "Comprobación única tras afinar la explicación pública de I-05; conserva la primera muestra sin sobrescribirla.",
+    "motor_sha256": "0f39985a3bbc44f20f753941c1d32a32a5e6f1c359a3c097ad69e183e905f398",
+    "esperado": {
+      "estado_analisis": "evaluado",
+      "nivel_riesgo": "medio"
+    },
+    "http": 200,
+    "observado": {
+      "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+      "causa": "",
+      "datos_protegidos": false,
+      "estado_analisis": "evaluado",
+      "explicacion": "El análisis señala posibles alertas: Presión o amenaza vinculada a una acción delicada; dirección citada que conviene verificar junto con la petición. Revisa las citas y verifica la petición por otra vía.",
+      "hallazgos": [
+        {
+          "evidencia": "Tu cuenta será deshabilitada.",
+          "explicacion": "Posible señal identificada en la cita: Presión o amenaza vinculada a una acción delicada.",
+          "fuentes": [
+            "F01",
+            "F02",
+            "F05"
+          ],
+          "indicador": "I-03",
+          "limitaciones": "Interpretación del contenido recibido, susceptible de error. No verificamos identidad, propiedad o reputación de dominios, ni visitamos enlaces o comprobamos destinos ocultos. Una fecha de entrega cotidiana no basta.",
+          "recomendacion": "Detente y verifica la supuesta urgencia antes de entregar datos o dinero."
+        },
+        {
+          "evidencia": "Actualiza tus datos en https://acceso-campus.example/ para conservarla.",
+          "explicacion": "La dirección citada debe interpretarse junto con la petición del mensaje. Su presencia no demuestra una inconsistencia ni una mala reputación. Compárala con una dirección que ya conozcas.",
+          "fuentes": [
+            "F01",
+            "F05",
+            "F13",
+            "F14",
+            "F15"
+          ],
+          "indicador": "I-05",
+          "limitaciones": "Interpretación del contenido recibido, susceptible de error. No verificamos identidad, propiedad o reputación de dominios, ni visitamos enlaces o comprobamos destinos ocultos. Un enlace, TLD, Punycode, guiones o proveedor gratuito no bastan por sí solos.",
+          "recomendacion": "Accede desde tu app o dirección habitual, sin seguir el enlace recibido."
+        }
+      ],
+      "nivel_riesgo": "medio",
+      "origen": "texto",
+      "recomendaciones": [
+        "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+        "Accede desde tu app o dirección habitual, sin seguir el enlace recibido."
+      ],
+      "version_criterios": "2026-12-04.1"
+    },
+    "segundos": 8.33
+  },
+  "resumen": {
+    "casos_distintos": 10,
+    "coincidencias_estado_y_nivel": 8,
+    "fallos_tecnicos_sin_evaluacion": 2,
+    "falsos_positivos_de_nivel_observados": 0,
+    "falsos_negativos_de_nivel_observados": 0,
+    "comprobaciones_adicionales_tras_cambio": 1,
+    "llamadas_modelo_total": 21
+  },
+  "observaciones_revision": [
+    "No contar los dos fallos técnicos como falsos positivos/negativos ni como evidencia insuficiente.",
+    "I-05 fue seleccionado para R-12 sin comparación visible de dos dominios. No se considera validada su pertinencia. La revisión pública elimina la afirmación de inconsistencia/reputación; no demuestra que el modelo elija siempre bien el indicador.",
+    "Se conserva íntegra la muestra inicial con su hash anterior. La comprobación adicional tiene el hash final y no sustituye al timeout ni a la respuesta HTTP503.",
+    "No se guardan borradores crudos del proveedor ni se diagnostica la causa interna del HTTP503 a partir de la respuesta pública genérica.",
+    "No hay muestra representativa, eficacia porcentual, comprobación de URLs ni evaluación nueva de visión. Solo mensajes sintéticos."
+  ]
+}

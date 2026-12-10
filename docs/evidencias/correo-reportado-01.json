@@ -1,0 +1,61 @@
+{
+  "registrado_en": "2026-12-05T19:45:37.473448-05:00",
+  "procedencia": "Mensaje y captura aportados por Eric como correo real recibido; reporte no autenticado independientemente. No sintético.",
+  "privacidad": "Cabecera, saludo personal y caso retirados localmente. No se copió imagen ni texto original al repositorio. Solo se envió cuerpo minimizado a Gemini.",
+  "modelo": "gemini-3.1-flash-lite",
+  "version_criterios": "2026-12-04.1",
+  "limites": "No se visitó enlace, verificó identidad, obtuvo cabecera original ni confirmó procedencia del pie de página. Una ejecución por modalidad.",
+  "resultados": [
+    {
+      "entrada": "texto",
+      "segundos": 13.64,
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "medio",
+        "causa": "El mensaje emplea tácticas de presión mediante amenazas de cancelación de servicio para inducir al usuario a acceder a un enlace externo no verificado.",
+        "explicacion": "El remitente se presenta como soporte técnico sin identidad comprobada y solicita una acción inmediata bajo la amenaza de deshabilitar el servicio, lo cual es una técnica utilizada para dirigir a los usuarios a sitios externos donde se podrían solicitar datos personales.",
+        "hallazgos": [
+          {
+            "indicador": "I-03",
+            "evidencia": "Aviso: si ignora este mensaje, su correo electrónico se cancelará sin su consentimiento.",
+            "explicacion": "Se utiliza una amenaza de pérdida de servicio para generar urgencia y forzar al usuario a realizar una acción inmediata.",
+            "limitaciones": "La urgencia es una táctica de persuasión, pero no confirma por sí misma la intención maliciosa del emisor.",
+            "recomendacion": "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+            "fuentes": [
+              "F01",
+              "F02",
+              "F05"
+            ]
+          },
+          {
+            "indicador": "I-05",
+            "evidencia": "Verificar: https://validatpanautp.gt.tc/",
+            "explicacion": "El enlace proporcionado dirige a un dominio externo que no corresponde a una plataforma de servicios de correo electrónico estándar o reconocida.",
+            "limitaciones": "El análisis se limita a la observación del enlace; no se ha verificado el destino real ni el contenido del sitio web.",
+            "recomendacion": "Accede desde tu app o dirección habitual, sin seguir el enlace recibido.",
+            "fuentes": [
+              "F01",
+              "F05",
+              "F13",
+              "F14",
+              "F15"
+            ]
+          }
+        ],
+        "recomendaciones": [
+          "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+          "Accede desde tu app o dirección habitual, sin seguir el enlace recibido."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-04.1"
+      }
+    },
+    {
+      "entrada": "imagen",
+      "segundos": 5.95,
+      "fallo_tecnico": "respuesta_invalida"
+    }
+  ]
+}
