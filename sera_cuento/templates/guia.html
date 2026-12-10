@@ -1,0 +1,110 @@
+{% extends "info_base.html" %}
+{% set title = "Guía contra estafas" %}
+{% set active_page = "guia" %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='guia.css') }}">{% endblock %}
+{% block page_content %}
+{% set examples = [
+  {
+    'category': 'Premios inesperados',
+    'title': 'Un premio que necesita que actúes ahora',
+    'body': 'Un aviso puede usar el nombre o el logo de una empresa conocida y ofrecer un regalo para conseguir que respondas sin comprobar sus condiciones.',
+    'signals': ['Te anuncia un premio sin explicar de forma comprobable cómo participaste.', 'Presiona para responder rápido o entregar información antes de verificar.'],
+    'advice': 'No entregues claves ni pagues para liberar un supuesto premio. Comprueba la promoción por una vía conocida e independiente del aviso.',
+    'limit': 'Un logo o una captura no demuestran quién envió el aviso ni si existe una promoción real.',
+    'image': 'premio',
+    'alt': 'Captura aportada de un aviso de premio con una recompensa y una petición de actuar rápido.'
+  },
+  {
+    'category': 'Pagos previos',
+    'title': 'Pagar una “garantía” para recibir dinero',
+    'body': 'Una solicitud puede mostrar ganancias o un beneficio acumulado y exigir un pago previo para permitir su retiro. Revisa la relación entre lo prometido y lo que te piden hacer.',
+    'signals': ['El pago se presenta como condición para liberar el supuesto beneficio.', 'Te pide transferir antes de poder comprobar la obligación o quién recibirá el dinero.'],
+    'advice': 'Pausa la transferencia y verifica las condiciones por una vía independiente. No pagues para liberar un supuesto premio.',
+    'limit': 'Una compra acordada o una comisión legítima no se convierten automáticamente en fraude. Importan el motivo, las condiciones y el contexto.',
+    'image': 'garantia',
+    'alt': 'Captura aportada de una conversación que condiciona el retiro de un supuesto beneficio a un pago inicial.'
+  },
+  {
+    'category': 'Ofertas de trabajo',
+    'title': 'Una oferta atractiva de un contacto no verificado',
+    'body': 'Alguien puede presentarse como representante de una empresa y ofrecer ingresos elevados por tareas sencillas. La identidad afirmada y las condiciones necesitan comprobarse.',
+    'signals': ['Promete ingresos elevados sin explicar de manera verificable el puesto o el trabajo.', 'Invoca una marca conocida para que confíes en un contacto que todavía no has verificado.'],
+    'advice': 'Busca la vacante en el sitio oficial de la empresa por tu cuenta. No entregues documentos, dinero ni claves al contacto antes de verificar la oferta.',
+    'limit': 'Un número desconocido o un prefijo extranjero, por sí solos, no demuestran una estafa.',
+    'image': 'empleo',
+    'alt': 'Captura aportada de una oferta de trabajo que afirma representar a una empresa y ofrece ingresos diarios.'
+  },
+  {
+    'category': 'Avisos institucionales',
+    'title': 'Un supuesto soporte que amenaza con bloquear tu correo',
+    'body': 'Un mensaje puede aparentar venir del área de tecnología o administración y pedirte una verificación urgente. Mira qué solicita y cómo exige que lo hagas.',
+    'signals': ['Relaciona una amenaza de desactivar tu cuenta con una acción inmediata.', 'Te dirige a un acceso que no puedes confirmar a partir de la captura.'],
+    'advice': 'Consulta a la mesa de ayuda por un canal que ya conozcas. Entra a tu correo desde tu acceso habitual y no envíes tu contraseña o códigos a otra persona.',
+    'limit': 'No confirmamos el remitente ni el destino oculto de un enlace. Una extensión de dominio o una ruta como index.html no prueban fraude.',
+    'image': 'correo',
+    'alt': 'Captura aportada de un correo que solicita verificar una cuenta y anuncia su posible desactivación.'
+  },
+  {
+    'category': 'Inversiones y criptomonedas',
+    'title': 'La promesa de multiplicar dinero en minutos',
+    'body': 'Una publicación puede usar testimonios y cifras llamativas para invitarte a invertir o contactar a un supuesto asesor. Un testimonio no permite comprobar las ganancias anunciadas.',
+    'signals': ['Promete ganancias extraordinarias en muy poco tiempo o las presenta como garantizadas.', 'Te pide continuar por un contacto personal para entregar dinero o información.'],
+    'advice': 'No transfieras basándote en el testimonio. Investiga la entidad, las condiciones y los riesgos por fuentes independientes antes de considerar una inversión.',
+    'limit': 'Mencionar criptomonedas o escribir por mensaje directo no demuestra una estafa. La captura no acredita resultados de inversión.',
+    'image': 'inversion',
+    'alt': 'Captura aportada de una publicación sobre una inversión que promete multiplicar dinero rápidamente.'
+  }
+] %}
+<div class="guide-page">
+  <section class="guide-intro" aria-labelledby="guide-title">
+
+    <h1 id="guide-title">Guía contra estafas</h1>
+    <p>Aprende a reconocer señales que conviene revisar en correos y chats antes de responder, abrir un enlace o enviar dinero.</p>
+  </section>
+  <section id="guide-carousel" class="guide-carousel" role="region" aria-roledescription="carrusel" aria-label="Situaciones y señales para revisar">
+    <div class="guide-stack">
+      {% for example in examples %}
+      <article id="guide-slide-{{ loop.index0 }}" class="guide-card" data-guide-slide data-guide-title="{{ example.title }}" role="group" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ examples|length }}: {{ example.category }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="guide-copy">
+          <div class="guide-category"><span class="guide-category-icon" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><span>{{ example.category }}</span></div>
+          <h2>{{ example.title }}</h2>
+          <p class="guide-description">{{ example.body }}</p>
+          <ul class="guide-signals" aria-label="Qué conviene observar">
+            {% for signal in example.signals %}<li><span class="guide-signal-number" aria-hidden="true">{{ loop.index }}</span><span>{{ signal }}</span></li>{% endfor %}
+          </ul>
+          <div class="guide-advice"><span aria-hidden="true">→</span><p>{{ example.advice }}</p></div>
+          <p class="guide-limit"><strong>Ten presente:</strong> {{ example.limit }}</p>
+        </div>
+        <figure class="guide-figure">
+          <img src="{{ url_for('static', filename='guide/' ~ example.image ~ '.png') }}" alt="{{ example.alt }}"{% if not loop.first %} loading="lazy"{% endif %} decoding="async">
+          {% if example.image in ['empleo', 'correo'] %}
+          <figcaption>Captura de un mensaje recibido por Eric, compartida con su autorización.</figcaption>
+          {% else %}
+          <figcaption>Captura encontrada en internet y compartida por Eric.</figcaption>
+          {% endif %}
+        </figure>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="guide-bottom">
+      <div class="guide-controls" aria-label="Cambiar de ejemplo" hidden>
+        <button id="guide-prev" class="guide-control-button" type="button" aria-controls="guide-carousel" disabled><span aria-hidden="true">←</span> Anterior</button>
+        <div class="guide-dots" role="group" aria-label="Elegir un ejemplo">
+          {% for example in examples %}<button class="guide-dot" type="button" data-guide-target="{{ loop.index0 }}" aria-label="Ver ejemplo {{ loop.index }}: {{ example.category }}" aria-controls="guide-slide-{{ loop.index0 }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+        </div>
+        <span id="guide-counter" class="guide-counter" aria-hidden="true">1 / {{ examples|length }}</span>
+        <button id="guide-next" class="guide-control-button guide-control-next" type="button" aria-controls="guide-carousel">Siguiente <span aria-hidden="true">→</span></button>
+      </div>
+      <aside class="guide-help" aria-label="Revisar un mensaje">
+        <span class="guide-help-icon" aria-hidden="true">?</span>
+        <p>¿Tienes dudas sobre <strong>un mensaje que recibiste?</strong></p>
+        <a class="guide-help-link" href="/">Revisar un mensaje <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+    <p id="guide-announcement" class="guide-sr-only" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="guide-noscript">Activa JavaScript para recorrer los otros ejemplos. También puedes <a href="/">volver a revisar un mensaje</a>.</p></noscript>
+  </section>
+  <p class="guide-scope">Una falta de ortografía, un enlace o un buen diseño no bastan para identificar una estafa. Revisa siempre qué te piden hacer y el contexto del mensaje.</p>
+</div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='guia.js') }}" defer></script>{% endblock %}

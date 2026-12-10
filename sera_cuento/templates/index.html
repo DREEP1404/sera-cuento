@@ -1,0 +1,100 @@
+{% from "_icons.html" import icon %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Revisa señales de posibles estafas digitales en un mensaje o una captura de pantalla.">
+  <title>¿Será Cuento? · Revisa un mensaje</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='fonts/poppins.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="¿Será Cuento? Inicio"><img src="{{ url_for('static', filename='logo.png') }}" alt="¿Será Cuento?" height="56"></a>
+    <nav class="main-nav" aria-label="Navegación principal"><a href="/" aria-current="page">Inicio</a><a href="/guia">Guía contra estafas</a><a href="/como-funciona">Cómo funciona</a><a href="/privacidad">Privacidad</a></nav>
+  </div></header>
+  <main id="contenido" class="wrap main-content" data-view="entry">
+    <div class="workspace">
+      <aside class="intro-column" aria-labelledby="page-title">
+        <div class="intro">
+
+          <h1 id="page-title" class="title-reference"><span class="hero-line">Antes de responder,</span><span class="hero-line">pregúntate: <span class="title-brand">¿Será Cuento?</span></span></h1>
+          <p>Comparte un mensaje de texto o una captura de pantalla para identificar señales de posible engaño y tomar una decisión con más calma.</p>
+        </div>
+
+      </aside>
+      <div class="tool-column">
+        <section id="input-region" class="input-panel card" aria-labelledby="input-title">
+          <div class="tool-heading"><h2 id="input-title">Revisa un mensaje</h2><span class="content-badge">{{ icon("text") }} Texto o captura</span></div>
+          <form id="analysis-form" action="/api/analizar" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <fieldset class="mode-options"><legend class="sr-only">Tipo de contenido a revisar</legend>
+              <label><input type="radio" name="modo" value="texto" checked><span class="mode-icon">{{ icon("text") }}</span><span>Pegar texto</span></label>
+              <label><input type="radio" name="modo" value="imagen"><span class="mode-icon">{{ icon("image") }}</span><span>Subir captura</span></label>
+            </fieldset>
+            <div id="text-panel" class="entry-panel">
+              <label for="texto" class="field-label">Mensaje que quieres revisar</label>
+              <textarea id="texto" name="texto" rows="6" maxlength="6000" aria-describedby="text-help character-count" placeholder="Pega aquí el mensaje que recibiste…" required></textarea>
+              <div class="field-foot"><p id="text-help">Conserva el contexto y elimina tus datos personales.</p><span id="character-count">0 / 6.000</span></div>
+            </div>
+            <div id="image-panel" class="entry-panel" hidden>
+              <label for="imagen" class="field-label">Captura que quieres revisar</label>
+              <div id="capture-privacy" class="capture-notice"><strong>Antes de compartir tu captura</strong><p>Revisa que no muestre datos personales tuyos ni de otras personas. Tapa o recorta nombres, correos, contraseñas, códigos y datos bancarios. Al pulsar «Analizar mensaje», se enviará a Gemini todo lo visible en la imagen para leer el texto y buscar señales de una posible estafa. No ocultamos esos datos automáticamente. Comparte solo el contexto necesario y retira la información personal o confidencial.</p></div>
+              <div class="file-zone"><span class="file-symbol">{{ icon("upload") }}</span><h3>Selecciona una captura de pantalla</h3><p>Procura que el mensaje completo se vea con claridad.</p><input type="file" id="imagen" name="imagen" accept="image/png,image/jpeg" aria-describedby="capture-privacy image-help file-description" disabled><p id="image-help">PNG o JPG · máximo 5 MiB · una imagen</p><p id="file-description"></p></div>
+              <div id="image-preview" class="image-preview" hidden><img id="image-preview-img" alt="Vista previa de la captura seleccionada"><div><span>Vista previa local</span><button id="image-remove" type="button" class="text-button">Quitar captura</button></div></div>
+              <p class="field-note">Seleccionar una captura solo muestra su vista previa local. El envío comienza cuando pulsas «Analizar mensaje». <a href="/privacidad">Consulta la privacidad</a>.</p>
+            </div>
+            <div class="form-actions"><button id="submit-button" class="primary-button" type="submit"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span id="submit-label">Analizar mensaje</span></button><button id="clear-button" class="text-button" type="button">Limpiar</button></div>
+            <div id="form-error" class="form-error" role="alert" tabindex="-1" hidden></div>
+            <div class="privacy-note"><div><span class="note-symbol">{{ icon("info") }}</span><p>Evita incluir contraseñas, códigos o datos bancarios.</p></div><div>{{ icon("shield") }}<p>Esta aplicación no guarda tus mensajes ni capturas como historial. El análisis utiliza Gemini por internet.</p></div><details><summary>Qué se envía al proveedor de IA</summary><p>Si cargas una captura, su contenido visual se envía a Gemini; los datos visibles no se ocultan antes de ese envío. En mensajes de texto se intenta ocultar algunos datos, sin garantizar anonimización. El proveedor aplica sus propias condiciones de uso y tratamiento de datos.</p><a href="/privacidad">Conocer los límites de privacidad</a></details></div>
+          </form>
+        </section>
+        <section id="loading-region" class="loading-panel card" aria-labelledby="loading-heading" hidden>
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p class="eyebrow">Análisis en curso</p>
+          <h2 id="loading-heading" tabindex="-1">Tu texto se está analizando</h2>
+          <p id="progress" role="status" aria-live="polite">Estamos revisando posibles señales de estafa. Esto puede tardar unos segundos.</p>
+          <p class="muted">El análisis orienta sobre el contenido; no confirma la identidad del remitente ni visita enlaces.</p>
+        </section>
+        <section id="result-region" class="result-panel card" aria-labelledby="result-heading" hidden>
+          <div class="result-toolbar"><h2 id="result-heading" tabindex="-1">Resultado orientativo</h2><div class="result-actions"><button id="reset-button" class="primary-button" type="button"><span aria-hidden="true">↻</span>Analizar otro mensaje</button><button id="edit-button" class="text-button" type="button">Editar contenido</button></div></div>
+          <div id="result-content" hidden>
+            <div class="result-grid">
+              <div class="result-overview">
+                <p id="result-state" class="eyebrow"></p>
+                <div id="risk-banner" class="risk-banner"><span id="risk-caption">Riesgo orientativo</span><h3 id="risk-label"></h3></div>
+                <p id="result-cause" class="result-cause"></p><p id="result-explanation" class="result-explanation"></p>
+                <p id="result-warning" class="result-warning"></p>
+                <details class="processing-details"><summary>Entrada y límites del análisis</summary><p id="result-origin" class="muted"></p><p id="result-protection" class="protection-note"></p><div id="result-image-preview" class="result-image-preview" hidden><h3 class="subheading">Captura revisada</h3><img id="result-image" alt="Captura seleccionada para este análisis"><p>No se señalan posiciones dentro de la imagen; contrasta los fragmentos con la captura original.</p></div></details>
+              </div>
+              <div class="result-details">
+                <div id="recommendations-section" class="recommendations-section"><h3 class="subheading">Qué puedes hacer ahora</h3><ul id="recommendations" class="recommendations"></ul></div>
+                <div id="findings-section"><h3 class="subheading">Señales detectadas</h3><p class="muted">Abre cada señal para ver la evidencia, la explicación, sus límites y la recomendación.</p><div id="findings"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="examples-support">
+        <section class="study-note" aria-labelledby="study-title">
+          <h2 id="study-title">¿Sabías que…?</h2>
+          <p>El <strong>68 % de las personas encuestadas en Panamá</strong> reportó haber recibido al menos un intento de fraude durante el último año, según el estudio <cite>Percepción y Experiencia del Fraude 2026</cite> de Experian.</p>
+          <p class="study-context">El dato se refiere a intentos reportados, no a estafas consumadas.</p>
+          <p class="study-source">APC Experian · 22 de octubre de 2026<br><a href="https://apcexperian.com/noticias/pid/ddba23d4-e738-427e-84b8-e47c9efc57ec" target="_blank" rel="noopener noreferrer">Consultar la fuente<span class="sr-only"> en otra pestaña</span> ↗</a></p>
+        </section>
+        <div class="scope-note"><span class="note-symbol">{{ icon("info") }}</span><p>Evaluamos el contenido que compartes. No comprobamos la identidad del remitente ni visitamos los enlaces.</p></div>
+
+      </div>
+    </div>
+    <ol class="process-strip" aria-label="Cómo utilizar la herramienta"><li><span>1</span>Comparte el contenido</li><li><span>2</span>Revisa las señales</li><li><span>3</span>Decide con más información</li></ol>
+    <section class="limits-note" aria-labelledby="limits-title"><h2 id="limits-title">Una orientación, no una garantía.</h2><p>No confirmamos que un mensaje sea legítimo ni que se haya cometido una estafa. Si falta información o falla el análisis, lo indicaremos y explicaremos qué puedes hacer.</p></section>
+    <details class="service-status"><summary>Disponibilidad del análisis</summary><p id="service-message" role="status">Comprobando disponibilidad…</p><p>El análisis requiere conexión a internet. Si no podemos completarlo, te avisaremos para que puedas intentarlo de nuevo.</p></details>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>¿Será Cuento?</span><span>Revisa con calma. Verifica por una vía conocida.</span></div></footer>
+</body>
+</html>

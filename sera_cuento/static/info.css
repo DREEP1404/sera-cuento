@@ -1,0 +1,6 @@
+.info-shell{max-width:1280px;margin:0 auto;padding:40px 28px 32px;min-height:calc(100vh - 180px)}
+.info-shell h1{max-width:none;font-size:clamp(29px,3vw,40px);line-height:1.2;margin:13px 0 15px;letter-spacing:-1.2px}
+.info-shell p{overflow-wrap:anywhere}
+.info-shell summary{cursor:pointer}
+.info-shell img{max-width:100%}
+@media(max-width:740px){.info-shell{padding:27px 19px 25px}.info-shell h1{font-size:30px;letter-spacing:-.8px}}

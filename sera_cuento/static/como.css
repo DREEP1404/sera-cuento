@@ -1,0 +1,34 @@
+/* Cómo funciona: isolated styles, local assets and system fonts. */
+.how-page{max-width:1280px;margin-inline:auto;padding-block:8px 18px}
+.how-intro{max-width:800px;margin-bottom:32px}
+.how-eyebrow{display:inline-block;color:var(--secondary,#00658d);font-size:.78rem;font-weight:750;letter-spacing:.07em;margin:0 0 10px;text-transform:uppercase}
+.how-title{font-size:clamp(1.85rem,3.2vw,2.4rem);line-height:1.2;letter-spacing:-.9px;max-width:none;margin:0 0 14px;color:var(--primary,#0b1d39)}
+.how-description{max-width:760px;font-size:1.02rem;line-height:1.75;color:var(--muted,#47515f);margin:0}
+.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.how-step{min-width:0;display:flex;flex-direction:column;gap:20px;background:var(--white,#fff);border:1px solid var(--line,#d6dce5);border-radius:24px;padding:24px;box-shadow:0 5px 16px #0b1d3906}
+.how-step-copy{min-height:212px}
+.how-number{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:12px;background:#e4f3ff;color:var(--secondary,#00658d);font-size:1.02rem;font-weight:800;margin-bottom:16px}
+.how-step h2{font-size:1.22rem;line-height:1.35;color:var(--primary,#0b1d39);margin:0 0 12px;letter-spacing:-.35px}
+.how-step-copy>p{font-size:.91rem;line-height:1.75;color:var(--muted,#47515f);margin:0}
+.how-figure{margin:0;border:1px solid #dce4ef;border-radius:14px;overflow:hidden;background:#f6f8fc}
+.how-image-link{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:16/10;background:#f5f8fc;padding:8px}
+.how-screenshot{display:block;max-width:100%;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:7px}
+.how-figure figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px 12px;border-top:1px solid #dce4ef;font-size:.68rem;line-height:1.55;color:#526071;background:#fff}
+.how-figure figcaption a{color:var(--secondary,#00658d);font-weight:700;white-space:nowrap;text-underline-offset:3px}
+.how-image-link:focus-visible,.how-figure a:focus-visible,.how-cta:focus-visible,.how-privacy a:focus-visible{outline:3px solid #0088bd;outline-offset:4px}
+.how-step-note{display:flex;align-items:flex-start;gap:8px;font-size:.76rem;line-height:1.65;margin:0;margin-top:auto;color:var(--muted,#47515f)}
+.how-note-icon{flex-shrink:0;display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid #91a4bc;border-radius:50%;color:#45617b;font-size:.67rem;line-height:1;margin-top:2px}
+.how-bottom{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:23px 28px;background:#fff;border:1px solid var(--line,#d6dce5);border-radius:24px;margin-top:28px;box-shadow:0 4px 12px #0b1d3904}
+.how-bottom-message{display:flex;align-items:flex-start;gap:13px;max-width:800px}
+.how-bottom-message p{font-size:.91rem;line-height:1.75;color:var(--muted,#47515f);margin:0}
+.how-bottom-message strong{font-weight:700;color:var(--primary,#0b1d39)}
+.how-info-symbol{display:inline-grid;place-items:center;flex-shrink:0;width:22px;height:22px;border:1.5px solid #00658d;border-radius:50%;color:#00658d;font-size:.8rem;font-weight:700;line-height:1;margin-top:3px}
+.how-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;background:var(--primary,#0b1d39);color:#fff;border-radius:10px;font-size:.88rem;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.how-cta svg{color:#55d0ff}
+.how-cta:hover{background:#20304d}
+.how-privacy{margin:20px 4px 0;font-size:.79rem;line-height:1.75;color:var(--muted,#47515f);max-width:960px}
+.how-privacy a{color:var(--secondary,#00658d);text-underline-offset:3px}
+@media(min-width:1200px){.how-step-copy{min-height:205px}}
+@media(max-width:1050px){.how-steps{gap:16px}.how-step{padding:20px}.how-step-copy{min-height:250px}.how-bottom{padding:22px}.how-bottom-message p{font-size:.87rem}.how-cta{padding-inline:16px}}
+@media(max-width:800px){.how-intro{margin-bottom:24px}.how-steps{grid-template-columns:1fr;gap:20px}.how-step{gap:18px;padding:24px}.how-step-copy{min-height:0}.how-number{margin-bottom:13px}.how-image-link{max-height:390px;padding:12px}.how-figure figcaption{font-size:.75rem}.how-bottom{align-items:stretch;flex-direction:column;gap:20px}.how-cta{align-self:flex-start}.how-description{font-size:.98rem}}
+@media(max-width:420px){.how-step{padding:19px;border-radius:20px}.how-step h2{font-size:1.15rem}.how-bottom{padding:20px;border-radius:20px}.how-cta{align-self:stretch;white-space:normal}.how-figure figcaption{font-size:.7rem}.how-privacy{margin-inline:0}}

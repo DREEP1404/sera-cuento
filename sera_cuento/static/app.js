@@ -1,0 +1,263 @@
+(() => {
+  'use strict';
+  const form = document.getElementById('analysis-form');
+  const text = document.getElementById('texto');
+  const image = document.getElementById('imagen');
+  const submit = document.getElementById('submit-button');
+  const errorBox = document.getElementById('form-error');
+  const resultRegion = document.getElementById('result-region');
+  const content = document.getElementById('result-content');
+  const main = document.getElementById('contenido');
+  const inputRegion = document.getElementById('input-region');
+  const loadingRegion = document.getElementById('loading-region');
+  const progress = document.getElementById('progress');
+  let previewUrl = null;
+  const riskLabels = { bajo: 'Bajo', medio: 'Medio', alto: 'Alto', indeterminado: 'Indeterminado' };
+  const stateLabels = { evaluado: 'Análisis del contenido', evidencia_insuficiente: 'Falta información', fallo_tecnico: 'No se pudo completar el análisis' };
+  let inFlight = false;
+
+  function setView(view) {
+    main.dataset.view = view;
+    inputRegion.hidden = view !== 'entry';
+    loadingRegion.hidden = view !== 'loading';
+    resultRegion.hidden = view !== 'result';
+    document.querySelectorAll('.intro-column, .examples-support, .process-strip, .limits-note, .service-status')
+      .forEach(element => { element.hidden = view !== 'entry'; });
+    if (view !== 'entry') window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function clearResult() {
+    content.hidden = true;
+    setView('entry');
+    document.querySelectorAll('.processing-details').forEach(detail => { detail.open = false; });
+    document.getElementById('risk-label').textContent = '';
+    document.getElementById('risk-banner').removeAttribute('data-risk');
+    document.getElementById('findings').replaceChildren();
+    document.getElementById('recommendations').replaceChildren();
+    document.getElementById('result-image-preview').hidden = true;
+    document.getElementById('result-image').removeAttribute('src');
+  }
+
+  function clearPreview() {
+    document.getElementById('image-preview').hidden = true;
+    document.getElementById('image-preview-img').removeAttribute('src');
+    document.getElementById('result-image-preview').hidden = true;
+    document.getElementById('result-image').removeAttribute('src');
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  function updatePreview() {
+    clearPreview();
+    const file = image.files[0];
+    if (!file || file.size > 5 * 1024 * 1024 || !['image/png', 'image/jpeg'].includes(file.type)) return;
+    previewUrl = URL.createObjectURL(file);
+    document.getElementById('image-preview-img').src = previewUrl;
+    document.getElementById('image-preview').hidden = false;
+  }
+
+  function clearError() { errorBox.hidden = true; errorBox.textContent = ''; }
+  function showError(message) { errorBox.textContent = message; errorBox.hidden = false; errorBox.focus(); }
+
+  function updateMode() {
+    const useImage = form.elements.modo.value === 'imagen';
+    document.getElementById('text-panel').hidden = useImage;
+    document.getElementById('image-panel').hidden = !useImage;
+    text.disabled = useImage;
+    text.required = !useImage;
+    image.disabled = !useImage;
+    image.required = useImage;
+    clearPreview();
+    if (useImage) updatePreview();
+    clearError();
+    clearResult();
+  }
+
+  function setBusy(busy) {
+    inFlight = busy;
+    submit.disabled = busy;
+    form.setAttribute('aria-busy', String(busy));
+    if (busy) {
+      const useImage = form.elements.modo.value === 'imagen';
+      document.getElementById('loading-heading').textContent = useImage
+        ? 'Tu captura se está analizando' : 'Tu texto se está analizando';
+      progress.textContent = useImage
+        ? 'Estamos leyendo el texto de tu captura y revisando posibles señales de estafa. Esto puede tardar unos segundos.'
+        : 'Estamos revisando el contexto y posibles señales de estafa en tu mensaje. Esto puede tardar unos segundos.';
+      setView('loading');
+      document.getElementById('loading-heading').focus({ preventScroll: true });
+    }
+    document.getElementById('submit-label').textContent = busy ? 'Analizando…' : 'Analizar mensaje';
+    form.querySelectorAll('input[name="modo"]').forEach(input => { input.disabled = busy; });
+    text.readOnly = busy;
+    if (form.elements.modo.value === 'imagen') image.disabled = busy;
+    document.getElementById('clear-button').disabled = busy;
+    document.getElementById('image-remove').disabled = busy;
+  }
+
+  function stringList(value) { return Array.isArray(value) && value.every(item => typeof item === 'string'); }
+  function validResult(data) {
+    return data && Object.hasOwn(stateLabels, data.estado_analisis) && Object.hasOwn(riskLabels, data.nivel_riesgo)
+      && (data.estado_analisis === 'evaluado' ? data.nivel_riesgo !== 'indeterminado' : data.nivel_riesgo === 'indeterminado')
+      && typeof data.causa === 'string' && typeof data.advertencia === 'string'
+      && ['texto', 'imagen'].includes(data.origen) && stringList(data.recomendaciones)
+      && Array.isArray(data.hallazgos) && data.hallazgos.every(finding => finding && ['indicador', 'evidencia', 'explicacion', 'limitaciones', 'recomendacion'].every(key => typeof finding[key] === 'string'));
+  }
+
+  function renderResult(data) {
+    const banner = document.getElementById('risk-banner');
+    banner.dataset.risk = data.nivel_riesgo;
+    document.getElementById('risk-caption').textContent = data.estado_analisis === 'evaluado' ? 'Riesgo orientativo' : 'Evaluación no concluyente';
+    document.getElementById('risk-label').textContent = riskLabels[data.nivel_riesgo];
+    document.getElementById('result-state').textContent = stateLabels[data.estado_analisis];
+    document.getElementById('result-cause').textContent = data.causa;
+    document.getElementById('result-explanation').textContent = typeof data.explicacion === 'string' ? data.explicacion : '';
+    document.getElementById('result-protection').textContent = data.origen === 'imagen' ? (data.estado_analisis === 'fallo_tecnico' ? 'El procesamiento de la captura no se completó. La imagen puede haberse enviado a Gemini antes del fallo; no se garantiza ocultar datos visibles.' : 'La captura se envió a Gemini antes de proteger el texto. Revisa la evidencia: la transcripción visual puede contener errores.') : data.datos_protegidos
+      ? 'La evidencia mostrada corresponde al texto preparado: se enmascararon algunos datos. Esta protección no garantiza anonimización completa.'
+      : 'La evidencia corresponde al texto preparado. Revisa que no hayas incluido datos personales: la protección automática puede omitirlos.';
+    document.getElementById('result-origin').textContent = data.origen === 'imagen' ? 'Entrada: texto extraído por IA de una captura; puede contener errores de transcripción.' : 'Entrada: texto pegado o escrito.';
+    if (data.origen === 'imagen' && previewUrl) {
+      document.getElementById('result-image').src = previewUrl;
+      document.getElementById('result-image-preview').hidden = false;
+    }
+    const findings = document.getElementById('findings');
+    findings.replaceChildren();
+    for (const finding of data.hallazgos) {
+      const article = document.createElement('details');
+      article.className = 'finding';
+      const heading = document.createElement('summary');
+      const labels = {
+        'I-01': 'Solicitud de contraseñas o códigos', 'I-02': 'Pago previo para recibir un premio',
+        'I-03': 'Presión para actuar con urgencia', 'I-04': 'Identidad que conviene verificar',
+        'I-05': 'Dirección o enlace que conviene revisar', 'I-06': 'Condiciones de pago preocupantes',
+        'I-07': 'Beneficio extraordinario condicionado', 'I-08': 'Contradicciones en el contexto'
+      };
+      heading.textContent = labels[finding.indicador] || 'Señal que conviene revisar';
+      const evidence = document.createElement('blockquote');
+      evidence.textContent = finding.evidencia;
+      const description = document.createElement('dl');
+      for (const [label, value] of [['Explicación', finding.explicacion], ['Límites', finding.limitaciones], ['Recomendación', finding.recomendacion]]) {
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+        const dd = document.createElement('dd');
+        dd.textContent = value;
+        description.append(dt, dd);
+      }
+      article.append(heading, evidence, description);
+      findings.append(article);
+    }
+    if (data.hallazgos.length === 0) {
+      const note = document.createElement('p');
+      note.className = 'no-findings';
+      note.textContent = data.estado_analisis === 'evaluado'
+        ? 'No se identificaron señales preocupantes en el contenido evaluado. Esto no verifica su legitimidad.'
+        : 'No hay hallazgos de contenido validados para mostrar.';
+      findings.append(note);
+    }
+    const recommendations = document.getElementById('recommendations');
+    recommendations.replaceChildren();
+    for (const recommendation of data.recomendaciones) {
+      const li = document.createElement('li');
+      li.textContent = recommendation;
+      recommendations.append(li);
+    }
+    document.getElementById('recommendations-section').hidden = data.recomendaciones.length === 0;
+    document.getElementById('result-warning').textContent = data.advertencia + (data.nivel_riesgo === 'bajo' ? ' Un riesgo bajo no significa que el mensaje sea seguro.' : '');
+    content.hidden = false;
+    setView('result');
+    document.getElementById('result-heading').focus({ preventScroll: true });
+  }
+
+  form.querySelectorAll('input[name="modo"]').forEach(input => input.addEventListener('change', updateMode));
+  text.addEventListener('input', () => {
+    document.getElementById('character-count').textContent = text.value.length.toLocaleString('es-PA') + ' / 6.000';
+    clearError();
+    clearResult();
+  });
+  image.addEventListener('change', () => {
+    const file = image.files[0];
+    document.getElementById('file-description').textContent = file ? file.name : '';
+    clearError();
+    clearResult();
+    updatePreview();
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (inFlight) return;
+    clearError();
+    clearResult();
+    const useImage = form.elements.modo.value === 'imagen';
+    if (!useImage && (!text.value.trim() || text.value.length > 6000)) {
+      showError('Escribe un mensaje de hasta 6.000 caracteres para analizar.'); return;
+    }
+    if (useImage) {
+      const file = image.files[0];
+      if (!file) { showError('Selecciona una captura PNG o JPG.'); return; }
+      if (file.size > 5 * 1024 * 1024) { showError('La captura supera los 5 MiB. Selecciona una más pequeña.'); return; }
+      if (!['image/png', 'image/jpeg'].includes(file.type)) { showError('Selecciona una imagen PNG o JPG.'); return; }
+    }
+    const body = new FormData();
+    body.append('csrf_token', form.elements.csrf_token.value);
+    if (useImage) body.append('imagen', image.files[0]);
+    else body.append('texto', text.value);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 150000);
+    setBusy(true);
+    let nextResult = null;
+    let nextError = null;
+    try {
+      const response = await fetch('/api/analizar', { method: 'POST', body, credentials: 'same-origin', signal: controller.signal, headers: { 'Accept': 'application/json' } });
+      const data = await response.json().catch(() => null);
+      if (response.ok && validResult(data)) nextResult = data;
+      else if (!response.ok && validResult(data) && data.estado_analisis === 'fallo_tecnico') nextResult = data;
+      else nextError = data && typeof data.causa === 'string' ? data.causa : data && typeof data.error === 'string' ? data.error : 'No se pudo obtener una respuesta válida. Puedes reintentar.';
+    } catch (error) {
+      nextResult = { estado_analisis: 'fallo_tecnico', nivel_riesgo: 'indeterminado', causa: error.name === 'AbortError' ? 'La solicitud superó el tiempo de espera. No se pudo completar el análisis. Puedes reintentar.' : 'No se pudo conectar con la aplicación. Comprueba que siga ejecutándose e intenta de nuevo.', hallazgos: [], recomendaciones: ['Puedes reintentar cuando la aplicación y la conexión estén disponibles.'], advertencia: 'No se obtuvo una evaluación del mensaje. No interpretes este fallo como riesgo bajo.', origen: useImage ? 'imagen' : 'texto' };
+    } finally {
+      clearTimeout(timeout);
+      setBusy(false);
+    }
+    if (nextResult) renderResult(nextResult);
+    else { setView('entry'); showError(nextError); }
+  });
+  document.getElementById('reset-button').addEventListener('click', () => {
+    if (inFlight) return;
+    form.reset();
+    document.getElementById('character-count').textContent = '0 / 6.000';
+    document.getElementById('file-description').textContent = '';
+    updateMode();
+    text.focus();
+  });
+  document.getElementById('clear-button').addEventListener('click', () => {
+    if (inFlight) return;
+    text.value = '';
+    image.value = '';
+    document.getElementById('character-count').textContent = '0 / 6.000';
+    document.getElementById('file-description').textContent = '';
+    clearPreview();
+    clearError();
+    clearResult();
+    (form.elements.modo.value === 'imagen' ? image : text).focus();
+  });
+  document.getElementById('image-remove').addEventListener('click', () => {
+    if (inFlight) return;
+    image.value = '';
+    document.getElementById('file-description').textContent = '';
+    clearPreview();
+    clearError();
+    clearResult();
+    image.focus();
+  });
+  document.getElementById('edit-button').addEventListener('click', () => {
+    if (inFlight) return;
+    clearResult();
+    (form.elements.modo.value === 'imagen' ? image : text).focus();
+  });
+  window.addEventListener('pagehide', clearPreview);
+  fetch('/api/estado', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+    .then(response => { if (!response.ok) throw new Error('status'); return response.json(); })
+    .then(data => {
+      document.getElementById('service-message').textContent = data.gemini_configurada ? 'Puedes enviar texto o imágenes. La disponibilidad de Gemini se comprueba al analizar tu mensaje.' : 'El servicio de análisis aún no está disponible. Inténtalo más tarde.';
+    })
+    .catch(() => { document.getElementById('service-message').textContent = 'No pudimos comprobar la disponibilidad del análisis. Revisa tu conexión e inténtalo de nuevo.'; });
+})();

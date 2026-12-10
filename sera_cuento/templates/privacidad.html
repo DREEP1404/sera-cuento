@@ -1,0 +1,29 @@
+{% extends "info_base.html" %}
+{% set title = "Privacidad" %}
+{% set active_page = "privacidad" %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='privacidad.css') }}">{% endblock %}
+{% block page_content %}
+<div class="privacy-page">
+  <header class="privacy-intro">
+
+    <h1>Privacidad</h1>
+    <p class="privacy-lead">La aplicación se abre en tu computadora, pero el análisis utiliza Gemini por internet. Conoce qué compartes y qué debes retirar antes de enviarlo.</p>
+  </header>
+  <div class="privacy-explanations">
+    <section class="privacy-section" aria-labelledby="privacy-send-title">
+      <span class="privacy-number" aria-hidden="true">01</span>
+      <div><h2 id="privacy-send-title">Qué se envía a Gemini</h2><p>Si cargas una captura, <strong>su contenido visual se envía completo a Gemini</strong> para leer el texto. No se ocultan previamente los datos visibles. Si pegas texto, se intenta enmascarar algunos datos antes del análisis; esa protección es parcial y puede fallar.</p></div>
+    </section>
+    <section class="privacy-section" aria-labelledby="privacy-remove-title">
+      <span class="privacy-number" aria-hidden="true">02</span>
+      <div><h2 id="privacy-remove-title">Qué debes retirar antes de compartir</h2><p>Revisa el mensaje o la imagen y elimina <strong>cédulas, nombres, correos, teléfonos, contraseñas, códigos y datos de cuentas o tarjetas</strong>, incluidos los de otras personas. En capturas, recorta o tapa los datos antes de seleccionarlas. Comparte solo el contexto necesario, sin información personal, sensible o confidencial.</p></div>
+    </section>
+    <section class="privacy-section" aria-labelledby="privacy-history-title">
+      <span class="privacy-number" aria-hidden="true">03</span>
+      <div><h2 id="privacy-history-title">Qué significa no guardar historial propio</h2><p>La aplicación no crea una base de datos de tus consultas ni un historial de mensajes, capturas o resultados. La recepción de archivos por HTTP puede utilizar temporales técnicos. Esto <strong>no equivale a retención cero por parte de Google</strong>: el proveedor aplica sus propias condiciones al contenido recibido.</p></div>
+    </section>
+  </div>
+  <aside class="privacy-provider-note" aria-label="Condiciones de Gemini gratuito"><p>En los servicios gratuitos de Gemini, Google puede utilizar entradas y respuestas para mejorar sus productos y recurrir a revisión humana. Sus condiciones indican no enviar información personal, sensible o confidencial. <a href="https://aistudio.google.com/docs/terms#data-use-unpaid">Consultar las condiciones de Gemini</a>.</p></aside>
+  <div class="privacy-return"><a href="/">Volver al inicio <span aria-hidden="true">→</span></a><span>Comparte solo el contexto necesario.</span></div>
+</div>
+{% endblock %}
