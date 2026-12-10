@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Ejecución local y evidencias temporales de la demo
+.tools/
+.playwright-cli/
+output/
+*.log
+.env
+.env.*
+.impeccable/shots/

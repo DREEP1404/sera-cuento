@@ -1,0 +1,6 @@
+Flask>=3.1,<4
+waitress>=3,<4
+Pillow>=12,<13
+httpx>=0.28,<0.29
+pydantic>=2.11,<3
+mcp==1.28.0
