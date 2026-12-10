@@ -1,0 +1,20 @@
+{
+  "modern-web-guidance": {
+    "repo": "https://github.com/GoogleChrome/modern-web-guidance",
+    "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+    "path": "skills/modern-web-guidance",
+    "SKILL_sha256": "a7d4ef83cd43097ba2f79da609c1c608602802b1a9d53ac49d7f656e09d42b91"
+  },
+  "emil-design-eng": {
+    "repo": "https://github.com/emilkowalski/skills",
+    "commit": "fba220cc17cf5699e925e6b7eac006c36eed0d00",
+    "path": "skills/emil-design-eng",
+    "SKILL_sha256": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6"
+  },
+  "impeccable": {
+    "repo": "https://github.com/pbakaus/impeccable",
+    "commit": "457a4607171b82433fc18d8b507e3cb7928be1dc",
+    "path": ".agents/skills/impeccable",
+    "SKILL_sha256": "7c06f7835f0aecb31f5a76e80d33db2703679c44e4a93fdf3af6d180f2b7465a"
+  }
+}
