@@ -547,10 +547,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - registrado_en: 2026-12-11T00:52:28-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): añadir el logo al footer recién creado. Motivo: no expresado.
 - Se reutiliza logo.png en lugar del nombre escrito, manteniendo enlace al inicio y texto alternativo. Ajuste adaptable en el mismo PR #28 abierto; sin recrear el logo, cambios de funcionalidad ni merge. Relaciona H-075. Revisión humana del registro: pendiente.
 
+## H-077 — Aviso de captura descartable sin repetición durante la misma revisión
+
+- registrado_en: 2026-12-11T01:09:20-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): añadir X al aviso celeste antes de compartir capturas, permitir cerrarlo y volver a mostrarlo al regresar del análisis o desde Privacidad/Guía, con una repetición lógica que no se sienta como spam. Motivo expresado: recordar retirar información sensible sin molestar constantemente.
+- Regla concretada: visible al entrar en la modalidad de captura de una visita nueva; X lo oculta para el borrador actual. Seleccionar, cambiar, quitar, ampliar, alternar texto/imagen o corregir una entrada inválida no lo repiten. Volver del resultado con Editar, Analizar otro mensaje, Limpiar, recargar o regresar de otra página inicia otra oportunidad de mostrarlo. No aparece encima de la modalidad texto.
+- Estado: implementación autorizada; los detalles del ciclo son concreción del asistente dentro del comportamiento solicitado, pendientes de revisión de Eric. Cerrar el aviso no se registra como consentimiento ni como garantía de anonimización; no se cambia el envío a Gemini ni se guarda la decisión de cierre en cookies/storage.
+- Rama ui/aviso-captura-descartable sobre ui/footer-gris (#28 abierto); PR separado, sin merge. Relaciona H-073/H-075/H-076. Autor material: Codex. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-077 (siguiente correlativo)
+ID: H-078 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

@@ -10,6 +10,8 @@ Abre la aplicación local en http://127.0.0.1:8080. Pega el texto o selecciona u
 
 Se admite una modalidad por análisis: texto de hasta 6.000 caracteres o una imagen de hasta 5 MiB y 12 millones de píxeles. Seleccionar una imagen la muestra en el mismo recuadro junto con su archivo; se envía al pulsar «Analizar mensaje». Puedes ampliar, cambiar o quitar la captura antes de enviarla. «Ampliar» abre un visor con fondo oscuro: ciérralo con la X o con Escape. El visor permite revisar la imagen, no recortarla ni ocultar datos.
 
+Puedes cerrar con la X el aviso celeste después de leerlo. Seguirá oculto mientras preparas esa revisión, incluso si cambias o amplías la captura. Volverá al regresar del resultado, iniciar otro análisis, pulsar «Limpiar» o regresar a Inicio desde otra página. Cerrar el aviso no oculta los datos que sigan visibles en la imagen.
+
 ## 2. Revisa las señales
 
 Pulsa «Analizar mensaje». Mientras esperas, verás el estado de carga. El análisis utiliza Gemini por internet para revisar el contenido que compartiste. La aplicación no visita enlaces ni verifica quién envió el mensaje.

@@ -15,6 +15,24 @@
   const viewer = document.getElementById('capture-viewer');
   const viewerImage = document.getElementById('capture-viewer-image');
   const captureZone = document.getElementById('capture-zone');
+  const captureNotice = document.getElementById('capture-privacy');
+
+  function showCaptureNotice() {
+    captureNotice.hidden = false;
+    image.setAttribute('aria-describedby', 'capture-privacy-description image-help file-description');
+  }
+
+  document.getElementById('capture-privacy-dismiss').addEventListener('click', () => {
+    captureNotice.hidden = true;
+    image.setAttribute('aria-describedby', 'image-help file-description');
+    (previewUrl ? document.getElementById('image-change') : image).focus();
+  });
+  // Each page visit starts fresh, including restoration from the back/forward cache.
+  window.addEventListener('pageshow', () => {
+    showCaptureNotice();
+    // Browsers can restore the chosen mode; keep the entry panels in sync.
+    if (main.dataset.view === 'entry') updateMode();
+  });
 
   function closeViewer() {
     if (viewer.open) viewer.close();
@@ -42,6 +60,7 @@
   let inFlight = false;
 
   function setView(view) {
+    if (view === 'entry' && main.dataset.view === 'result') showCaptureNotice();
     main.dataset.view = view;
     inputRegion.hidden = view !== 'entry';
     loadingRegion.hidden = view !== 'loading';
@@ -274,6 +293,7 @@
   });
   document.getElementById('clear-button').addEventListener('click', () => {
     if (inFlight) return;
+    showCaptureNotice();
     text.value = '';
     image.value = '';
     document.getElementById('character-count').textContent = '0 / 6.000';
