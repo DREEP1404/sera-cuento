@@ -485,10 +485,26 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - registrado_en: 2026-12-10T19:39:51-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: corrección de diseño explícita (paráfrasis).
 - Pide mantener las condiciones de Gemini dentro de su recuadro celeste anterior. Estado: aplicado al aviso del proveedor en la columna derecha; en móvil vuelve al flujo de una columna. Mantiene contenido, enlace, fondo celeste, borde y esquinas redondeadas. Relaciona H-065; comprobación en AI-038. Revisión humana del registro: pendiente.
 
+## H-068 — Implementar una transición suave entre páginas en otro PR
+
+- registrado_en: 2026-12-10T19:52:42-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: solicitud explícita (paráfrasis).
+- Retoma H-066: pide animación suave al cambiar de pantalla sin que el texto parezca agrandarse, en un PR separado. Estado: implementado en rama ui/transiciones-paginas desde ui/privacidad-split (1b26b02), conservando los PR #20/#21 abiertos. Autoriza este cambio y su PR, sin ampliar el análisis ni integrar a main en esta unidad.
+- Motivo expresado: cambio de pantalla percibido como aumento del texto. Comprobación reproducible identifica cambio de métricas por font-size-adjust:from-font durante carga de Poppins; el ajuste se estabiliza y se añade fundido por opacidad con movimiento reducido respetado. No se promete eliminar toda sustitución de fuente en una carga fría demorada. Revisión humana del registro: pendiente. Ver AI-039.
+
+- Nota de historial H-069: entrada recuperada del PR #22 no integrado, conservada como antecedente. El fundido fue descartado después por Eric; no describe código vigente en main.
+
+## H-069 — Sustituir el fundido por esqueleto y raya móvil del navbar
+
+- registrado_en: 2026-12-10T20:25:21-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: aclaración, rechazo de propuesta y nueva solicitud (paráfrasis).
+- Aclara que buscaba una carga de esqueleto de la pantalla de destino, sin indicador circular ni el efecto de iluminar/apagar del fundido. Pide no integrar el PR #22 y conservarlo como historia. Solicita otro PR con el skeleton y un indicador de navegación de raya inferior que se desplace suavemente entre las opciones, sustituyendo el fondo celeste.
+- Eric reporta haber integrado los otros dos PR. Comprobación remota: #20 MERGED en 34adea1 sobre main; #21 MERGED en 077ce47 sobre la rama del #20, incluido después en main. #22 cerrado sin merge por esta solicitud; rama, commits, capturas y revisiones conservados, con comentario explicativo. No se borra historial.
+- Estado: nueva implementación desde main 34adea1 en ui/esqueleto-navbar, con PR dirigido a main; no se integra en esta unidad. Esqueleto sobre contenido real y raya viajera; no abre las páginas intermedias. Movimiento reducido estático y alternativas sin JS/storage. Motivo expresado: la explicación anterior era ambigua y el fundido no era el efecto deseado.
+- Sustituye H-068 en diseño, conserva H-065/H-067 y el alcance del analizador. Ver AI-040. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-068 (siguiente correlativo)
+ID: H-070 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

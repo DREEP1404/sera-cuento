@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026-12-10 — Esqueleto inicial y raya del navbar (H-069)
+
+- Skeleton de la estructura real de cada pantalla durante su preparación, sin círculo ni fundido global.
+- Fondo activo del navbar sustituido por raya que viaja entre etiquetas; movimiento reducido y alternativas sin JS/storage.
+- #20/#21 integrados por Eric y comprobados. #22 descartado, cerrado sin merge y conservado como historial. Esta alternativa parte de main.
+- [Esqueleto](docs/evidencias/esqueleto-navbar/esqueleto-privacidad.png), [recorrido normal](docs/evidencias/esqueleto-navbar/normal-filmstrip.png), [reducido](docs/evidencias/esqueleto-navbar/reduced-filmstrip.png), [comprobaciones](docs/evidencias/esqueleto-navbar/checks.json), [revisión](docs/evidencias/esqueleto-navbar/revision.json).
+
 ## 2026-12-10 — Privacidad en dos columnas (H-065/H-067)
 
 - Texto distribuido en dos mitades sobre 900 px y una columna en pantallas pequeñas; título y retorno a ancho completo.
