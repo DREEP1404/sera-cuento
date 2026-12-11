@@ -7,7 +7,7 @@ Descripción del código al 10 de diciembre de 2026; no introduce una nueva vers
 | Método / ruta | Respuesta |
 |---|---|
 | GET / | Inicio y formulario con token CSRF en sesión. |
-| GET /guia | Carrusel de cinco capturas reales aportadas por Eric. |
+| GET /guia | Carrusel de cinco capturas reales aportadas por Eric y una sexta tarjeta de orientación general. |
 | GET /como-funciona | Instrucciones en tres pasos con recortes del aplicativo. |
 | GET /privacidad | Explicación del envío, datos a evitar y ausencia de historial propio. |
 | GET /favicon.ico | HTTP 204. |

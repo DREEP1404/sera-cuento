@@ -55,6 +55,7 @@
     'alt': 'Captura aportada de una publicación sobre una inversión que promete multiplicar dinero rápidamente.'
   }
 ] %}
+{% set total_slides = examples|length + 1 %}
 <div class="guide-page">
   <section class="guide-intro" aria-labelledby="guide-title">
 
@@ -64,7 +65,7 @@
   <section id="guide-carousel" class="guide-carousel" role="region" aria-roledescription="carrusel" aria-label="Situaciones y señales para revisar">
     <div class="guide-stack">
       {% for example in examples %}
-      <article id="guide-slide-{{ loop.index0 }}" class="guide-card" data-guide-slide data-guide-title="{{ example.title }}" role="group" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ examples|length }}: {{ example.category }}"{% if not loop.first %} hidden{% endif %}>
+      <article id="guide-slide-{{ loop.index0 }}" class="guide-card" data-guide-slide data-guide-title="{{ example.title }}" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ total_slides }}: {{ example.category }}"{% if not loop.first %} hidden{% endif %}>
         <div class="guide-copy">
           <div class="guide-category"><span class="guide-category-icon" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><span>{{ example.category }}</span></div>
           <h2>{{ example.title }}</h2>
@@ -85,24 +86,43 @@
         </figure>
       </article>
       {% endfor %}
+      <article id="guide-slide-5" class="guide-card guide-card-reminder" data-guide-slide data-guide-title="Estas no son las únicas formas de engaño" aria-roledescription="diapositiva" aria-label="6 de {{ total_slides }}: Actúa con calma" hidden>
+        <div class="guide-copy">
+          <div class="guide-category"><span class="guide-category-icon" aria-hidden="true">06</span><span>Para tener presente</span></div>
+          <h2>Estas no son las únicas formas de engaño</h2>
+          <p class="guide-description">Las cinco situaciones anteriores muestran señales comunes de engaño. También pueden aparecer otras historias, nombres o formas de pedirte dinero o información.</p>
+          <p class="guide-description">Las tácticas cambian. Un mensaje puede parecer nuevo o muy convincente y aun así merecer una pausa para comprobarlo. No necesitas reconocer una estafa conocida para detenerte ante algo que te genera dudas.</p>
+          <div class="guide-advice"><span aria-hidden="true">→</span><p>No tienes que decidir de inmediato. Tómate el tiempo para verificar antes de actuar.</p></div>
+        </div>
+        <aside class="guide-reminder-actions" aria-labelledby="guide-reminder-actions-title">
+          <h3 id="guide-reminder-actions-title">Si tienes dudas, actúa con calma</h3>
+          <ul class="guide-reminder-steps">
+            <li><strong>Haz una pausa.</strong> Evita abrir enlaces, compartir datos o enviar dinero mientras tengas dudas.</li>
+            <li><strong>Verifica por otra vía.</strong> Confirma la solicitud con un teléfono o contacto que ya conozcas, sin usar los datos del mensaje sospechoso.</li>
+            <li><strong>Busca apoyo.</strong> Si no puedes comprobar la solicitud, espera y pide ayuda a alguien de confianza.</li>
+          </ul>
+        </aside>
+      </article>
     </div>
     <div class="guide-bottom">
-      <div class="guide-controls" aria-label="Cambiar de ejemplo" hidden>
+      <div class="guide-controls" aria-label="Recorrer la guía" hidden>
         <button id="guide-prev" class="guide-control-button" type="button" aria-controls="guide-carousel" disabled><span aria-hidden="true">←</span> Anterior</button>
-        <div class="guide-dots" role="group" aria-label="Elegir un ejemplo">
+        <fieldset class="guide-dots">
+          <legend class="guide-sr-only">Elegir una tarjeta</legend>
           {% for example in examples %}<button class="guide-dot" type="button" data-guide-target="{{ loop.index0 }}" aria-label="Ver ejemplo {{ loop.index }}: {{ example.category }}" aria-controls="guide-slide-{{ loop.index0 }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
-        </div>
-        <span id="guide-counter" class="guide-counter" aria-hidden="true">1 / {{ examples|length }}</span>
+          <button class="guide-dot" type="button" data-guide-target="5" aria-label="Ver tarjeta 6: Actúa con calma" aria-controls="guide-slide-5"></button>
+        </fieldset>
+        <span id="guide-counter" class="guide-counter" aria-hidden="true">1 / {{ total_slides }}</span>
         <button id="guide-next" class="guide-control-button guide-control-next" type="button" aria-controls="guide-carousel">Siguiente <span aria-hidden="true">→</span></button>
       </div>
       <aside class="guide-help" aria-label="Revisar un mensaje">
         <span class="guide-help-icon" aria-hidden="true">?</span>
-        <p>¿Tienes dudas sobre <strong>un mensaje que recibiste?</strong></p>
+        <p><strong>¿Tienes dudas sobre un mensaje que recibiste?</strong></p>
         <a class="guide-help-link" href="/">Revisar un mensaje <span aria-hidden="true">→</span></a>
       </aside>
     </div>
     <p id="guide-announcement" class="guide-sr-only" aria-live="polite" aria-atomic="true"></p>
-    <noscript><p class="guide-noscript">Activa JavaScript para recorrer los otros ejemplos. También puedes <a href="/">volver a revisar un mensaje</a>.</p></noscript>
+    <noscript><p class="guide-noscript">Activa JavaScript para recorrer la guía completa. También puedes <a href="/">volver a revisar un mensaje</a>.</p></noscript>
   </section>
   <p class="guide-scope">Una falta de ortografía, un enlace o un buen diseño no bastan para identificar una estafa. Revisa siempre qué te piden hacer y el contexto del mensaje.</p>
 </div>

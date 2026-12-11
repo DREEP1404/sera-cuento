@@ -1,0 +1,107 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "counter": "6 / 6",
+      "visible": 1,
+      "nextDisabled": true,
+      "announcement": "Tarjeta 6 de 6: Estas no son las únicas formas de engaño.",
+      "images": 5,
+      "reminderImages": 0,
+      "question": "¿Tienes dudas sobre un mensaje que recibiste?",
+      "questionWeight": "700",
+      "keyboard": "Home/End OK",
+      "previous": "5 / 6"
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "counter": "6 / 6",
+      "visible": 1,
+      "nextDisabled": true,
+      "announcement": "Tarjeta 6 de 6: Estas no son las únicas formas de engaño.",
+      "images": 5,
+      "reminderImages": 0,
+      "question": "¿Tienes dudas sobre un mensaje que recibiste?",
+      "questionWeight": "700",
+      "keyboard": "Home/End OK",
+      "previous": "5 / 6"
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "counter": "6 / 6",
+      "visible": 1,
+      "nextDisabled": true,
+      "announcement": "Tarjeta 6 de 6: Estas no son las únicas formas de engaño.",
+      "images": 5,
+      "reminderImages": 0,
+      "question": "¿Tienes dudas sobre un mensaje que recibiste?",
+      "questionWeight": "700",
+      "keyboard": "Home/End OK",
+      "previous": "5 / 6"
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "counter": "6 / 6",
+      "visible": 1,
+      "nextDisabled": true,
+      "announcement": "Tarjeta 6 de 6: Estas no son las únicas formas de engaño.",
+      "images": 5,
+      "reminderImages": 0,
+      "question": "¿Tienes dudas sobre un mensaje que recibiste?",
+      "questionWeight": "700",
+      "keyboard": "Home/End OK",
+      "previous": "5 / 6"
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "counter": "6 / 6",
+      "visible": 1,
+      "nextDisabled": true,
+      "announcement": "Tarjeta 6 de 6: Estas no son las únicas formas de engaño.",
+      "images": 5,
+      "reminderImages": 0,
+      "question": "¿Tienes dudas sobre un mensaje que recibiste?",
+      "questionWeight": "700",
+      "keyboard": "Home/End OK",
+      "previous": "5 / 6"
+    }
+  ],
+  "returnLink": "OK",
+  "errors": [],
+  "registrado_en": "2026-12-10T20:51:14-05:00",
+  "pruebas": {
+    "count": 60,
+    "result": "OK",
+    "seconds": 1.252
+  },
+  "gemini_calls": 0,
+  "scope": "Cinco capturas existentes y una tarjeta de orientación general; sin nuevo caso sintético ni cambios de análisis.",
+  "sonar_semantic_fix": {
+    "registrado_en": "2026-12-10T21:19:56-05:00",
+    "initial_head": "cb02595f20b5f1b7d22797e8581af644d0a030d3",
+    "initial_check_run": 149674989952,
+    "initial_gate": "passed",
+    "initial_warnings": 3,
+    "change": "Native article roles; fieldset with accessible legend for marker buttons.",
+    "unit_tests": {
+      "count": 60,
+      "result": "OK",
+      "seconds": 0.809
+    },
+    "accessible_group_name": "Elegir una tarjeta",
+    "explicit_group_roles": 0,
+    "browser_widths": [
+      1440,
+      1024,
+      768,
+      390,
+      320
+    ],
+    "final_remote_result": "See the PR #24 conversation for the check against the pushed correction SHA."
+  }
+}
