@@ -306,5 +306,12 @@
     "Blob nulo/salida excesiva/exportación tardía simulados y explícitamente separados de las pruebas normales.",
     "No se evalúa eficacia de detección ni se llama Gemini.",
     "Recortar no elimina datos que queden dentro."
-  ]
+  ],
+  "opening_failure_check": {
+    "openingFailureHandled": true,
+    "sourceUnchangedAfterFailure": true,
+    "retryCropApplied": true,
+    "errors": [],
+    "geminiCalls": 0
+  }
 }

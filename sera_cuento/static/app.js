@@ -34,7 +34,11 @@
   }
 
   cropButton.addEventListener('click', () => {
-    if (!inFlight) cropper.open(getCaptureFile());
+    if (inFlight) return;
+    cropper.open(getCaptureFile()).catch(() => {
+      cropper.close();
+      showError('No pudimos abrir el editor de recorte. Tu captura no ha cambiado. Puedes intentarlo de nuevo.');
+    });
   });
   restoreButton.addEventListener('click', () => {
     if (inFlight || !originalCapture) return;
