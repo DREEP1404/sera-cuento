@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026-12-11 — Capturas ampliables y títulos alineados (H-073)
+
+- Imagen y archivo en el propio recuadro de subida, con Cambiar/Quitar/Ampliar. Visor con X y Escape antes del envío y desde el resultado; fondo oscuro y borroso.
+- Separación superior común en Inicio, Guía y Privacidad. Carrusel y funcionamiento del análisis conservados.
+- 61 pruebas aprobadas y controles de navegador con fixture sintético/respuestas simuladas. [Evidencias](docs/evidencias/visor-capturas/checks.json). Recorte registrado solo como propuesta PF-04.
+
+
 ## 2026-12-10 — Cómo funciona pasa a documentación (H-072)
 
 - Manual de uso con tres capturas en docs/guia-de-uso.md y enlace desde README; archivos originales conservados como historia.

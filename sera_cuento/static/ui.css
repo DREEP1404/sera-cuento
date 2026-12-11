@@ -182,3 +182,9 @@ textarea{height:clamp(160px,22vh,260px);min-height:160px;max-width:100%}
 /* El aviso existente acompaña al formulario en el lugar del dato estadístico. */
 .examples-support .process-strip{grid-template-columns:minmax(0,1fr);margin:0;padding-block:20px;gap:14px}
 .examples-support .limits-note{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:24px}
+
+/* Shared heading inset across Inicio, Guía and Privacidad. */
+.main-content,.info-shell{padding-block-start:clamp(24px,3vw,48px)}
+.intro-column,.guide-page,.privacy-page{padding-block-start:0}
+body .info-shell .guide-intro h1{margin-block-start:0}
+body .intro h1.title-reference .hero-line{margin-block-start:0}

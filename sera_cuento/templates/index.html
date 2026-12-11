@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='fonts/poppins.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='capture-viewer.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='page-shell.css') }}">
 <script src="{{ url_for('static', filename='page-shell.js') }}"></script>
@@ -52,9 +53,16 @@
             <div id="image-panel" class="entry-panel" hidden>
               <label for="imagen" class="field-label">Captura que quieres revisar</label>
               <div id="capture-privacy" class="capture-notice"><strong>Antes de compartir tu captura</strong><p>Revisa que no muestre datos personales tuyos ni de otras personas. Tapa o recorta nombres, correos, contraseñas, códigos y datos bancarios. Al pulsar «Analizar mensaje», se enviará a Gemini todo lo visible en la imagen para leer el texto y buscar señales de una posible estafa. No ocultamos esos datos automáticamente. Comparte solo el contexto necesario y retira la información personal o confidencial.</p></div>
-              <div class="file-zone"><span class="file-symbol">{{ icon("upload") }}</span><h3>Selecciona una captura de pantalla</h3><p>Procura que el mensaje completo se vea con claridad.</p><input type="file" id="imagen" name="imagen" accept="image/png,image/jpeg" aria-describedby="capture-privacy image-help file-description" disabled><p id="image-help">PNG o JPG · máximo 5 MiB · una imagen</p><p id="file-description"></p></div>
-              <div id="image-preview" class="image-preview" hidden><img id="image-preview-img" alt="Vista previa de la captura seleccionada"><div><span>Vista previa local</span><button id="image-remove" type="button" class="text-button">Quitar captura</button></div></div>
-              <p class="field-note">Seleccionar una captura solo muestra su vista previa local. El envío comienza cuando pulsas «Analizar mensaje». <a href="/privacidad">Consulta la privacidad</a>.</p>
+              <div id="capture-zone" class="file-zone">
+                <div id="capture-empty"><span class="file-symbol">{{ icon("upload") }}</span><h3>Selecciona una captura de pantalla</h3><p>Procura que el mensaje completo se vea con claridad.</p></div>
+                <input type="file" id="imagen" name="imagen" accept="image/png,image/jpeg" aria-describedby="capture-privacy image-help file-description" disabled>
+                <div id="image-preview" class="capture-uploaded" hidden>
+                  <div class="capture-frame"><img id="image-preview-img" alt="Captura seleccionada"><button type="button" class="capture-expand" data-capture-viewer aria-haspopup="dialog" aria-controls="capture-viewer">{{ icon("expand") }}<span>Ampliar</span></button></div>
+                  <div class="capture-actions"><button id="image-change" type="button" class="text-button">Cambiar captura</button><button id="image-remove" type="button" class="text-button">Quitar captura</button></div>
+                </div>
+                <p id="file-description"></p><p id="image-help">PNG o JPG · máximo 5 MiB · una imagen</p>
+              </div>
+              <p class="field-note">Seleccionar una captura no la envía. El envío comienza cuando pulsas «Analizar mensaje». <a href="/privacidad">Consulta la privacidad</a>.</p>
             </div>
             <div class="form-actions"><button id="submit-button" class="primary-button" type="submit"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><span id="submit-label">Analizar mensaje</span></button><button id="clear-button" class="text-button" type="button">Limpiar</button></div>
             <div id="form-error" class="form-error" role="alert" tabindex="-1" hidden></div>
@@ -77,7 +85,7 @@
                 <div id="risk-banner" class="risk-banner"><span id="risk-caption">Riesgo orientativo</span><h3 id="risk-label"></h3></div>
                 <p id="result-cause" class="result-cause"></p><p id="result-explanation" class="result-explanation"></p>
                 <p id="result-warning" class="result-warning"></p>
-                <details class="processing-details"><summary>Entrada y límites del análisis</summary><p id="result-origin" class="muted"></p><p id="result-protection" class="protection-note"></p><div id="result-image-preview" class="result-image-preview" hidden><h3 class="subheading">Captura revisada</h3><img id="result-image" alt="Captura seleccionada para este análisis"><p>No se señalan posiciones dentro de la imagen; contrasta los fragmentos con la captura original.</p></div></details>
+                <details class="processing-details"><summary>Entrada y límites del análisis</summary><p id="result-origin" class="muted"></p><p id="result-protection" class="protection-note"></p><div id="result-image-preview" class="result-image-preview" hidden><h3 class="subheading">Captura revisada</h3><div class="capture-frame"><img id="result-image" alt="Captura seleccionada para este análisis"><button type="button" class="capture-expand" data-capture-viewer aria-haspopup="dialog" aria-controls="capture-viewer">{{ icon("expand") }}<span>Ampliar</span></button></div><p>No se señalan posiciones dentro de la imagen; contrasta los fragmentos con la captura original.</p></div></details>
               </div>
               <div class="result-details">
                 <div id="recommendations-section" class="recommendations-section"><h3 class="subheading">Qué puedes hacer ahora</h3><ul id="recommendations" class="recommendations"></ul></div>
@@ -97,6 +105,11 @@
     </div>
 
   </main>
+  <dialog id="capture-viewer" class="capture-viewer" aria-labelledby="capture-viewer-title">
+    <div class="capture-viewer-header"><h1 id="capture-viewer-title">Vista ampliada</h1><form method="dialog"><button class="capture-close" aria-label="Cerrar vista ampliada" autofocus>{{ icon("close") }}</button></form></div>
+    <p id="capture-viewer-filename" class="capture-viewer-filename"></p>
+    <div class="capture-viewer-stage"><img id="capture-viewer-image" alt="Captura seleccionada en tamaño ampliado"></div>
+  </dialog>
   <footer class="site-footer"><div class="wrap footer-inner"><span>¿Será Cuento?</span><span>Revisa con calma. Verifica por una vía conocida.</span></div></footer>
 </body>
 </html>

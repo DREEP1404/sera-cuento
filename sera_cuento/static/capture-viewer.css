@@ -1,0 +1,21 @@
+/* The selected capture occupies the original upload area. */
+.file-zone.has-capture{border-style:solid;padding:12px}
+.capture-frame{position:relative;min-width:0;background:var(--soft);border-radius:10px}
+.capture-frame img{display:block;max-width:100%;width:auto;height:auto;max-height:300px;object-fit:contain;margin-inline:auto;border:0;border-radius:10px}
+.capture-expand{position:absolute;inset-block-start:8px;inset-inline-end:8px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--primary);font-size:13px;font-weight:600;cursor:pointer}
+.capture-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-top:8px}
+.capture-actions button{min-height:44px}
+#file-description{overflow-wrap:anywhere;font-weight:600;color:var(--primary)}
+.capture-viewer{width:min(1100px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:12px;background:#fff;color:var(--ink);overflow:auto}
+.capture-viewer[open]{display:flex;flex-direction:column}
+.capture-viewer:modal{overscroll-behavior:contain}
+.capture-viewer::backdrop{background:rgb(11 29 57 / 70%);backdrop-filter:blur(5px);overflow:hidden;overscroll-behavior:contain}
+.capture-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;flex-shrink:0}
+.capture-viewer-header h1{margin:0;max-width:none;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.02em}
+.capture-viewer-header form{margin:0}
+.capture-close{display:grid;place-items:center;width:44px;height:44px;padding:10px;background:#fff;color:var(--primary);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.capture-viewer-filename{margin:0;padding:0 16px 12px;overflow-wrap:anywhere;font-size:13px;color:var(--muted);flex-shrink:0}
+.capture-viewer-stage{overflow:auto;overscroll-behavior:contain;background:var(--soft);min-height:0;padding:16px}
+.capture-viewer-stage img{display:block;max-width:100%;width:auto;height:auto;margin-inline:auto}
+@media(hover:hover) and (pointer:fine){.capture-expand:hover,.capture-close:hover{background:var(--soft)}}
+@media(max-width:540px){.capture-viewer{width:calc(100% - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}.capture-viewer-stage{padding:8px}.capture-viewer-header h1{font-size:18px}.capture-expand{gap:6px;padding-inline:10px}}

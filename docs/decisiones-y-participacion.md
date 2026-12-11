@@ -522,10 +522,18 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Estado: autoriza manual documental, retirada del menú y conservación de capturas. Se implementa redirección de la dirección antigua al inicio para compatibilidad, sin nueva pantalla sustituta. Propuestas de recuperación y enlaces solo explicadas/documentadas; su programación no está autorizada en esta unidad.
 - Rama docs/trasladar-como-funciona sobre la del PR #24, ahora integrado en la rama del #23; #23 continúa abierto según comprobación remota. Se conserva el trabajo acumulado y se abre PR separado con esa base, sin merge. Motivo expresado: guardar las instrucciones como documentación y evaluar otra utilidad para su espacio. Relaciona H-069/H-070/H-071. Revisión humana del registro y propuestas: pendiente.
 
+## H-073 — Visor de capturas y alineación de títulos
+
+- registrado_en: 2026-12-11T00:16:00-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: confirmación, nueva solicitud y consulta (paráfrasis).
+- Confirma sustituir el contenido del recuadro de subida por la captura seleccionada y su archivo, sin una segunda caja ni la etiqueta «Vista previa local». Solicita ampliar la imagen antes del envío y después, en «Captura revisada», con fondo oscuro/borroso y botón X. Pide un PR nuevo. Motivo expresado: poder revisar mejor la imagen como en otras herramientas de archivos.
+- Consulta si sería conveniente recortar dentro de la aplicación para retirar regiones o datos personales. Estado: propuesta PF-04; no se interpreta la pregunta como aprobación para implementar edición. Se conserva el aviso de retirar información sensible antes de enviar a Gemini.
+- Solicita corregir el título de Guía contra estafas, observado más abajo que los demás. La comprobación encuentra además separaciones distintas en móvil; se unifica únicamente el espaciado superior de los tres títulos, sin cambiar contenido o tamaño tipográfico.
+- Alcance autorizado: interfaz, comprobación local, documentación breve, commit/push y PR separado. Sin Gemini real para pruebas visuales, recorte implementado, cambios de API/clasificador/dependencias ni merge. Rama ui/visor-capturas; #25 ya integrado en ui/esqueleto-navbar (#23 aún abierto), que se utiliza como base del PR. Autor material: asistente principal Codex. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-073 (siguiente correlativo)
+ID: H-074 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

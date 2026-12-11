@@ -8,7 +8,7 @@ Abre la aplicación local en http://127.0.0.1:8080. Pega el texto o selecciona u
 
 ![Formulario de entrada de la aplicación](imagenes/guia-de-uso/paso-1.png)
 
-Se admite una modalidad por análisis: texto de hasta 6.000 caracteres o una imagen de hasta 5 MiB y 12 millones de píxeles. Seleccionar una imagen solo muestra una vista previa local; se envía al pulsar «Analizar mensaje».
+Se admite una modalidad por análisis: texto de hasta 6.000 caracteres o una imagen de hasta 5 MiB y 12 millones de píxeles. Seleccionar una imagen la muestra en el mismo recuadro junto con su archivo; se envía al pulsar «Analizar mensaje». Puedes ampliar, cambiar o quitar la captura antes de enviarla. «Ampliar» abre un visor con fondo oscuro: ciérralo con la X o con Escape. El visor permite revisar la imagen, no recortarla ni ocultar datos.
 
 ## 2. Revisa las señales
 
@@ -21,6 +21,8 @@ Pulsa «Analizar mensaje». Mientras esperas, verás el estado de carga. El aná
 Lee el nivel de riesgo orientativo y las recomendaciones. Abre cada señal para consultar la evidencia, su explicación y los límites del análisis. Revisa siempre el contexto completo del mensaje.
 
 ![Ejemplo de presentación del resultado](imagenes/guia-de-uso/paso-3.png)
+
+En «Entrada y límites del análisis», abre «Captura revisada» y pulsa «Ampliar» para volver a ver la imagen que seleccionaste. Abrirla no hace un segundo envío a Gemini.
 
 Puedes usar «Editar contenido» para corregir la entrada o «Analizar otro mensaje» para empezar de nuevo. Entrada, carga y resultado son estados de una misma pantalla.
 

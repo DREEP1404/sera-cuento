@@ -36,3 +36,9 @@ Comprobación, capturas, revisión separada y límites en [evidencias](../docs/e
 ## CA-17 — Manual de uso documental
 
 La ayuda de tres pasos y sus capturas se conserva en docs/guia-de-uso.md, enlazada desde README. No aparece en los menús activos. GET /como-funciona redirige al inicio sin evaluar contenido ni perder sus recursos documentales. Las propuestas de recuperación y revisión de enlaces no se implementan con este cambio.
+
+## CA-18 — Captura integrada y ampliación (H-073)
+
+La captura seleccionada y su archivo sustituyen el contenido de la misma zona de subida; no aparece un segundo recuadro ni «Vista previa local». Se puede cambiar/quitar la selección y ampliar antes del envío y desde «Captura revisada». El visor oscurece y desenfoca el fondo, mantiene una X accesible, cierra con Escape y devuelve el foco al botón de origen mediante dialog nativo. No carga ni envía archivos por abrirlo. Reemplazo/quitar liberan la vista local anterior; una imagen no decodificable permite seleccionar otra.
+
+Inicio, Guía y Privacidad comparten separación superior en escritorio/móvil. Se conserva el carrusel de seis tarjetas y el flujo entrada/carga/resultado. Evidencias: [comprobaciones de navegador](../docs/evidencias/visor-capturas/checks.json). El recorte aún es propuesta PF-04.
