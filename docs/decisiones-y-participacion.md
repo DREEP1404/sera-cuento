@@ -463,10 +463,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Estado: autorizado; archivos de modelo de datos, arquitectura, specs, trazabilidad e índice de entrega. Permite commits, publicación de la rama y merge revisado. No permite inventar contribuciones, retrofechar commits, atribuir aprobación docente ni cambiar funcionalidades.
 - Relaciona H-061/H-062. Trabajo y comprobación en AI-036 y docs/evidencias/cierre-entregables.md. Revisión humana del registro: pendiente.
 
+## H-064 — Reemplazar el dato estadístico del inicio por el aviso existente
+
+- registrado_en: 2026-12-10T19:32:22-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: solicitud y autorización explícita (paráfrasis).
+- Pide retirar «¿Sabías que…?» y sustituirlo por el bloque inferior mostrado en su segunda captura: tres pasos, «Una orientación, no una garantía» y disponibilidad. Solicita un PR para este cambio. Motivo expresado: considera que el mensaje estadístico no corresponde a lo que desea mostrar en ese espacio.
+- Estado: aplicado localmente en rama ui/aviso-orientacion-inicio; autoriza commit/push y apertura de PR de este ajuste. No se atribuye autorización nueva de merge a main. Conserva el formulario, las advertencias y el análisis. No se interpreta la retirada como refutación del estudio ni se elimina su historia.
+- Relaciona H-063 para conservar el flujo con ramas y revisión; trabajo AI-037. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-064 (siguiente correlativo)
+ID: H-065 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

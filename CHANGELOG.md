@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-10 — Aviso de orientación en inicio (H-064)
+
+- Retirado el bloque «¿Sabías que…?» con el dato estadístico.
+- Pasos, límites y disponibilidad trasladados a ese espacio, sin duplicar el bloque inferior; disposición adaptable a una columna.
+- Formulario y análisis conservados. 60 pruebas aprobadas y revisión visual a siete anchos, sin Gemini. Capturas: [escritorio](docs/evidencias/inicio-orientacion-1440.png) y [móvil](docs/evidencias/inicio-orientacion-390.png).
+
 ## 2026-12-10 — Entregables finales (H-063)
 
 - Especificaciones activas contrastadas con el código; copias anteriores conservadas en docs/historial.
