@@ -542,10 +542,15 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se implementa un pie común en Inicio/Guía/Privacidad con enlaces a esas páginas, mención de Gemini por internet y límites del análisis. Se mantiene el gris oscuro de la familia de la navegación y el contenido de privacidad sin modificaciones. La redacción adicional es propuesta del asistente dentro del alcance solicitado; revisión humana pendiente.
 - Rama ui/footer-gris desde ui/titulo-privacidad (#27 abierto), con PR separado y sin merge. Sin funcionalidades de análisis, servicios, leyes ni datos de contacto nuevos. Autor material: Codex. Relaciona H-074. Revisión humana del registro: pendiente.
 
+## H-076 — Logo en el footer
+
+- registrado_en: 2026-12-11T00:52:28-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): añadir el logo al footer recién creado. Motivo: no expresado.
+- Se reutiliza logo.png en lugar del nombre escrito, manteniendo enlace al inicio y texto alternativo. Ajuste adaptable en el mismo PR #28 abierto; sin recrear el logo, cambios de funcionalidad ni merge. Relaciona H-075. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-076 (siguiente correlativo)
+ID: H-077 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

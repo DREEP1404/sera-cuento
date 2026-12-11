@@ -145,5 +145,15 @@
   "limites": [
     "Chromium comprobado, no auditoría exhaustiva.",
     "Sin cambios en las tres pautas de privacidad ni consultas Gemini."
-  ]
+  ],
+  "logo": {
+    "asset": "sera_cuento/static/logo.png",
+    "natural_size": [
+      1798,
+      875
+    ],
+    "display_width": 160,
+    "checked_loaded": true,
+    "request": "H-076"
+  }
 }
