@@ -1,3 +1,5 @@
+> Registro cronológico: cada entrada describe el estado de su intervención. Las specs activas y la matriz académica describen el estado actual; las afirmaciones antiguas no se reinterpretan como estado vigente.
+
 > Estado: documentación inicial en elaboración. Registro iniciado: 2026-12-02T02:52:12-05:00 (America/Panama). No acredita implementación, pruebas superadas ni aprobación del profesor.
 
 # AI Development Log
@@ -326,3 +328,12 @@ Registro del trabajo de IA realmente realizado. Las decisiones humanas se conser
 - Índice limpio antes de operar; remoto https://github.com/DREEP1404/sera-cuento.git comprobado. Fetch previo: cero commits remotos exclusivos y ocho locales. Push normal confirmado de6f9395d a711d572, sin reescribir historial ni cambiar fechas, identidad de Git, ramas o permisos.
 - Se actualizan únicamente README, AGENTS y registros H-062/AI-035 en un commit documental adicional. Los registros anteriores se conservan como hechos históricos. No se modificó código, no se hicieron llamadas Gemini ni despliegues; las60pruebas ya verificadas en AI-034 no se presentan como repetidas ahora.
 - Las ramas y pull requests se explican como mecanismo de revisión, no se simula su uso retroactivo. La publicación del repositorio no implica publicar un servidor web. La sincronización final se comprueba por hash remoto y estado de Git al finalizar la operación.
+
+## AI-036 — Completar entregables y flujo de revisión
+
+- Registrado: 2026-12-10T19:16:46-05:00; America/Panama. Solicitud H-063. Autor material: asistente principal Codex, sin delegación en esta unidad.
+- Rama real docs/entregables-finales desde main a5d4e2c. Copias exactas de cinco specs y matriz inicial conservadas en docs/historial antes de actualizar; investigación y registros previos preservados.
+- Entregables: specs actuales, modelo de datos transitorios, arquitectura Mermaid/SVG/PNG e imagen original de propuesta, CHANGELOG, trazabilidad, README e índice académico. No se modifica código de aplicación, tests ni dependencias.
+- Verificaciones, hashes de código, límites y enlace de PR en docs/evidencias/cierre-entregables.md. Se ejecutan pruebas existentes y revisión documental; no se envían capturas personales ni se consulta Gemini.
+- La revisión previa a merge se registra por el asistente principal como COMMENT en el PR, anclada al commit revisado. No se presenta como revisión independiente ni aprobación humana. El estado real de merge queda en GitHub; las verificaciones concretas se consignan al concluir, no se anticipa éxito en este registro.
+- Pendientes externos: revisión humana del contenido, preparación de la exposición y envío al profesor por Eric. No se crean nuevas tareas funcionales, PPT ni despliegues.

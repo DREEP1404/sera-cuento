@@ -6,6 +6,8 @@ Eric es el director humano del proyecto. El nombre visible es «¿Será Cuento?�
 
 La aplicación orienta sobre señales de posibles estafas; no garantiza legitimidad ni confirma por sí sola un delito. Web ligera con prioridad de uso desde computadora. PWA se registra como propuesta futura por petición de Eric (H-016), fuera del alcance de la primera entrega. La entrega actual es una primera versión funcional de alcance acotado que se mostrará mediante una demo; la demo no sustituye aplicación, pruebas ni evidencias académicas. Texto o captura de pantalla como entradas. Sin almacenamiento de mensajes o capturas por defecto; historial y SQLite no aprobados.
 
+Actualización H-063: Eric autoriza completar los entregables pendientes, actualizar documentación y trabajar en una rama con pull request y revisión registrada antes de integrar a main. Permite commits, push de esa rama y merge revisado, sin funcionalidades nuevas, despliegue, compras ni reescritura de historial.
+
 ## Roles
 
 - Guía: arquitectura, investigación, especificaciones y organización de documentación, carpetas, skills y MCP.

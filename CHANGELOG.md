@@ -1,0 +1,28 @@
+# Historial de cambios
+
+## 2026-12-10 — Entregables finales (H-063)
+
+- Especificaciones activas contrastadas con el código; copias anteriores conservadas en docs/historial.
+- Modelo final de datos temporales y arquitectura editable/exportada; comparación con la propuesta inicial.
+- Índice académico, atribución de contribuciones y evidencia de pruebas/revisión mediante rama y PR.
+- Sin cambios de código de aplicación, pruebas existentes, dependencias o funcionalidades.
+
+## 2026-12-10 — Consolidación y publicación del trabajo previo (H-061/H-062)
+
+Los commits siguientes agrupan trabajo acumulado; su fecha de Git es la fecha real de consolidación, no la fecha de cada intervención previa. No se reconstruyó un historial ficticio.
+
+| Commit | Área consolidada |
+|---|---|
+| 7074e0f | Dependencias y arranque local. |
+| c5123cd | Investigación, criterios, escenarios y especificaciones. |
+| ed93004 | Coordinación Gemini, catálogo MCP y pruebas. |
+| b36177b | HTTP Flask y transcripción de capturas con Gemini Vision. |
+| f603707 | Logo, capturas reales y Poppins local. |
+| a1cd3a8 | Interfaz adaptable, guía, ayuda, privacidad y estados del analizador. |
+| abc78fd | Skills locales e instrucciones de trabajo. |
+| 711d572 | Decisiones, evaluaciones y registro de la consolidación. |
+| a5d4e2c | Autorización y publicación del historial existente en main. |
+
+## 2026-12-02 — Repositorio inicial
+
+`6f9395d`: commit inicial. No se atribuye su autoría material a partir del nombre configurado en Git. Para fechas y participación previas a la consolidación, consultar [registro humano](docs/decisiones-y-participacion.md) y [AI log](specs/ai-log.md).

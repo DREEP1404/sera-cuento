@@ -456,10 +456,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Pregunta si se pueden utilizar varias ramas y pull requests y concluye con la instrucción de hacer push a main. Motivo adicional: no expresado. Se explica la utilidad de ramas/PR para integrar trabajo futuro y se ejecuta la publicación directa solicitada del historial ya consolidado.
 - Estado comprobado: git fetch muestra cero commits remotos exclusivos y ocho locales; git push origin main publica de6f9395d a711d572 sin forzar. No se crean ramas ni PR artificiales, no se modifica visibilidad ni se despliega la aplicación. Revisión humana del registro: pendiente. Relaciona H-061; ver AI-035.
 
+## H-063 — Completar entregables mediante rama y PR revisado
+
+- registrado_en: 2026-12-10T19:16:46-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: solicitud y autorización explícita (paráfrasis).
+- Pide completar entregables pendientes y actualizar la documentación en el orden propuesto, trabajando en una rama con pull request y revisión antes de integrar a main. Mantiene la restricción de no añadir funcionalidades. Motivo expresado en el contexto: resolver los faltantes de la lista académica.
+- Estado: autorizado; archivos de modelo de datos, arquitectura, specs, trazabilidad e índice de entrega. Permite commits, publicación de la rama y merge revisado. No permite inventar contribuciones, retrofechar commits, atribuir aprobación docente ni cambiar funcionalidades.
+- Relaciona H-061/H-062. Trabajo y comprobación en AI-036 y docs/evidencias/cierre-entregables.md. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-063 (siguiente correlativo)
+ID: H-064 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

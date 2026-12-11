@@ -4,7 +4,7 @@ Primera versión local de una aplicación universitaria de orientación sobre po
 
 ## Estado actual
 
-Web Flask/Jinja con CSS/JavaScript propios; extracción de capturas mediante Gemini con visión; Gemini por internet; consulta real de ocho criterios versionados mediante MCP por stdio. La interfaz está adaptada al boceto de Stitch y utiliza el logo aportado por Eric, con cabecera gris oscuro y páginas informativas locales. El trabajo existente se consolida mediante commits locales por áreas. La consolidación se subió a GitHub en main por autorización posterior de Eric. La aplicación continúa siendo local; no se ha desplegado en un servicio público.
+Web Flask/Jinja con CSS/JavaScript propios; extracción de capturas mediante Gemini con visión; Gemini por internet; consulta real de ocho criterios versionados mediante MCP por stdio. La interfaz está adaptada al boceto de Stitch y utiliza el logo aportado por Eric, con cabecera gris oscuro y páginas informativas locales. El trabajo previo se consolidó por áreas y se publicó en main con autorización de Eric. Los entregables finales se preparan en la rama docs/entregables-finales mediante PR y revisión registrada. La aplicación continúa siendo local; no se ha desplegado en un servicio público.
 
 Las verificaciones y limitaciones se mantienen en [evidencias de primera versión](docs/evidencias/primera-version.md). No son un estudio de exactitud del clasificador ni validación del profesor.
 
@@ -32,7 +32,7 @@ Configura GEMINI_API_KEY como variable de usuario de Windows o entorno del proce
 ## Usar la demo
 
 1. Elige texto o captura; conserva contexto y usa ejemplos sintéticos.
-2. Texto de hasta6000caracteres; una imagen de hasta5MiB y12millones de píxeles.
+2. Texto de hasta 6.000 caracteres; una imagen de hasta 5 MiB y 12 millones de píxeles.
 3. Pulsa Analizar mensaje. Se ejecuta análisis y revisión; el tiempo depende de la API.
 4. Lee la evidencia, sus límites y la recomendación. Falta de evidencia y fallo técnico se muestran por separado, ambos indeterminados.
 5. Una entrada vacía o inválida se rechaza sin asignar riesgo.
@@ -68,3 +68,13 @@ Una llamada de visión transcribe, y las dos llamadas de análisis/revisión sig
 Los commits de consolidación se crean el 10 de diciembre de 2026, con sus fechas reales. Agrupan trabajo acumulado previamente; no representan que todo se desarrolló ese día ni reconstruyen commits retroactivos. Los registros existentes en docs/decisiones-y-participacion.md y specs/ai-log.md conservan las fechas documentadas de las intervenciones.
 
 La interfaz actual utiliza Poppins alojada localmente, una fuente identificada de APC Experian para el dato de inicio y estilos adaptables. Las skills de diseño están dentro de .agents/skills, con procedencias fijadas en sources.json; son herramientas de desarrollo, no dependencias del servidor.
+
+## Entregables y documentación vigente
+
+- [Matriz académica y evidencias](docs/requisitos-academicos.md).
+- [Modelo de datos](docs/modelo-de-datos.md) y [arquitectura final](specs/architecture.md) ([PNG](docs/diagramas/arquitectura-final.png), [SVG](docs/diagramas/arquitectura-final.svg), [fuente editable](docs/diagramas/arquitectura-final.mmd)).
+- [Alcance](specs/outcome.md), [reglas](specs/business-rules.md), [API y MCP](specs/api.md), [aceptación](specs/acceptance-criteria.md).
+- [Historial de cambios](CHANGELOG.md), [atribución humano/agente](docs/trazabilidad.md), [AI Development Log](specs/ai-log.md).
+- [Comprobación y PR de cierre](docs/evidencias/cierre-entregables.md). Las versiones anteriores están en [historial documental](docs/historial/README.md).
+
+Los errores técnicos, límites de transcripción y ausencia de validación representativa siguen documentados. La aprobación del profesor y el envío de la entrega no se infieren del cierre de issues o de este índice.
