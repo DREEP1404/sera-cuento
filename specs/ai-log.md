@@ -419,3 +419,16 @@ Registro del trabajo de IA realmente realizado. Las decisiones humanas se conser
 
 - Registrado: 2026-12-11T00:32:36-05:00; America/Panama. H-074. Autor/revisor: asistente principal Codex. Solo se sustituye el texto de privacy-history-title; permanece su identificador accesible, párrafo, estilos y comportamiento. La propuesta abreviada conserva «como historial» para no contradecir los temporales técnicos ni las condiciones externas explicadas debajo.
 - Verificación: renderizado local de GET /privacidad con Flask y diff sin errores; no se añaden pruebas para este ajuste de texto ni se llama Gemini. Rama/PR propios desde main; aplicación local reiniciada para servir la plantilla actual. Sin merge.
+
+## AI-046 — Footer gris común con enlaces y límites del análisis
+
+- Registrado: 2026-12-11T00:43:23-05:00; America/Panama. H-075. Implementador/revisor: asistente principal Codex, sin delegación ni aprobación humana atribuida. Rama ui/footer-gris; #27 abierto se usa como base para conservar el título abreviado pendiente de integrar.
+- Plantilla compartida _footer.html incluida por index.html e info_base.html; footer.css limita estilos al pie, con gris oscuro, Poppins existente, tres columnas en escritorio, dos en tamaño intermedio y una en móvil. Enlaces a Inicio/Guía/Privacidad con objetivos táctiles mínimos44px, foco visible y contraste medido mínimo10.61:1. Mención del proveedor y límites ya existentes, sin promesas nuevas. Privacidad conserva exactamente sus tres pautas y el recuadro de Gemini; no se toca su plantilla.
+- 61 pruebas existentes aprobadas en0.833s; git diff --check correcto. Chromium: tres rutas×cinco anchos1440/1024/768/390/320, un footer semántico, tres enlaces correctos, gris computado, sin overflow, tres pautas conservadas, navegación por clic y teclado y ausencia de errores JS. Ningún análisis ni consulta Gemini. Capturas de escritorio/móvil inspeccionadas; evidencia en docs/evidencias/footer-gris/checks.json.
+- Modern Web Guidance consultada para CSS Layouts: Grid/Flex con minmax(0,fr), orden DOM constante y sin ocultar overflow para disimularlo. Detector ejecutado una vez; persisten limitaciones conocidas para Jinja, jerarquía tipográfica calculada sin hojas resueltas e imágenes dinámicas ocultas sin src inicial, ajenas al footer. No se silencian reglas ni se cambian esos componentes.
+- Sin Python, APIs, motor, dependencias o funciones nuevas. Se mantiene el servidor local; PR abierto y revisión técnica registrada antes de cualquier integración. Resultado Sonar remoto se documenta en el PR tras comprobar el SHA correspondiente.
+
+## AI-047 — Logo existente en el footer
+
+- Registrado: 2026-12-11T00:52:28-05:00; America/Panama. H-076. Autor/revisor: Codex, asistente principal. Sustituye el nombre escrito por el logo existente en _footer.html, conserva enlace al inicio/nombre accesible y tamaño proporcional en footer.css. Sin modificar la imagen original ni añadir dependencias.
+- Comprobación del recurso y renderizado en escritorio/móvil; navegación y adaptación del footer comprobadas de nuevo con el mismo recorrido de tres páginas/cinco anchos de AI-046. Sin consultas Gemini ni pruebas nuevas para este ajuste visual. Evidencias del footer actualizadas; cambio publicado en el mismo PR #28 para revisión, sin merge.

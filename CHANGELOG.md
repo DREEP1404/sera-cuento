@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-11 — Footer gris compartido (H-075)
+
+- Pie adaptable con enlaces a Inicio, Guía y Privacidad, mención de Gemini y límites del análisis. Las tres pautas de Privacidad permanecen intactas.
+- 61 pruebas aprobadas y verificación en navegador a cinco anchos. [Evidencias](docs/evidencias/footer-gris/checks.json).
+
+
 ## 2026-12-11 — Capturas ampliables y títulos alineados (H-073)
 
 - Imagen y archivo en el propio recuadro de subida, con Cambiar/Quitar/Ampliar. Visor con X y Escape antes del envío y desde el resultado; fondo oscuro y borroso.
