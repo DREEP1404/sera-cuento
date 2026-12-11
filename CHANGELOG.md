@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-10 — Cierre de la guía con orientación adicional (H-070)
+
+- Pregunta «¿Tienes dudas sobre un mensaje que recibiste?» completamente en negrita.
+- Sexta tarjeta explica que las formas de engaño cambian y aconseja hacer una pausa, verificar por otra vía y buscar apoyo. Conserva cinco capturas y seis posiciones en el carrusel.
+- [Escritorio](docs/evidencias/guia-sexta/guia-1440.png), [móvil](docs/evidencias/guia-sexta/guia-390.png), [comprobaciones](docs/evidencias/guia-sexta/checks.json).
+
 ## 2026-12-10 — Esqueleto inicial y raya del navbar (H-069)
 
 - Skeleton de la estructura real de cada pantalla durante su preparación, sin círculo ni fundido global.

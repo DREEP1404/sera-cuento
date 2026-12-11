@@ -10,3 +10,13 @@
 @media(min-width:901px){.guide-help-link{margin-left:auto}}
 @media(max-width:680px){.guide-help p{min-width:0}}
 .guide-intro,.guide-intro>p{max-width:none}
+
+/* El cierre es orientación general, no un sexto caso ni una captura recreada. */
+.guide-card-reminder{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.guide-card-reminder .guide-description+.guide-description{margin-top:18px}
+.guide-reminder-actions{min-width:0;border-top:2px solid var(--line);padding-top:24px}
+.guide-reminder-actions h3{font-size:18px;font-weight:700;line-height:1.5;margin:0 0 20px;color:var(--primary)}
+.guide-reminder-steps{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.guide-reminder-steps li{font-size:15px;line-height:1.8;color:var(--muted)}
+.guide-reminder-steps strong{font-weight:700;color:var(--primary)}
+@media(max-width:900px){.guide-card-reminder{grid-template-columns:minmax(0,1fr)}.guide-reminder-actions{padding-top:20px}.guide-reminder-steps li{font-size:14px}}

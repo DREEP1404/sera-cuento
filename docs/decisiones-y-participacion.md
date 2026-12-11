@@ -501,10 +501,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Estado: nueva implementación desde main 34adea1 en ui/esqueleto-navbar, con PR dirigido a main; no se integra en esta unidad. Esqueleto sobre contenido real y raya viajera; no abre las páginas intermedias. Movimiento reducido estático y alternativas sin JS/storage. Motivo expresado: la explicación anterior era ambigua y el fundido no era el efecto deseado.
 - Sustituye H-068 en diseño, conserva H-065/H-067 y el alcance del analizador. Ver AI-040. Revisión humana del registro: pendiente.
 
+## H-070 — Pregunta completa en negrita y sexta tarjeta de orientación
+
+- registrado_en: 2026-12-10T20:51:14-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: corrección de texto y solicitud de contenido (paráfrasis).
+- Pide que toda la pregunta «¿Tienes dudas sobre un mensaje que recibiste?» esté en negrita y añadir una sexta tarjeta grande al carrusel. Quiere explicar que las formas de engaño cambian y las cinco presentadas no son las únicas; recomendar calma y verificación sin afirmar que el sistema es incapaz de cubrirlas.
+- Estado: implementado en ui/guia-recordatorio, separada sobre la rama del PR #23 todavía abierto. El asistente concreta el texto «Estas no son las únicas formas de engaño» con tres acciones: pausa, verificación por un contacto conocido y apoyo. No usa cifras de prevalencia, un ranking de las cinco más frecuentes ni advertencias fatalistas. Motivo expresado: completar la orientación de la guía con un mensaje claro; Eric delega su redacción.
+- Se mantienen cinco casos/capturas y se añade un recordatorio, no un sexto fraude ni una captura inventada. Relaciona H-069; comprobaciones AI-041. Revisión humana del texto final y del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-070 (siguiente correlativo)
+ID: H-071 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
