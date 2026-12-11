@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='fonts/poppins.css') }}">
 <link rel="stylesheet" href="{{ url_for('static',filename='app.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='info.css') }}">{% block page_styles %}{% endblock %}<link rel="stylesheet" href="{{ url_for('static',filename='ui.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='page-shell.css') }}">
 <script src="{{ url_for('static', filename='page-shell.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}">
 </head>
 
 <body>
@@ -21,7 +22,7 @@
 <p id="page-load-status" class="sr-only" role="status" aria-live="polite"></p>
 <main id="contenido" class="info-shell">{% block page_content %}{% endblock %}</main>
 
-<footer class="site-footer"><div class="wrap footer-inner"><span>¿Será Cuento?</span><span>Revisa con calma. Verifica por una vía conocida.</span></div></footer>
+{% include "_footer.html" %}
 
 {% block page_scripts %}{% endblock %}
 
