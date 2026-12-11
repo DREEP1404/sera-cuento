@@ -48,3 +48,9 @@ Estado: propuesta explicada antes de programar. Eric autoriza trasladar la ayuda
 - Puede comenzar con contenido revisado y decisiones predefinidas, sin Gemini ni registro de las selecciones. Las fuentes deberán mantenerse y los enlaces verificarse antes de publicar la pantalla. No se configura un diagnóstico automático o un chatbot en esta propuesta.
 - Fundamento inicial: [FTC, respuesta a una estafa](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed) distingue dinero, acceso e información de cuentas; [FTC, phishing](https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams) orienta ante posible software dañino; [Banco General Panamá](https://www.bgeneral.com/personas/seguridad/) indica contactar al banco, preservar información y detener pagos adicionales ante sospecha de fraude. Se toman principios técnicos; no se trasladan teléfonos, procedimientos legales o derechos de Estados Unidos a Panamá.
 - Pendiente de decisión: escenarios de la primera versión, fuentes/canales panameños necesarios, nombre definitivo y redacción de cada recorrido. No se añaden leyes ni denuncias automáticas, compras, APIs o servicios por esta consulta.
+
+## PF-04 — Recortar una captura antes de enviarla (H-073)
+
+Estado: propuesta consultada por Eric; no implementada ni aprobada como parte del visor. Puede facilitar retirar zonas innecesarias o información personal sin salir de la aplicación.
+
+Si se aprueba, el recorte debe realizarse localmente antes del envío, permitir cancelar/restaurar y mostrar exactamente qué archivo se enviará. Habrá que comprobar orientación, calidad de lectura, límites de tamaño y uso accesible con teclado/táctil. Editar después del análisis debe requerir un análisis nuevo y conservar la distinción entre captura evaluada y nueva entrada. Recortar elimina lo que queda fuera del área elegida; no anonimiza datos que permanezcan dentro. No se propone envío adicional ni edición mediante una API de IA.
