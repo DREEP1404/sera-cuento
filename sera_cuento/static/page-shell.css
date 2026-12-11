@@ -1,0 +1,36 @@
+/* Page preparation paints the real layout as a skeleton; no full-screen fade or spinner. */
+:root{font-size-adjust:.548}
+html{scrollbar-gutter:stable}
+.main-nav{position:relative}
+.main-nav a{white-space:nowrap;position:relative}
+.main-nav a[aria-current=page],.main-nav a:hover{background:transparent}
+.main-nav a[aria-current=page]{text-decoration:none}
+.main-nav a[aria-current=page]::after{content:"";position:absolute;inset:auto 12px 0;block-size:3px;background:#83d8f0;border-radius:2px}
+.main-nav[data-indicator] a[aria-current=page]::after{display:none}
+.main-nav[data-indicator]::after{content:"";position:absolute;inset:0 auto auto 0;inline-size:var(--nav-w);block-size:3px;border-radius:2px;background:#83d8f0;transform:translate(var(--nav-x),var(--nav-y));pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .main-nav[data-indicator][data-indicator-motion]::after{transition:transform 280ms cubic-bezier(.22,.8,.22,1),inline-size 280ms cubic-bezier(.22,.8,.22,1)}
+}
+/* Aria-busy, inert and aria-hidden are added/removed together by page-shell.js. */
+.page-preparing #contenido[aria-busy=true] *{color:transparent!important;text-decoration-color:transparent!important;text-shadow:none!important}
+.page-preparing #contenido[aria-busy=true]{--skeleton-tone:#dbe5eb;--skeleton-highlight:#e7eef2;cursor:default;user-select:none}
+.page-preparing #contenido[aria-busy=true] :is(h1,h2,h3,p,li,summary,label,.field-foot span,.content-badge,.privacy-return>a,.privacy-return>span){position:relative;color:transparent!important;text-shadow:none!important}
+.page-preparing #contenido[aria-busy=true] :is(h1,h2,h3,p,li,summary,label,.field-foot span,.content-badge,.privacy-return>a,.privacy-return>span) *{color:transparent!important;text-decoration-color:transparent!important}
+.page-preparing #contenido[aria-busy=true] :is(h1,h2,h3,p,li,summary,label,.field-foot span,.content-badge,.privacy-return>a,.privacy-return>span)::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 .35em,var(--skeleton-tone) .35em 1.1em,transparent 1.1em 1.9em);border-radius:4px}
+.page-preparing #contenido[aria-busy=true] :is(h1,h2,h3)::after{inline-size:78%;background:var(--skeleton-tone);inset-block:.18em .18em}
+.page-preparing #contenido[aria-busy=true] :is(button,input,textarea){color:transparent!important;caret-color:transparent;border-color:var(--skeleton-tone)!important;background:var(--skeleton-tone)!important;box-shadow:none}
+.page-preparing #contenido[aria-busy=true] :is(button,input,textarea)::placeholder{color:transparent}
+.page-preparing #contenido[aria-busy=true] :is(svg,button>*){visibility:hidden}
+.page-preparing #contenido[aria-busy=true] img{object-position:-9999px 0;background:var(--skeleton-tone)}
+.page-preparing #contenido[aria-busy=true] a{text-decoration-color:transparent}
+@media(prefers-reduced-motion:no-preference){
+ .page-preparing #contenido[aria-busy=true] :is(h1,h2,h3,p,li,summary,label,.field-foot span,.content-badge,.privacy-return>a,.privacy-return>span)::after{background-image:linear-gradient(100deg,transparent 30%,var(--skeleton-highlight) 48%,transparent 66%),repeating-linear-gradient(to bottom,transparent 0 .35em,var(--skeleton-tone) .35em 1.1em,transparent 1.1em 1.9em);background-size:240% 100%,100% 100%;animation:skeleton-sweep 1600ms linear infinite}
+ .page-preparing #contenido[aria-busy=true] :is(h1,h2,h3)::after{background-color:var(--skeleton-tone);background-image:linear-gradient(100deg,transparent 30%,var(--skeleton-highlight) 48%,transparent 66%)}
+}
+@keyframes skeleton-sweep{from{background-position:120% 0,0 0}to{background-position:-120% 0,0 0}}
+@media(forced-colors:active){
+ .main-nav[data-indicator]::after,.main-nav a[aria-current=page]::after{background:Highlight;forced-color-adjust:none}
+ .page-preparing #contenido[aria-busy=true] *{color:transparent!important;text-decoration-color:transparent!important;text-shadow:none!important}
+.page-preparing #contenido[aria-busy=true]{--skeleton-tone:GrayText;--skeleton-highlight:GrayText}
+ .page-preparing #contenido[aria-busy=true] :is(h1,h2,h3,p,li,summary,label,input,textarea,button,img,.field-foot span,.content-badge,.privacy-return>a,.privacy-return>span){forced-color-adjust:none}
+}

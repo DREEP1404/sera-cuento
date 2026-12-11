@@ -59,6 +59,13 @@ class AppContractTests(unittest.TestCase):
         self.assertIn(b'csrf_token', response.data)
         self.assertIn('orientativ', response.get_data(as_text=True).lower())
 
+    def test_legacy_help_redirects_to_home_without_analysis(self):
+        response = self.client.get('/como-funciona')
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.headers['Location'], '/')
+        self.assertEqual(self.client.get(response.headers['Location']).status_code, 200)
+        self.assertFalse(self.engine.calls)
+
     def test_text_runs_without_image(self):
         response = self.submit(texto='Tenemos clase mañana.')
         self.assertEqual(response.status_code, 200)

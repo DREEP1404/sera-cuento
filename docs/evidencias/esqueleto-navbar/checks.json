@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "routes": 4,
+      "status": "OK",
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "routes": 4,
+      "status": "OK",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "routes": 4,
+      "status": "OK",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "routes": 4,
+      "status": "OK",
+      "errors": []
+    },
+    {
+      "width": 320,
+      "routes": 4,
+      "status": "OK",
+      "errors": []
+    }
+  ],
+  "slowLoading": {
+    "busy": "true",
+    "inert": true,
+    "hidden": "true",
+    "status": "Preparando la página…"
+  },
+  "historyKeyboard": "OK",
+  "storageBlocked": "OK",
+  "withoutJS": "OK",
+  "fontFailure": "OK",
+  "watchdog": "OK",
+  "registrado_en": "2026-12-10T20:25:21-05:00",
+  "unittest": {
+    "count": 60,
+    "result": "OK",
+    "seconds": 0.773
+  },
+  "javascript_syntax": "node --check page-shell.js OK",
+  "gemini_calls": 0,
+  "analyzer_flow": "Entrada/carga/resultado/reinicio y selector de imagen; respuesta explícitamente interceptada, siete anchos.",
+  "limitations": [
+    "Solo Chromium comprobado; no auditoría universal de accesibilidad ni rendimiento.",
+    "Las capturas visuales preceden al último límite de 2.5s para fuentes que nunca responden; el ajuste no cambia el recorrido normal y las comprobaciones funcionales se repitieron después."
+  ]
+}

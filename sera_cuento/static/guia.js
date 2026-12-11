@@ -24,7 +24,7 @@
     previous.disabled = index === 0;
     next.disabled = index === slides.length - 1;
     counter.textContent = `${index + 1} / ${slides.length}`;
-    if (announce) announcement.textContent = `Ejemplo ${index + 1} de ${slides.length}: ${slides[index].dataset.guideTitle}.`;
+    if (announce) announcement.textContent = `Tarjeta ${index + 1} de ${slides.length}: ${slides[index].dataset.guideTitle}.`;
   }
 
   previous.addEventListener('click', () => { showSlide(index - 1); });

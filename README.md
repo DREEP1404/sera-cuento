@@ -31,6 +31,8 @@ Configura GEMINI_API_KEY como variable de usuario de Windows o entorno del proce
 
 ## Usar la demo
 
+Consulta [Cómo funciona: manual de uso con capturas](docs/guia-de-uso.md).
+
 1. Elige texto o captura; conserva contexto y usa ejemplos sintéticos.
 2. Texto de hasta 6.000 caracteres; una imagen de hasta 5 MiB y 12 millones de píxeles.
 3. Pulsa Analizar mensaje. Se ejecuta análisis y revisión; el tiempo depende de la API.

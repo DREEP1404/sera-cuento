@@ -1,5 +1,36 @@
 # Historial de cambios
 
+## 2026-12-11 — Capturas ampliables y títulos alineados (H-073)
+
+- Imagen y archivo en el propio recuadro de subida, con Cambiar/Quitar/Ampliar. Visor con X y Escape antes del envío y desde el resultado; fondo oscuro y borroso.
+- Separación superior común en Inicio, Guía y Privacidad. Carrusel y funcionamiento del análisis conservados.
+- 61 pruebas aprobadas y controles de navegador con fixture sintético/respuestas simuladas. [Evidencias](docs/evidencias/visor-capturas/checks.json). Recorte registrado solo como propuesta PF-04.
+
+
+## 2026-12-10 — Cómo funciona pasa a documentación (H-072)
+
+- Manual de uso con tres capturas en docs/guia-de-uso.md y enlace desde README; archivos originales conservados como historia.
+- Ayuda retirada del menú; dirección antigua redirige al inicio. Inicio/Guía/Privacidad y su indicador permanecen operativos.
+- Recuperación y revisión de enlaces documentadas solo como propuestas; no se programan todavía. 61 pruebas aprobadas y traslado verificado.
+
+## 2026-12-10 — Semántica accesible del carrusel (H-071)
+
+- Corregidos los tres patrones role=group señalados por SonarCloud del PR #24 mediante artículos nativos y fieldset/legend para sus controles; contenido y aspecto conservados.
+- 60 pruebas aprobadas y navegación/nombres accesibles comprobados en cinco anchos; sin modificar reglas del analizador estático.
+
+## 2026-12-10 — Cierre de la guía con orientación adicional (H-070)
+
+- Pregunta «¿Tienes dudas sobre un mensaje que recibiste?» completamente en negrita.
+- Sexta tarjeta explica que las formas de engaño cambian y aconseja hacer una pausa, verificar por otra vía y buscar apoyo. Conserva cinco capturas y seis posiciones en el carrusel.
+- [Escritorio](docs/evidencias/guia-sexta/guia-1440.png), [móvil](docs/evidencias/guia-sexta/guia-390.png), [comprobaciones](docs/evidencias/guia-sexta/checks.json).
+
+## 2026-12-10 — Esqueleto inicial y raya del navbar (H-069)
+
+- Skeleton de la estructura real de cada pantalla durante su preparación, sin círculo ni fundido global.
+- Fondo activo del navbar sustituido por raya que viaja entre etiquetas; movimiento reducido y alternativas sin JS/storage.
+- #20/#21 integrados por Eric y comprobados. #22 descartado, cerrado sin merge y conservado como historial. Esta alternativa parte de main.
+- [Esqueleto](docs/evidencias/esqueleto-navbar/esqueleto-privacidad.png), [recorrido normal](docs/evidencias/esqueleto-navbar/normal-filmstrip.png), [reducido](docs/evidencias/esqueleto-navbar/reduced-filmstrip.png), [comprobaciones](docs/evidencias/esqueleto-navbar/checks.json), [revisión](docs/evidencias/esqueleto-navbar/revision.json).
+
 ## 2026-12-10 — Privacidad en dos columnas (H-065/H-067)
 
 - Texto distribuido en dos mitades sobre 900 px y una columna en pantallas pequeñas; título y retorno a ancho completo.

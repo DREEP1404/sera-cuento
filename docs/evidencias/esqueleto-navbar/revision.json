@@ -1,0 +1,24 @@
+{
+  "registrado_en": "2026-12-10T20:25:21-05:00",
+  "revisor": "/root/skeleton_motion_review; agente separado sin historial heredado",
+  "initial_disposition": "fix",
+  "final_disposition": "ship",
+  "scope": "Inicio → Privacidad, 1440x1000, normal/reducido; PNG, filmstrips y reportes, sin navegador del revisor",
+  "resolved": [
+    "Indicador ya parte de Inicio antes del primer pintado, sin flash previo en Privacidad.",
+    "Fallback y pseudoindicador alineados visualmente en la captura.",
+    "Logo completo con precarga/decodificación prioritaria.",
+    "Fotogramas ordenados por timestamp, sin reversas artificiales.",
+    "Movimiento reducido con primera posición fija en el destino."
+  ],
+  "keep": [
+    "Esqueleto del contenido real sin spinner ni fundido global.",
+    "Recorrido único de la raya durante 280ms pasando por las opciones intermedias.",
+    "Contenido y esqueleto conservan composición."
+  ],
+  "limits": [
+    "No aprobación humana ni benchmark de fluidez.",
+    "En un fotograma intermedio el enlace de retorno termina de pintarse después del resto; presente y operativo en el final.",
+    "Las demás rutas/tamaños se comprobaron funcionalmente por el asistente principal, no se amplía la revisión visual del agente."
+  ]
+}

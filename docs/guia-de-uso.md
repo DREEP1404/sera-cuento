@@ -1,0 +1,38 @@
+# Cómo funciona ¿Será Cuento?
+
+Manual de uso trasladado desde la pantalla anterior por decisión de Eric. Conserva sus tres pasos y capturas; no incorpora las propuestas de recuperación ni revisión de enlaces.
+
+## 1. Comparte el contenido
+
+Abre la aplicación local en http://127.0.0.1:8080. Pega el texto o selecciona una captura PNG/JPEG en la que se vea el mensaje completo. Revisa y oculta los datos personales antes de enviarlo. No necesitas registrarte ni conectar tus chats.
+
+![Formulario de entrada de la aplicación](imagenes/guia-de-uso/paso-1.png)
+
+Se admite una modalidad por análisis: texto de hasta 6.000 caracteres o una imagen de hasta 5 MiB y 12 millones de píxeles. Seleccionar una imagen la muestra en el mismo recuadro junto con su archivo; se envía al pulsar «Analizar mensaje». Puedes ampliar, cambiar o quitar la captura antes de enviarla. «Ampliar» abre un visor con fondo oscuro: ciérralo con la X o con Escape. El visor permite revisar la imagen, no recortarla ni ocultar datos.
+
+## 2. Revisa las señales
+
+Pulsa «Analizar mensaje». Mientras esperas, verás el estado de carga. El análisis utiliza Gemini por internet para revisar el contenido que compartiste. La aplicación no visita enlaces ni verifica quién envió el mensaje.
+
+![Estado de análisis en curso](imagenes/guia-de-uso/paso-2.png)
+
+## 3. Decide con más información
+
+Lee el nivel de riesgo orientativo y las recomendaciones. Abre cada señal para consultar la evidencia, su explicación y los límites del análisis. Revisa siempre el contexto completo del mensaje.
+
+![Ejemplo de presentación del resultado](imagenes/guia-de-uso/paso-3.png)
+
+En «Entrada y límites del análisis», abre «Captura revisada» y pulsa «Ampliar» para volver a ver la imagen que seleccionaste. Abrirla no hace un segundo envío a Gemini.
+
+Puedes usar «Editar contenido» para corregir la entrada o «Analizar otro mensaje» para empezar de nuevo. Entrada, carga y resultado son estados de una misma pantalla.
+
+## Límites que debes conocer
+
+- Riesgo bajo indica ausencia de señales preocupantes identificadas en el contenido revisado; **no significa mensaje seguro**.
+- Falta de contexto y fallo técnico son estados diferentes; ambos pueden impedir una evaluación concluyente. Una entrada inválida se rechaza sin asignarle nivel.
+- Si compartes una captura, todo su contenido visual se envía a Gemini antes de minimizar el texto transcrito. Oculta los datos sensibles antes de enviarla. En texto, la minimización es parcial y puede fallar.
+- No hay historial propio de mensajes o capturas; eso no equivale a retención cero por parte del proveedor. Consulta Privacidad en la aplicación.
+
+Las capturas son las mismas de la guía anterior, conservadas sin recrearlas; la tercera ilustra un resultado previo, no una nueva consulta realizada durante este traslado. No reflejan necesariamente cada detalle del diseño más reciente.
+
+La dirección antigua `/como-funciona` redirige al inicio. La plantilla y estilos originales permanecen como [historial](historial/como-funciona/README.md). Instalación, ejecución y pruebas en el [README principal](../README.md); contrato vigente en [API](../specs/api.md).

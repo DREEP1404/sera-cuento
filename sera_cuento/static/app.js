@@ -12,6 +12,31 @@
   const loadingRegion = document.getElementById('loading-region');
   const progress = document.getElementById('progress');
   let previewUrl = null;
+  const viewer = document.getElementById('capture-viewer');
+  const viewerImage = document.getElementById('capture-viewer-image');
+  const captureZone = document.getElementById('capture-zone');
+
+  function closeViewer() {
+    if (viewer.open) viewer.close();
+    viewerImage.removeAttribute('src');
+    document.getElementById('capture-viewer-filename').textContent = '';
+  }
+
+  document.querySelectorAll('[data-capture-viewer]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!previewUrl || inFlight) return;
+      viewerImage.src = previewUrl;
+      document.getElementById('capture-viewer-filename').textContent = image.files[0].name;
+      viewer.showModal();
+      viewer.querySelector('.capture-viewer-stage').scrollTop = 0;
+    });
+  });
+  viewer.addEventListener('close', () => {
+    // Native dialog restores focus and handles Escape; only release the view here.
+    viewerImage.removeAttribute('src');
+    document.getElementById('capture-viewer-filename').textContent = '';
+    viewer.returnValue = '';
+  });
   const riskLabels = { bajo: 'Bajo', medio: 'Medio', alto: 'Alto', indeterminado: 'Indeterminado' };
   const stateLabels = { evaluado: 'Análisis del contenido', evidencia_insuficiente: 'Falta información', fallo_tecnico: 'No se pudo completar el análisis' };
   let inFlight = false;
@@ -27,6 +52,7 @@
   }
 
   function clearResult() {
+    closeViewer();
     content.hidden = true;
     setView('entry');
     document.querySelectorAll('.processing-details').forEach(detail => { detail.open = false; });
@@ -39,6 +65,10 @@
   }
 
   function clearPreview() {
+    closeViewer();
+    captureZone.classList.remove('has-capture');
+    document.getElementById('capture-empty').hidden = false;
+    image.hidden = false;
     document.getElementById('image-preview').hidden = true;
     document.getElementById('image-preview-img').removeAttribute('src');
     document.getElementById('result-image-preview').hidden = true;
@@ -54,6 +84,9 @@
     previewUrl = URL.createObjectURL(file);
     document.getElementById('image-preview-img').src = previewUrl;
     document.getElementById('image-preview').hidden = false;
+    document.getElementById('capture-empty').hidden = true;
+    image.hidden = true;
+    captureZone.classList.add('has-capture');
   }
 
   function clearError() { errorBox.hidden = true; errorBox.textContent = ''; }
@@ -93,6 +126,7 @@
     if (form.elements.modo.value === 'imagen') image.disabled = busy;
     document.getElementById('clear-button').disabled = busy;
     document.getElementById('image-remove').disabled = busy;
+    document.getElementById('image-change').disabled = busy;
   }
 
   function stringList(value) { return Array.isArray(value) && value.every(item => typeof item === 'string'); }
@@ -174,6 +208,16 @@
     clearError();
     clearResult();
   });
+  document.getElementById('image-change').addEventListener('click', () => {
+    if (!inFlight) image.click();
+  });
+  document.getElementById('image-preview-img').addEventListener('error', () => {
+    if (!previewUrl) return;
+    image.value = '';
+    document.getElementById('file-description').textContent = '';
+    clearPreview();
+    showError('No pudimos mostrar la captura. Selecciona otra imagen PNG o JPG.');
+  });
   image.addEventListener('change', () => {
     const file = image.files[0];
     document.getElementById('file-description').textContent = file ? file.name : '';
@@ -251,7 +295,7 @@
   document.getElementById('edit-button').addEventListener('click', () => {
     if (inFlight) return;
     clearResult();
-    (form.elements.modo.value === 'imagen' ? image : text).focus();
+    (form.elements.modo.value === 'imagen' ? document.getElementById('image-change') : text).focus();
   });
   window.addEventListener('pagehide', clearPreview);
   fetch('/api/estado', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })

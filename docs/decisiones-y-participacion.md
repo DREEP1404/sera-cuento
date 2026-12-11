@@ -485,10 +485,55 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - registrado_en: 2026-12-10T19:39:51-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: corrección de diseño explícita (paráfrasis).
 - Pide mantener las condiciones de Gemini dentro de su recuadro celeste anterior. Estado: aplicado al aviso del proveedor en la columna derecha; en móvil vuelve al flujo de una columna. Mantiene contenido, enlace, fondo celeste, borde y esquinas redondeadas. Relaciona H-065; comprobación en AI-038. Revisión humana del registro: pendiente.
 
+## H-068 — Implementar una transición suave entre páginas en otro PR
+
+- registrado_en: 2026-12-10T19:52:42-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: solicitud explícita (paráfrasis).
+- Retoma H-066: pide animación suave al cambiar de pantalla sin que el texto parezca agrandarse, en un PR separado. Estado: implementado en rama ui/transiciones-paginas desde ui/privacidad-split (1b26b02), conservando los PR #20/#21 abiertos. Autoriza este cambio y su PR, sin ampliar el análisis ni integrar a main en esta unidad.
+- Motivo expresado: cambio de pantalla percibido como aumento del texto. Comprobación reproducible identifica cambio de métricas por font-size-adjust:from-font durante carga de Poppins; el ajuste se estabiliza y se añade fundido por opacidad con movimiento reducido respetado. No se promete eliminar toda sustitución de fuente en una carga fría demorada. Revisión humana del registro: pendiente. Ver AI-039.
+
+- Nota de historial H-069: entrada recuperada del PR #22 no integrado, conservada como antecedente. El fundido fue descartado después por Eric; no describe código vigente en main.
+
+## H-069 — Sustituir el fundido por esqueleto y raya móvil del navbar
+
+- registrado_en: 2026-12-10T20:25:21-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: aclaración, rechazo de propuesta y nueva solicitud (paráfrasis).
+- Aclara que buscaba una carga de esqueleto de la pantalla de destino, sin indicador circular ni el efecto de iluminar/apagar del fundido. Pide no integrar el PR #22 y conservarlo como historia. Solicita otro PR con el skeleton y un indicador de navegación de raya inferior que se desplace suavemente entre las opciones, sustituyendo el fondo celeste.
+- Eric reporta haber integrado los otros dos PR. Comprobación remota: #20 MERGED en 34adea1 sobre main; #21 MERGED en 077ce47 sobre la rama del #20, incluido después en main. #22 cerrado sin merge por esta solicitud; rama, commits, capturas y revisiones conservados, con comentario explicativo. No se borra historial.
+- Estado: nueva implementación desde main 34adea1 en ui/esqueleto-navbar, con PR dirigido a main; no se integra en esta unidad. Esqueleto sobre contenido real y raya viajera; no abre las páginas intermedias. Movimiento reducido estático y alternativas sin JS/storage. Motivo expresado: la explicación anterior era ambigua y el fundido no era el efecto deseado.
+- Sustituye H-068 en diseño, conserva H-065/H-067 y el alcance del analizador. Ver AI-040. Revisión humana del registro: pendiente.
+
+## H-070 — Pregunta completa en negrita y sexta tarjeta de orientación
+
+- registrado_en: 2026-12-10T20:51:14-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: corrección de texto y solicitud de contenido (paráfrasis).
+- Pide que toda la pregunta «¿Tienes dudas sobre un mensaje que recibiste?» esté en negrita y añadir una sexta tarjeta grande al carrusel. Quiere explicar que las formas de engaño cambian y las cinco presentadas no son las únicas; recomendar calma y verificación sin afirmar que el sistema es incapaz de cubrirlas.
+- Estado: implementado en ui/guia-recordatorio, separada sobre la rama del PR #23 todavía abierto. El asistente concreta el texto «Estas no son las únicas formas de engaño» con tres acciones: pausa, verificación por un contacto conocido y apoyo. No usa cifras de prevalencia, un ranking de las cinco más frecuentes ni advertencias fatalistas. Motivo expresado: completar la orientación de la guía con un mensaje claro; Eric delega su redacción.
+- Se mantienen cinco casos/capturas y se añade un recordatorio, no un sexto fraude ni una captura inventada. Relaciona H-069; comprobaciones AI-041. Revisión humana del texto final y del registro: pendiente.
+
+## H-071 — Revisar y corregir los avisos de SonarCloud del PR #24
+
+- registrado_en: 2026-12-10T21:19:56-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: reporte y solicitud de corrección (paráfrasis).
+- Reporta que no puede integrar el PR #24 y que SonarCloud detectó algo, aunque no observa conflictos. Pide revisarlo y dejarlo limpio. Motivo expresado: completar las comprobaciones del PR.
+- Estado inicial comprobado: PR abierto, mergeable/CLEAN y SonarCloud Code Analysis SUCCESS/Quality Gate passed, con tres anotaciones warning de HTML en guia.html (líneas68/89/110 del commit cb02595). El reporte humano de bloqueo no se convierte en prueba de que el control estuviese fallando.
+- Corrección en la misma rama/PR: mantener artículos con su semántica nativa y agrupar los controles en fieldset con legend accesible, conservando diseño y navegación. Sin silenciar reglas, aceptar issues ni alterar SonarCloud para aprobar. Trabajo AI-042; no autoriza merge en esta unidad. Revisión humana del registro: pendiente.
+
+## H-072 — Trasladar Cómo funciona y explicar dos propuestas antes de programarlas
+
+- registrado_en: 2026-12-10T21:53:32-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: decisión de organización y consulta previa (paráfrasis).
+- Confirma pasar «Cómo funciona» a la documentación, conservando su contenido en vez de eliminarlo. Pide explicar mejor «Ya respondí/caí, ¿qué hago?» y revisión de enlaces antes de empezar a programarlas.
+- Estado: autoriza manual documental, retirada del menú y conservación de capturas. Se implementa redirección de la dirección antigua al inicio para compatibilidad, sin nueva pantalla sustituta. Propuestas de recuperación y enlaces solo explicadas/documentadas; su programación no está autorizada en esta unidad.
+- Rama docs/trasladar-como-funciona sobre la del PR #24, ahora integrado en la rama del #23; #23 continúa abierto según comprobación remota. Se conserva el trabajo acumulado y se abre PR separado con esa base, sin merge. Motivo expresado: guardar las instrucciones como documentación y evaluar otra utilidad para su espacio. Relaciona H-069/H-070/H-071. Revisión humana del registro y propuestas: pendiente.
+
+## H-073 — Visor de capturas y alineación de títulos
+
+- registrado_en: 2026-12-11T00:16:00-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: confirmación, nueva solicitud y consulta (paráfrasis).
+- Confirma sustituir el contenido del recuadro de subida por la captura seleccionada y su archivo, sin una segunda caja ni la etiqueta «Vista previa local». Solicita ampliar la imagen antes del envío y después, en «Captura revisada», con fondo oscuro/borroso y botón X. Pide un PR nuevo. Motivo expresado: poder revisar mejor la imagen como en otras herramientas de archivos.
+- Consulta si sería conveniente recortar dentro de la aplicación para retirar regiones o datos personales. Estado: propuesta PF-04; no se interpreta la pregunta como aprobación para implementar edición. Se conserva el aviso de retirar información sensible antes de enviar a Gemini.
+- Solicita corregir el título de Guía contra estafas, observado más abajo que los demás. La comprobación encuentra además separaciones distintas en móvil; se unifica únicamente el espaciado superior de los tres títulos, sin cambiar contenido o tamaño tipográfico.
+- Alcance autorizado: interfaz, comprobación local, documentación breve, commit/push y PR separado. Sin Gemini real para pruebas visuales, recorte implementado, cambios de API/clasificador/dependencias ni merge. Rama ui/visor-capturas; #25 ya integrado en ui/esqueleto-navbar (#23 aún abierto), que se utiliza como base del PR. Autor material: asistente principal Codex. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-068 (siguiente correlativo)
+ID: H-074 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
