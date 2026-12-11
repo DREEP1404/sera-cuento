@@ -8,7 +8,7 @@ Descripción del código al 10 de diciembre de 2026; no introduce una nueva vers
 |---|---|
 | GET / | Inicio y formulario con token CSRF en sesión. |
 | GET /guia | Carrusel de cinco capturas reales aportadas por Eric y una sexta tarjeta de orientación general. |
-| GET /como-funciona | Instrucciones en tres pasos con recortes del aplicativo. |
+| GET /como-funciona | Redirección HTTP 302 a / por compatibilidad. La ayuda está en docs/guia-de-uso.md, fuera del menú. |
 | GET /privacidad | Explicación del envío, datos a evitar y ausencia de historial propio. |
 | GET /favicon.ico | HTTP 204. |
 | GET /api/estado | JSON de configuración, sin prueba remota ni exposición de la clave. |

@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-10 — Cómo funciona pasa a documentación (H-072)
+
+- Manual de uso con tres capturas en docs/guia-de-uso.md y enlace desde README; archivos originales conservados como historia.
+- Ayuda retirada del menú; dirección antigua redirige al inicio. Inicio/Guía/Privacidad y su indicador permanecen operativos.
+- Recuperación y revisión de enlaces documentadas solo como propuestas; no se programan todavía. 61 pruebas aprobadas y traslado verificado.
+
 ## 2026-12-10 — Semántica accesible del carrusel (H-071)
 
 - Corregidos los tres patrones role=group señalados por SonarCloud del PR #24 mediante artículos nativos y fieldset/legend para sus controles; contenido y aspecto conservados.

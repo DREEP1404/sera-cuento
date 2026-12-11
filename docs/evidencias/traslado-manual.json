@@ -1,0 +1,43 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "routes": 3,
+      "status": "OK"
+    },
+    {
+      "width": 768,
+      "routes": 3,
+      "status": "OK"
+    },
+    {
+      "width": 390,
+      "routes": 3,
+      "status": "OK"
+    },
+    {
+      "width": 320,
+      "routes": 3,
+      "status": "OK"
+    }
+  ],
+  "legacyURL": "redirige a /",
+  "navbar": "tres enlaces y raya operativos",
+  "errors": [],
+  "registrado_en": "2026-12-10T21:53:32-05:00",
+  "unit_tests": {
+    "count": 61,
+    "result": "OK",
+    "seconds": 1.102
+  },
+  "relocated_sha256": {
+    "docs/imagenes/guia-de-uso/paso-1.png": "0daecc44b317f937b8f1f9296790878fe896d39ff40cf130b7930e0fb9c68ea0",
+    "docs/imagenes/guia-de-uso/paso-2.png": "84859fd0e8ca33b85f523df26074ff29dbcb3195312ab73be84747c174d59ca5",
+    "docs/imagenes/guia-de-uso/paso-3.png": "166a3e8934a37c20cece9dc18bc289f975c17ecf9aa8eb1d112cf32b4ce6766c",
+    "docs/historial/como-funciona/plantilla-original.html.txt": "81c2728e282dbbed64af6704574b8c883729c9432bf038cb473a29358f8fc105",
+    "docs/historial/como-funciona/estilos-originales.css.txt": "ae33f632e9c21b6407a8a323300058c3bb1b3d0272577beebd66d0ea5ae7bb56"
+  },
+  "local_links_checked": 9,
+  "gemini_calls": 0,
+  "new_proposal_screens_implemented": false
+}
