@@ -51,7 +51,7 @@ Cerrar mueve el foco a un control de captura disponible y retira su descripción
 
 ## CA-20 — Recorte local antes del envío (H-078)
 
-Desde una captura seleccionada, Recortar permite marcar el área conservada con ratón/dedo o campos accesibles con teclado. Aplicar genera una imagen real de esa área y actualiza nombre, preview y ampliación; X/Escape/Cancelar mantienen el archivo activo anterior. Restaurar original recupera sus bytes, y quitar/reemplazar/Limpiar/nuevo análisis eliminan el recorte anterior. No se envía nada durante la edición.
+Desde una captura seleccionada, Recortar permite mover el área desde el centro y ajustar sus cuatro esquinas con ratón/dedo; también con flechas/Mayús o campos numéricos. El movimiento conserva dimensiones y cada esquina mantiene fija la opuesta, sin salir de la imagen ni invertir el marco. Un clic sin arrastre no sustituye el área; cancelar el gesto restaura el estado previo. Evidencias adicionales H-079: docs/evidencias/recorte/esquinas.json. Aplicar genera una imagen real de esa área y actualiza nombre, preview y ampliación; X/Escape/Cancelar mantienen el archivo activo anterior. Restaurar original recupera sus bytes, y quitar/reemplazar/Limpiar/nuevo análisis eliminan el recorte anterior. No se envía nada durante la edición.
 
 Analizar adjunta solo el File activo; el resultado muestra esa misma captura. Se rechazan coordenadas negativas/fraccionarias, área vacía/fuera de imagen, fuente>12MP y salida>5MiB, sin aplicar un recorte fallido. Una exportación cancelada no puede aplicarse después ni cerrar otro editor. Editar un resultado exige otro análisis; recortar no anonimiza los datos conservados.
 

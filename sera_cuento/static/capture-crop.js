@@ -19,6 +19,7 @@ class CaptureCropper {
     dialog.querySelector('#crop-reset').addEventListener('click', () => this.resetSelection());
     this.applyButton.addEventListener('click', () => this.apply());
     dialog.addEventListener('close', () => this.release());
+    this.selection.addEventListener('keydown', event => this.keyAdjust(event));
     this.stage.addEventListener('pointerdown', event => this.startDrag(event));
     this.stage.addEventListener('pointermove', event => this.moveDrag(event));
     this.stage.addEventListener('pointerup', event => this.endDrag(event));
@@ -72,11 +73,13 @@ class CaptureCropper {
     this.image.removeAttribute('src');
     this.selection.hidden = true;
     this.dialog.returnValue = '';
+    this.dialog.querySelector('#crop-gesture-status').textContent = '';
   }
 
   setBusy(busy) {
     this.busy = busy;
     this.fields.forEach(field => { field.disabled = busy || !this.rect; });
+    this.selection.querySelectorAll('button').forEach(button => { button.disabled = busy || !this.rect; });
     this.dialog.querySelector('#crop-reset').disabled = busy || !this.rect;
     this.applyButton.disabled = busy || !this.hasCrop();
     this.applyButton.textContent = busy ? 'Preparando…' : 'Aplicar recorte';
@@ -114,7 +117,7 @@ class CaptureCropper {
     }
     this.sizeLabel.textContent = this.hasCrop()
       ? `Área que conservarás: ${width} × ${height} píxeles.`
-      : 'Marca un área más pequeña para recortar. También puedes usar el ajuste preciso.';
+      : 'Ajusta las esquinas para reducir el área; después puedes arrastrarla para moverla.';
     this.applyButton.disabled = this.busy || !this.hasCrop();
     this.error.hidden = true;
   }
@@ -142,35 +145,95 @@ class CaptureCropper {
     };
   }
 
+  clamp(value, min, max) { return Math.max(min, Math.min(value, max)); }
+
+  moveRect(rect, dx, dy) {
+    return { ...rect, x: this.clamp(rect.x + dx, 0, this.image.naturalWidth - rect.width), y: this.clamp(rect.y + dy, 0, this.image.naturalHeight - rect.height) };
+  }
+
+  resizeRect(rect, corner, dx, dy) {
+    const right = rect.x + rect.width;
+    const bottom = rect.y + rect.height;
+    const west = corner.endsWith('w');
+    const north = corner.startsWith('n');
+    const x = west ? this.clamp(rect.x + dx, 0, right - 1) : rect.x;
+    const y = north ? this.clamp(rect.y + dy, 0, bottom - 1) : rect.y;
+    const nextRight = west ? right : this.clamp(right + dx, rect.x + 1, this.image.naturalWidth);
+    const nextBottom = north ? bottom : this.clamp(bottom + dy, rect.y + 1, this.image.naturalHeight);
+    return { x, y, width: nextRight - x, height: nextBottom - y };
+  }
+
+  createRect(start, end) {
+    const x = Math.min(this.image.naturalWidth - 1, Math.floor(Math.min(start.x, end.x)));
+    const y = Math.min(this.image.naturalHeight - 1, Math.floor(Math.min(start.y, end.y)));
+    return { x, y, width: Math.ceil(Math.max(start.x, end.x)) - x, height: Math.ceil(Math.max(start.y, end.y)) - y };
+  }
+
   startDrag(event) {
     if (this.busy || !this.rect || event.button !== 0 || !event.isPrimary) return;
     event.preventDefault();
-    this.drag = { pointerId: event.pointerId, start: this.point(event), previous: { ...this.rect } };
+    const control = event.target.closest('[data-crop-action]');
+    const action = control?.dataset.cropAction || (this.selection.contains(event.target) ? 'move' : 'create');
+    if (control) control.focus({ preventScroll: true });
+    this.drag = { pointerId: event.pointerId, action, start: this.point(event), screenStart: { x: event.clientX, y: event.clientY }, moved: false, previous: { ...this.rect } };
+    this.stage.dataset.dragAction = action;
     this.stage.setPointerCapture(event.pointerId);
   }
 
   moveDrag(event) {
     if (!this.drag || this.drag.pointerId !== event.pointerId) return;
+    if (!this.drag.moved) {
+      if (Math.hypot(event.clientX - this.drag.screenStart.x, event.clientY - this.drag.screenStart.y) < 4) return;
+      this.drag.moved = true;
+    }
     const end = this.point(event);
-    const start = this.drag.start;
-    const x = Math.min(this.image.naturalWidth - 1, Math.floor(Math.min(start.x, end.x)));
-    const y = Math.min(this.image.naturalHeight - 1, Math.floor(Math.min(start.y, end.y)));
-    this.rect = { x, y, width: Math.ceil(Math.max(start.x, end.x)) - x, height: Math.ceil(Math.max(start.y, end.y)) - y };
+    const { start, previous, action } = this.drag;
+    const dx = Math.round(end.x - start.x);
+    const dy = Math.round(end.y - start.y);
+    if (action === 'move') this.rect = this.moveRect(previous, dx, dy);
+    else if (action === 'create') this.rect = this.createRect(start, end);
+    else this.rect = this.resizeRect(previous, action, dx, dy);
     this.render(true);
   }
 
   endDrag(event) {
     if (!this.drag || this.drag.pointerId !== event.pointerId) return;
     this.moveDrag(event);
+    if (this.rect.width < 1 || this.rect.height < 1) this.rect = this.drag.previous;
     this.drag = null;
+    delete this.stage.dataset.dragAction;
+    this.render(true);
+    this.announceSelection();
     if (this.stage.hasPointerCapture(event.pointerId)) this.stage.releasePointerCapture(event.pointerId);
   }
 
   cancelDrag() {
     if (!this.drag) return;
+    const pointerId = this.drag.pointerId;
     this.rect = this.drag.previous;
     this.drag = null;
+    delete this.stage.dataset.dragAction;
+    if (this.stage.hasPointerCapture(pointerId)) this.stage.releasePointerCapture(pointerId);
     this.render(true);
+  }
+
+  keyAdjust(event) {
+    const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    const control = event.target.closest('[data-crop-action]');
+    if (!control || !Object.hasOwn(directions, event.key) || this.busy || !this.rect) return;
+    event.preventDefault();
+    const step = event.shiftKey ? 10 : 1;
+    const [x, y] = directions[event.key];
+    this.rect = control.dataset.cropAction === 'move'
+      ? this.moveRect(this.rect, x * step, y * step)
+      : this.resizeRect(this.rect, control.dataset.cropAction, x * step, y * step);
+    this.render(true);
+    this.announceSelection();
+  }
+
+  announceSelection() {
+    const { x, y, width, height } = this.rect;
+    this.dialog.querySelector('#crop-gesture-status').textContent = `Área de ${width} por ${height} píxeles, a ${x} píxeles de la izquierda y ${y} de arriba.`;
   }
 
   showError(message) {

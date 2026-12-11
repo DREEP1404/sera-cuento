@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-11 — Marco de recorte móvil y ajustable (H-079)
+
+- Arrastre desde el centro y desde las cuatro esquinas; ajuste por flechas/Mayús y campos numéricos, con límites y cancelación del gesto.
+- Clics/toques sin arrastre conservan el área. Seis pruebas geométricas nuevas y comprobación de exportación real por gesto. [Evidencias](docs/evidencias/recorte/esquinas.json).
+
+
 ## 2026-12-11 — Recorte local de capturas (H-078)
 
 - Editor con ratón/dedo y ajuste numérico, aplicar/cancelar/restaurar original. Vista previa, envío y resultado utilizan el mismo archivo activo; solo se envía al pulsar Analizar.

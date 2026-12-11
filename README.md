@@ -47,6 +47,12 @@ Se intenta proteger datos comunes antes de enviar texto a Gemini, pero el enmasc
 .\.venv\Scripts\python.exe -W error::ResourceWarning -m unittest discover -s tests -v
 ```
 
+Las seis pruebas de geometría del recorte se ejecutan con Node.js, solo para desarrollo y sin paquetes adicionales:
+
+```powershell
+node --test tests/capture-crop.test.cjs
+```
+
 La suite usa dobles de proveedor/OCR: no consume API ni requiere clave. Las pruebas reales de Gemini/MCP/OCR se reportan separadamente, con fallos conservados. No se usa una salida simulada como si fuese una respuesta real.
 
 ## Organización

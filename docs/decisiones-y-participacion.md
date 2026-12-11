@@ -561,10 +561,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se conservan límites5MiB/12MP, validación del servidor, API, proveedor y clasificador. Sin nuevas dependencias, publicación ni compras. Original y recorte permanecen temporalmente en memoria del navegador para restaurar, no como historial de consultas.
 - Rama ui/recortar-capturas desde origin/ui/footer-gris, que contiene el merge #29. Comprobación remota: #28 se integró en ui/titulo-privacidad después de la integración de #27 a main, y #29 en ui/footer-gris; esos cambios todavía no están en main. El nuevo PR apunta a main para proponer su integración junto al recorte, preservando commits y revisiones existentes, sin merge automático ni reescritura. Relaciona H-073/PF-04/H-075/H-077. Autor material: Codex. Revisión humana del registro: pendiente.
 
+## H-079 — Mover el recorte y ajustar sus esquinas
+
+- registrado_en: 2026-12-11T02:13:12-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): mover el área seleccionada y ajustarla arrastrando las esquinas, como en una aplicación de fotos. Motivo expresado: esa forma de interacción resulta la esperada para recortar.
+- Estado: implementación autorizada como refinamiento del recorte H-078, en el mismo PR #30 abierto. Cuatro controles visibles, movimiento desde el centro, selección dentro de límites sin cruce de esquinas y sin cambio de tamaño al mover. Flechas y Mayús permiten ajustar con teclado; los campos numéricos se conservan. Un clic/toque sin arrastre no sustituye el recorte; cancelar el gesto recupera la selección previa.
+- Sin cambios de API, archivo activo, proveedor, límites ni envío. No se integra a main en esta unidad. Autor material: Codex. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-079 (siguiente correlativo)
+ID: H-080 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
