@@ -414,3 +414,8 @@ Registro del trabajo de IA realmente realizado. Las decisiones humanas se conser
 - PF-04 registra recorte como propuesta pendiente, no como función existente. Servidor local se mantiene; PR abierto para revisión, sin integración a main. El estado de Sonar remoto se informa en el PR cuando esté disponible, sin anticiparlo en este registro.
 
 - Cierre AI-044: primera ejecución Sonar del PR #26 (check149762193175) aprobó Quality Gate pero emitió dos avisos. Se conserva el nombre accesible de la X con texto sr-only en lugar de aria-label y se incorpora margin-block-start al selector existente, eliminando la repetición. No se cambian reglas ni se aceptan/silencian issues. Resultado final remoto y revisión del SHA corregido registrados en el PR.
+
+## AI-045 — Título directo sobre el historial
+
+- Registrado: 2026-12-11T00:32:36-05:00; America/Panama. H-074. Autor/revisor: asistente principal Codex. Solo se sustituye el texto de privacy-history-title; permanece su identificador accesible, párrafo, estilos y comportamiento. La propuesta abreviada conserva «como historial» para no contradecir los temporales técnicos ni las condiciones externas explicadas debajo.
+- Verificación: renderizado local de GET /privacidad con Flask y diff sin errores; no se añaden pruebas para este ajuste de texto ni se llama Gemini. Rama/PR propios desde main; aplicación local reiniciada para servir la plantilla actual. Sin merge.
