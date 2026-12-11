@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-10 — Privacidad en dos columnas (H-065/H-067)
+
+- Texto distribuido en dos mitades sobre 900 px y una columna en pantallas pequeñas; título y retorno a ancho completo.
+- Conservado el recuadro celeste de condiciones de Gemini y todo el contenido anterior. Sin cambios de análisis ni animación entre páginas.
+- Comprobación visual a ocho anchos: [escritorio](docs/evidencias/privacidad-split-1440.png), [móvil](docs/evidencias/privacidad-split-390.png).
+
 ## 2026-12-10 — Aviso de orientación en inicio (H-064)
 
 - Retirado el bloque «¿Sabías que…?» con el dato estadístico.
