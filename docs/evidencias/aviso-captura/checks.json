@@ -24,6 +24,7 @@
       "new analysis shows warning 1440",
       "clear begins fresh draft 1440",
       "validation error does not repeat warning 1440",
+      "server validation does not repeat warning 1440",
       "return from Privacy shows warning 1440",
       "browser Back shows warning 1440",
       "reload shows warning 1440",
@@ -48,6 +49,7 @@
       "new analysis shows warning 1024",
       "clear begins fresh draft 1024",
       "validation error does not repeat warning 1024",
+      "server validation does not repeat warning 1024",
       "return from Privacy shows warning 1024",
       "browser Back shows warning 1024",
       "reload shows warning 1024",
@@ -72,6 +74,7 @@
       "new analysis shows warning 768",
       "clear begins fresh draft 768",
       "validation error does not repeat warning 768",
+      "server validation does not repeat warning 768",
       "return from Privacy shows warning 768",
       "browser Back shows warning 768",
       "reload shows warning 768",
@@ -96,6 +99,7 @@
       "new analysis shows warning 390",
       "clear begins fresh draft 390",
       "validation error does not repeat warning 390",
+      "server validation does not repeat warning 390",
       "return from Privacy shows warning 390",
       "browser Back shows warning 390",
       "reload shows warning 390",
@@ -120,6 +124,7 @@
       "new analysis shows warning 320",
       "clear begins fresh draft 320",
       "validation error does not repeat warning 320",
+      "server validation does not repeat warning 320",
       "return from Privacy shows warning 320",
       "browser Back shows warning 320",
       "reload shows warning 320",
@@ -150,7 +155,7 @@
         "persisted": false
       }
     ],
-    "simulatedAnalysisPosts": 10,
+    "simulatedAnalysisPosts": 15,
     "geminiCalls": 0
   },
   "limits": [

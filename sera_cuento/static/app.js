@@ -60,7 +60,7 @@
   let inFlight = false;
 
   function setView(view) {
-    if (view === 'entry' && main.dataset.view !== 'entry') showCaptureNotice();
+    if (view === 'entry' && main.dataset.view === 'result') showCaptureNotice();
     main.dataset.view = view;
     inputRegion.hidden = view !== 'entry';
     loadingRegion.hidden = view !== 'loading';
