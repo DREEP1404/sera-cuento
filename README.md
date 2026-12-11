@@ -67,7 +67,7 @@ Una llamada de visión transcribe, y las dos llamadas de análisis/revisión sig
 
 Los commits de consolidación se crean el 10 de diciembre de 2026, con sus fechas reales. Agrupan trabajo acumulado previamente; no representan que todo se desarrolló ese día ni reconstruyen commits retroactivos. Los registros existentes en docs/decisiones-y-participacion.md y specs/ai-log.md conservan las fechas documentadas de las intervenciones.
 
-La interfaz actual utiliza Poppins alojada localmente, una fuente identificada de APC Experian para el dato de inicio y estilos adaptables. Las skills de diseño están dentro de .agents/skills, con procedencias fijadas en sources.json; son herramientas de desarrollo, no dependencias del servidor.
+La interfaz actual utiliza Poppins alojada localmente y estilos adaptables. El inicio muestra los pasos y el aviso de orientación junto al formulario; el dato estadístico anterior fue retirado por petición de Eric (H-064). Las skills de diseño están dentro de .agents/skills, con procedencias fijadas en sources.json; son herramientas de desarrollo, no dependencias del servidor.
 
 ## Entregables y documentación vigente
 
