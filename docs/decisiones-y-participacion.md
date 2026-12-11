@@ -530,10 +530,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Solicita corregir el título de Guía contra estafas, observado más abajo que los demás. La comprobación encuentra además separaciones distintas en móvil; se unifica únicamente el espaciado superior de los tres títulos, sin cambiar contenido o tamaño tipográfico.
 - Alcance autorizado: interfaz, comprobación local, documentación breve, commit/push y PR separado. Sin Gemini real para pruebas visuales, recorte implementado, cambios de API/clasificador/dependencias ni merge. Rama ui/visor-capturas; #25 ya integrado en ui/esqueleto-navbar (#23 aún abierto), que se utiliza como base del PR. Autor material: asistente principal Codex. Revisión humana del registro: pendiente.
 
+## H-074 — Título de privacidad breve y directo
+
+- registrado_en: 2026-12-11T00:32:36-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud y ajuste de redacción (paráfrasis): sustituir «Qué significa no guardar historial propio» por una afirmación sobre no almacenar lo enviado; después pide resumirla.
+- Se adopta «No guardamos tus mensajes ni imágenes como historial». Motivo expresado: el título anterior suena extraño y se prefiere algo más resumido. Se conserva el alcance de historial propio y el párrafo explicativo de temporales técnicos/condiciones de Google; no se añade una promesa absoluta de retención cero.
+- Cambio de texto, sin modificar procesamiento ni estilos. Rama ui/titulo-privacidad desde main tras comprobar integrados #23 y #26; PR separado sin merge. Autor material: Codex. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-074 (siguiente correlativo)
+ID: H-075 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
