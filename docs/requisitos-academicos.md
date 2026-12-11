@@ -7,7 +7,7 @@ Actualizada el 10 de diciembre de 2026 a partir del enunciado y la lista «Entre
 | Repositorio Git con branch | Rama real `docs/entregables-finales`, base a5d4e2c; [ramas en GitHub](https://github.com/DREEP1404/sera-cuento/branches). |
 | Issues | [Issues #1–18](https://github.com/DREEP1404/sera-cuento/issues?q=is%3Aissue); historial conservado, tareas de código cerradas. Cierre de issues no equivale a entrega docente. |
 | Commits identificables humano/agente | [Trazabilidad y límites de atribución](trazabilidad.md), Git y registros humanos H-001 en adelante. |
-| PR / equivalente y revisión | [PRs del repositorio](https://github.com/DREEP1404/sera-cuento/pulls?q=is%3Apr) y [evidencia de cierre](evidencias/cierre-entregables.md); revisión del asistente registrada antes de integrar. |
+| PR / equivalente y revisión | [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) y [evidencia de cierre](evidencias/cierre-entregables.md); revisión del asistente registrada antes de integrar. |
 | Pruebas automatizadas y unitarias | [tests](../tests), comando reproducible en README y [resultado de cierre](evidencias/cierre-entregables.md). |
 | Historial de cambios | [CHANGELOG](../CHANGELOG.md), historial Git y [registro humano](decisiones-y-participacion.md). |
 | Modelo de datos | [Objetos, contratos, cardinalidades y ciclo de vida](modelo-de-datos.md); sin base de datos. |

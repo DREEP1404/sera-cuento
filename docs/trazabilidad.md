@@ -21,4 +21,4 @@ No se alteran autores ni fechas pasadas. Los commits de esta rama añaden `Reque
 4. Revisar el diff y los contratos; registrar revisión COMMENT anclada al commit exacto. Resolver hallazgos antes de integrar. No se solicita APPROVE a la misma cuenta autora.
 5. Integrar mediante merge normal con comprobación del SHA revisado; conservar rama y PR como evidencia. No hacer squash/force-push ni simular un flujo anterior.
 
-El enlace al PR y el detalle de comprobación se mantienen en [cierre de entregables](evidencias/cierre-entregables.md). GitHub conserva fecha, commit revisado y resultado real de integración. Este documento describe el procedimiento; el registro remoto acredita su ejecución.
+El [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) registra el flujo. El detalle de comprobación se mantiene en [cierre de entregables](evidencias/cierre-entregables.md). GitHub conserva fecha, commit revisado y resultado real de integración. Este documento describe el procedimiento; el registro remoto acredita su ejecución.

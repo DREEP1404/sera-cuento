@@ -14,7 +14,11 @@ Registrado: 2026-12-10T19:20:21-05:00; America/Panama. Solicitud H-063, trabajo 
 
 ## Revisión y pull request
 
-Rama: `docs/entregables-finales`. El PR y la revisión previa al merge se registrarán en [GitHub](https://github.com/DREEP1404/sera-cuento/pulls?q=is%3Apr). La revisión se publicará como COMMENT del asistente, con SHA exacto, sin presentarla como aprobación independiente o humana. La integración se ejecutará únicamente contra ese SHA revisado; GitHub conserva su resultado y fecha.
+Rama: `docs/entregables-finales`. [Pull request #19](https://github.com/DREEP1404/sera-cuento/pull/19), base main a5d4e2c. Commits iniciales b225074 (modelo/arquitectura/specs) y eaecdbd (índice/atribución/evidencias). [Revisión inicial COMMENT](https://github.com/DREEP1404/sera-cuento/pull/19#pullrequestreview-6290730475) anclada a eaecdbd: sin hallazgos bloqueantes; pidió sustituir el enlace general por referencias concretas al PR y revisión. Ese ajuste se realiza en un tercer commit documental.
+
+Revisor material: Codex, asistente principal que también redactó los documentos. Publicación mediante la cuenta conectada de Eric; no es aprobación humana ni revisión independiente. El SHA final recibirá una segunda revisión COMMENT antes del merge normal, con verificación de que el head no cambió. El [historial del PR](https://github.com/DREEP1404/sera-cuento/pull/19) acredita el SHA, orden de revisión, resultado y fecha de integración, evitando simular un merge antes de que ocurra.
+
+Comprobaciones editoriales adicionales: 76 enlaces locales vigentes y 38 referencias a funciones de prueba comprobados; `git diff --check` del diff completo correcto. Las comprobaciones se realizan en esta unidad; la suite se ejecutó una sola vez, sin repeticiones innecesarias.
 
 ## Límites y pendientes reales
 

@@ -4,7 +4,7 @@ Primera versión local de una aplicación universitaria de orientación sobre po
 
 ## Estado actual
 
-Web Flask/Jinja con CSS/JavaScript propios; extracción de capturas mediante Gemini con visión; Gemini por internet; consulta real de ocho criterios versionados mediante MCP por stdio. La interfaz está adaptada al boceto de Stitch y utiliza el logo aportado por Eric, con cabecera gris oscuro y páginas informativas locales. El trabajo previo se consolidó por áreas y se publicó en main con autorización de Eric. Los entregables finales se preparan en la rama docs/entregables-finales mediante PR y revisión registrada. La aplicación continúa siendo local; no se ha desplegado en un servicio público.
+Web Flask/Jinja con CSS/JavaScript propios; extracción de capturas mediante Gemini con visión; Gemini por internet; consulta real de ocho criterios versionados mediante MCP por stdio. La interfaz está adaptada al boceto de Stitch y utiliza el logo aportado por Eric, con cabecera gris oscuro y páginas informativas locales. El trabajo previo se consolidó por áreas y se publicó en main con autorización de Eric. Los entregables finales se gestionan en la rama docs/entregables-finales mediante [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) y revisión registrada. La aplicación continúa siendo local; no se ha desplegado en un servicio público.
 
 Las verificaciones y limitaciones se mantienen en [evidencias de primera versión](docs/evidencias/primera-version.md). No son un estudio de exactitud del clasificador ni validación del profesor.
 

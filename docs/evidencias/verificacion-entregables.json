@@ -67,6 +67,15 @@
   ],
   "enlaces_locales_vigentes_comprobados": 76,
   "funciones_test_referenciadas_comprobadas": 38,
-  "revision": "asistente principal; no aprobación humana",
-  "llamadas_gemini_en_esta_unidad": 0
+  "revision": "asistente principal; no aprobaciÃ³n humana",
+  "llamadas_gemini_en_esta_unidad": 0,
+  "pull_request": "https://github.com/DREEP1404/sera-cuento/pull/19",
+  "revision_inicial": {
+    "url": "https://github.com/DREEP1404/sera-cuento/pull/19#pullrequestreview-6290730475",
+    "commit": "eaecdbdb94c90345c240ea928f90368bd89477c4",
+    "actor_material": "Codex (asistente principal; autor de los documentos)",
+    "evento": "COMMENT",
+    "hallazgos_bloqueantes": 0,
+    "ajuste_editorial": "Enlazar PR y revisión concretos; realizado en siguiente commit"
+  }
 }
