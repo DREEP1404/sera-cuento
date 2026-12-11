@@ -1,3 +1,5 @@
+> Estado vigente (H-063, 10 de diciembre de 2026): el backlog de código #1–18 está cerrado según la comprobación remota. La siguiente planificación se conserva como historial y no significa que falte implementar cada fila. Los entregables académicos actuales y su evidencia están en [la matriz actual](requisitos-academicos.md); cerrar issues no acredita entrega docente.
+
 # Backlog inicial e issues
 
 Registro y comprobación: 2026-12-02T03:35:05-05:00 (America/Panama). Creado por el asistente principal por solicitud H-017 de Eric.

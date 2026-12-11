@@ -1,0 +1,36 @@
+flowchart TD
+  subgraph LOCAL[Equipo local · 127.0.0.1:8080]
+    UI[Navegador · texto o captura · entrada / carga / resultado]
+    subgraph BACKEND[Waitress + Flask · Python]
+      G[Host / Origin / CSRF · modalidad y límites · un análisis simultáneo]
+      P[Pillow · PNG/JPEG · orientación y RGB · JPEG sin EXIF]
+      T[Texto · máximo 6000 caracteres]
+      M[Minimización heurística de texto · no anonimización garantizada]
+      C[Cliente MCP · catálogo fijo versión 2026-12-04.1]
+      S[Subproceso MCP stdio · obtener_criterios · ocho indicadores]
+      A[Análisis + revisión · dos pasadas · mismo proveedor]
+      V[Validación de cada salida · citas literales · Pydantic]
+      O[Prosa pública y consejos de catálogo · JSON]
+      E[Entrada inválida / evidencia insuficiente / fallo técnico]
+    end
+  end
+  subgraph EXT[Servicio externo · políticas del proveedor]
+    GV[Gemini Vision · transcripción de captura completa normalizada]
+    GA[Gemini REST · texto protegido + catálogo + borrador en revisión]
+  end
+  UI --> G
+  G -->|texto| T
+  G -->|imagen| P
+  P -->|imagen completa antes de minimizar texto| GV
+  GV -->|texto y legibilidad| T
+  T --> M --> C
+  C <-->|stdio sin mensaje ni captura| S
+  C --> A
+  A <-->|HTTPS · 2 llamadas si termina| GA
+  A --> V --> O --> UI
+  G --> E
+  GV -->|ilegible o error| E
+  C -->|fallo MCP| E
+  V -->|error o salida inválida| E
+  E --> UI
+  N[Sin base de datos ni historial propio · no visita enlaces · no autentica remitentes]

@@ -1,54 +1,35 @@
-> Estado: documentación inicial en elaboración. Registro iniciado: 2026-12-02T02:52:12-05:00 (America/Panama). No acredita implementación, pruebas superadas ni aprobación del profesor.
+# Resultado y alcance vigentes
 
-# Resultado esperado y alcance
+Estado contrastado con el código el 10 de diciembre de 2026. Solicitud H-063. [Planificación anterior](../docs/historial/specs-2026-12-10/outcome.md).
 
-## Problema y objetivo
+## Problema y resultado
 
-Ayudar a personas en Panamá a reconocer señales de posibles estafas digitales y elegir acciones de seguridad comprensibles. La aplicación ofrece orientación; no certifica identidad, legitimidad ni la existencia jurídica de un fraude.
+¿Será Cuento? ayuda a interpretar la intención de mensajes recibidos y elegir una acción prudente. Recibe texto o una captura PNG/JPEG y muestra señales observadas, citas, explicación breve, limitaciones y recomendaciones en español. Es orientación sobre posibles estafas; no acredita un delito ni garantiza legitimidad.
 
-## Naturaleza de la primera entrega
+La primera entrega es una aplicación local funcional para demostrar el flujo completo. La API de Gemini requiere internet; «local» se refiere al servidor y al acceso de la aplicación, no a la inferencia. La clasificación sigue siendo experimental y no cuenta con eficacia general demostrada.
 
-Primera versión funcional de alcance acotado, que puede denominarse MVP académico como término interno de planificación. El PDF no fija esa denominación: pide entregar la aplicación y las evidencias, y presentar una demostración. No basta una maqueta o resultados simulados presentados como análisis real. Texto, captura, orientación y tratamiento de errores siguen en el alcance previsto; su funcionamiento aún está pendiente de implementar y evaluar.
+## Requisitos y evidencia
 
-## Requisitos del producto
-
-| ID | Requisito | Procedencia / estado |
+| ID | Comportamiento actual | Evidencia |
 |---|---|---|
-| RF-01 | Introducir o pegar texto para analizar. | Alcance indicado por Eric. |
-| RF-02 | Cargar una captura de pantalla y extraer su texto para el análisis. | Alcance indicado; OCR por evaluar. |
-| RF-03 | Devolver riesgo bajo, medio, alto o indeterminado. | Etiquetas acordadas; criterios pendientes. |
-| RF-04 | Mostrar indicadores en español; cada hallazgo incluye evidencia, explicación, limitaciones y recomendación. | Alcance precisado por Eric H-018. |
-| RF-05 | Presentar advertencia de resultado orientativo. | Alcance indicado por Eric. |
-| RF-06 | Explicar entradas inválidas y permitir corrección o reintento. | Propuesta funcional pendiente de revisión explícita. |
-| RF-07 | Diferenciar evidencia insuficiente de fallo técnico sin emitir evaluación concluyente; mantener causa y acción siguiente. | Instrucción H-018 y decisión D-03 / H-021: indeterminado con causa técnica explícita cuando falla la herramienta. |
-| RNF-01 | Primera versión web; prioridad de computadora. | Alcance indicado. |
-| RNF-02 | Mantener una experiencia ligera para dispositivos del ciudadano. | Solicitud actual de Eric; métricas por definir. |
-| RNF-03 | No guardar mensajes ni capturas por defecto. | Restricción indicada. |
-| RNF-04 | Proteger datos antes de servicios externos y credenciales fuera del navegador. | Diseño propuesto; comprobar al implementar. |
-| RNF-05 | Preferir herramientas gratuitas y tecnológicamente accesibles. | Decisión de Eric; ver H-013. |
-| RNF-06 | Conservar trazabilidad de decisiones y participación humana/agente. | Solicitud explícita H-012. |
+| RF-01 | Pegar texto de hasta 6.000 caracteres; rechazar vacío o exceso. | tests/test_app.py |
+| RF-02 | Una captura PNG/JPEG de hasta 5 MiB y 12 millones de píxeles; transcripción por Gemini Vision. | tests/test_ocr.py y test_app.py |
+| RF-03 | Bajo, medio, alto o indeterminado; entrada inválida sin nivel. | schemas.py y tests/test_engine.py |
+| RF-04 | Hallazgos con citas literales, explicación, límites y recomendación. | engine.validate_output y catálogo criteria.py |
+| RF-05 | Aviso de orientación y de que bajo no significa seguro. | engine.py, plantillas y app.js |
+| RF-06 | Corregir, reintentar o iniciar otro análisis; vistas entrada → carga → resultado. | static/app.js; comprobación visual histórica en evidencias |
+| RF-07 | Separar evidencia insuficiente, fallo técnico y entrada inválida. | tests/test_app.py y test_engine.py |
+| RNF-01 | Servidor en loopback; sin debug; navegación adaptable. | __main__.py, CSS y evidencias de interfaz |
+| RNF-02 | No hay historial propio ni base de datos de mensajes. | modelo de datos y revisión de código |
+| RNF-03 | Credencial en backend; minimización heurística del texto. | provider.py, engine.py y pruebas |
+| RNF-04 | Decisiones humanas y trabajo asistido trazables. | registro humano, AI log y trazabilidad |
 
-## Fuera de alcance inicial
+## Límites del producto
 
-Integraciones con mensajería, SMS o correo; lectura automática de conversaciones; monitoreo permanente; integraciones bancarias; denuncias automáticas; aplicación móvil nativa y garantía absoluta de detección. Historial y SQLite no aprobados. Cuentas de usuario no solicitadas; no añadirlas sin revisar el alcance.
+Gemini recibe los píxeles de la captura antes de minimizar el texto transcrito. El aviso al usuario y el enmascaramiento no garantizan anonimización. El proveedor aplica sus propias condiciones. No visitamos enlaces, verificamos remitentes ni comprobamos destinos ocultos.
 
-## Pendientes
+No se incluyen cuentas, historial, SQLite, PWA, publicación, lectura de correo/WhatsApp, navegación de enlaces, nuevas funciones educativas ni agentes autónomos. Las ideas previas permanecen en propuestas futuras. El trabajo H-063 completa documentación y revisión sin ampliar funciones.
 
-Por petición de Eric (H-016), PWA pasa a [propuestas futuras](../docs/propuestas-futuras.md) y queda fuera de la primera entrega. Esto sustituye su anterior estado de alternativa para evaluar dentro de la planificación actual; no es un rechazo definitivo. Cantidad definitiva de agentes internos, límites de archivos y texto, métricas de rendimiento, despliegue y costos requieren decisiones posteriores.
+## Validación pendiente de alcance científico
 
-## Indicadores de éxito por concretar
-
-Recorrido completo demostrable con ambas entradas; recomendaciones comprensibles; manejo de errores; trazabilidad entre señal y evidencia. No se fijan porcentajes de exactitud ni se declara eficacia sin un conjunto de evaluación documentado.
-
-## Base de investigación y estado
-
-La investigación preliminar ya fue aportada por Eric (H-018) y contrastada en originales accesibles. Ver [catálogo y decisiones pendientes](../docs/investigacion/criterios.md). No se ha evaluado la propuesta cualitativa ni implementado el clasificador. No mostrar porcentajes o puntuaciones arbitrarias; bajo no equivale a seguro. La consulta de fuentes no constituye aprobación de todos los requisitos ni eficacia demostrada.
-
-## Estado posterior al inicio de programación (H-039)
-
-Existe una primera versión local funcional con texto, captura, OCR local y Gemini por internet, y catálogo MCP real. [Evidencias](../docs/evidencias/primera-version.md) separa pruebas automatizadas de ejemplos reales sintéticos. Las secciones anteriores conservan el origen de requisitos/propuestas: no significan que la aplicación siga ausente. La evaluación completa, aprobación académica, bosquejo y ajustes de diseño siguen pendientes.
-
-
-## Alcance de cierre aprobado — H-054
-
-Finalizar la demo local de texto/captura y orientación útil con evidencia, explicación y recomendaciones. Sin funciones, investigaciones o entregables nuevos; Cómo funciona se conserva. Las tareas activas corresponden a defectos y evaluación del código; se retiran presentación, gestión y PWA del tablero activo. No se cambia el clasificador en esta corrección ni se promete verificar la seguridad de enlaces que la app no visita.
+No hay conjunto representativo ni medición de precisión general. La muestra sintética real y sus fallos están en [evaluación del 6 de diciembre](../docs/evidencias/evaluacion-2026-12-06.json). Las pruebas unitarias comprueban contratos y errores; no certifican que Gemini interprete correctamente cualquier mensaje. La entrega y aprobación del profesor son acciones externas aún no acreditadas.

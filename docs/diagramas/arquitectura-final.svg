@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1360" viewBox="0 0 1800 1360"><rect width="100%" height="100%" fill="#f6f8fb"/>
+<rect x="30" y="25" width="1740" height="100" rx="16" fill="#12344f" stroke="#12344f" stroke-width="2"/>
+<text x="58" y="81" fill="#ffffff" font-family="Arial,sans-serif" font-size="38" font-weight="700">¿Será Cuento? · Arquitectura final</text>
+<text x="60" y="111" fill="#d8eaf6" font-family="Arial,sans-serif" font-size="20" font-weight="400">Primera versión local · estado del código: 10 de diciembre de 2026</text>
+<rect x="400" y="155" width="850" height="1000" rx="16" fill="#e9f1f7" stroke="#b9cbd9" stroke-width="2"/>
+<text x="430" y="200" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">BACKEND LOCAL · Python / Flask / Waitress</text>
+<text x="1360" y="205" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">SERVICIO EXTERNO</text>
+<text x="1360" y="234" fill="#17334b" font-family="Arial,sans-serif" font-size="20" font-weight="400">Gemini · condiciones del proveedor</text>
+<rect x="40" y="260" width="300" height="170" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="62" y="296" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="700">Navegador</text>
+<text x="62" y="328" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">Texto o captura PNG/JPEG</text>
+<text x="62" y="357" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">Entrada → carga → resultado</text>
+<text x="62" y="386" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">CSS / JS / Poppins locales</text>
+<rect x="450" y="230" width="730" height="80" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="472" y="270" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">1. Validar la solicitud</text>
+<text x="472" y="302" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Host / Origin / CSRF · límites · una modalidad · semáforo</text>
+<rect x="450" y="350" width="730" height="110" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="472" y="390" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">2. Preparar imagen (si corresponde)</text>
+<text x="472" y="422" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Pillow: orientación, RGB y JPEG sin EXIF</text>
+<text x="472" y="451" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Texto directo omite este paso y la llamada de visión</text>
+<rect x="450" y="540" width="730" height="80" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="472" y="580" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">3. Preparar texto y minimizar datos comunes</text>
+<text x="472" y="612" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Máximo 6.000 caracteres · protección heurística incompleta</text>
+<rect x="450" y="670" width="730" height="110" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="472" y="710" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">4. Consultar catálogo MCP local por stdio</text>
+<text x="472" y="742" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Cliente + subproceso obtener_criterios · versión 2026-12-04.1</text>
+<text x="472" y="771" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Ocho indicadores · no recibe mensaje, imagen ni rutas</text>
+<rect x="450" y="830" width="730" height="80" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="472" y="870" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">5. Analizar y revisar con Gemini</text>
+<text x="472" y="902" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Dos pasadas sobre el mismo texto protegido y catálogo</text>
+<rect x="450" y="980" width="730" height="160" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="472" y="1020" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">6. Validar y publicar resultado</text>
+<text x="472" y="1052" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Pydantic + cita literal tras cada pasada · puede fallar semánticamente</text>
+<text x="472" y="1081" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Texto público y consejos de catálogo · nivel / evidencia / límites</text>
+<text x="472" y="1110" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">JSON al navegador · bajo no equivale a mensaje seguro</text>
+<rect x="1360" y="350" width="400" height="135" rx="16" fill="#d9edf9" stroke="#b9cbd9" stroke-width="2"/>
+<text x="1382" y="390" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">Gemini Vision</text>
+<text x="1382" y="422" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Recibe la captura normalizada</text>
+<text x="1382" y="451" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">completa antes de minimizar texto</text>
+<text x="1382" y="480" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Devuelve texto y legibilidad</text>
+<rect x="1360" y="805" width="400" height="145" rx="16" fill="#d9edf9" stroke="#b9cbd9" stroke-width="2"/>
+<text x="1382" y="845" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">Gemini REST</text>
+<text x="1382" y="877" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Texto protegido + criterios</text>
+<text x="1382" y="906" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Borrador en la segunda pasada</text>
+<text x="1382" y="935" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="400">Mismo proveedor, sin navegación</text>
+<rect x="40" y="675" width="300" height="185" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="62" y="711" fill="#17334b" font-family="Arial,sans-serif" font-size="21" font-weight="700">Respuestas alternativas</text>
+<text x="62" y="743" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">Entrada inválida → sin nivel</text>
+<text x="62" y="772" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">Evidencia insuficiente →</text>
+<text x="62" y="801" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">indeterminado</text>
+<text x="62" y="830" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">Fallo técnico → indeterminado</text>
+<polyline points="340,302 450,270" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="450,270 432,276 444,288" fill="#487390"/>
+<polyline points="815,310 815,350" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="815,350 821,338 809,338" fill="#487390"/>
+<polyline points="1180,395 1360,395" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="1360,395 1348,389 1348,401" fill="#487390"/>
+<text x="1190" y="376" fill="#17334b" font-family="Arial,sans-serif" font-size="18" font-weight="400">HTTPS</text>
+<polyline points="1360,450 1288,450 1288,580 1180,580" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="1180,580 1192,586 1192,574" fill="#487390"/>
+<text x="1195" y="501" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">transcripción</text>
+<polyline points="650,460 650,540" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="650,540 656,528 644,528" fill="#487390"/>
+<text x="668" y="509" fill="#17334b" font-family="Arial,sans-serif" font-size="18" font-weight="400">texto directo o extraído</text>
+<polyline points="815,620 815,670" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="815,670 821,658 809,658" fill="#487390"/>
+<polyline points="815,780 815,830" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="815,830 821,818 809,818" fill="#487390"/>
+<polyline points="1180,860 1360,860" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="1360,860 1348,854 1348,866" fill="#487390"/>
+<polyline points="1360,920 1270,920 1270,1035 1180,1035" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="1180,1035 1192,1041 1192,1029" fill="#487390"/>
+<text x="1190" y="845" fill="#17334b" font-family="Arial,sans-serif" font-size="18" font-weight="400">HTTPS</text>
+<polyline points="815,910 815,980" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="815,980 821,968 809,968" fill="#487390"/>
+<text x="828" y="955" fill="#17334b" font-family="Arial,sans-serif" font-size="18" font-weight="400">validación de ambas salidas</text>
+<polyline points="450,1065 365,1065 365,1175 20,1175 20,465 60,465 60,430" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="60,430 54,442 66,442" fill="#487390"/>
+<text x="115" y="1128" fill="#17334b" font-family="Arial,sans-serif" font-size="20" font-weight="400">respuesta JSON</text>
+<polyline points="340,700 375,700 375,470 300,470 300,430" fill="none" stroke="#487390" stroke-width="3"/>
+<polygon points="300,430 294,442 306,442" fill="#487390"/>
+<text x="47" y="612" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">Rechazos y fallos se devuelven</text>
+<text x="47" y="639" fill="#17334b" font-family="Arial,sans-serif" font-size="17" font-weight="400">desde la etapa correspondiente.</text>
+<rect x="30" y="1210" width="1740" height="115" rx="16" fill="#ffffff" stroke="#b9cbd9" stroke-width="2"/>
+<text x="55" y="1253" fill="#17334b" font-family="Arial,sans-serif" font-size="25" font-weight="700">Sin base de datos ni historial propio · no visita enlaces · no verifica identidad ni reputación.</text>
+<text x="55" y="1290" fill="#17334b" font-family="Arial,sans-serif" font-size="22" font-weight="400">Texto: normalmente 2 llamadas. Imagen: normalmente 3. Un error puede detener el flujo antes; no hay reintentos automáticos.</text>
+</svg>

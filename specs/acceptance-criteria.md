@@ -1,80 +1,26 @@
-> Estado: documentación inicial en elaboración. Registro iniciado: 2026-12-02T02:52:12-05:00 (America/Panama). No acredita implementación, pruebas superadas ni aprobación del profesor.
+# Criterios de aceptación y evidencia actual
 
-# Criterios de aceptación propuestos
+Estado al 10 de diciembre de 2026. Los nombres de tests son funciones reales de la suite; no equivalen a aprobación humana ni a eficacia de clasificación. [Historial](../docs/historial/specs-2026-12-10/acceptance-criteria.md).
 
-Todos están **sin ejecutar**. Su redacción documental no implica aprobación explícita de Eric ni prueba superada. Los criterios deben revisarse antes de cerrar la implementación correspondiente.
-
-| ID | Requisito | Dado / cuando / resultado esperado |
+| ID | Condición de aceptación | Evidencia verificable |
 |---|---|---|
-| CA-01 | RF-01 | Dado texto permitido, al analizarlo se procesa sin exigir una captura. |
-| CA-02 | RF-02 | Dada una captura admitida y legible, se extrae texto y continúa el mismo flujo de análisis. |
-| CA-03 | RF-03, RF-04 | Ante análisis válido, se muestran riesgo admitido, indicadores, explicación y recomendaciones en español. |
-| CA-04 | RF-05, RN-01 | Todo resultado de orientación muestra la advertencia y evita garantizar legitimidad. |
-| CA-05 | RF-06 | Ante entrada vacía, formato rechazado o límites excedidos, se explica cómo corregir; límites por definir. |
-| CA-06 | RF-06 | Ante OCR vacío/ilegible, se pide otra captura o texto sin inventar contenido extraído. |
-| CA-07 | RF-07 | Ante evidencia insuficiente, se permite indeterminado con explicación de la incertidumbre. |
-| CA-08 | RF-07, RN-05 | Ante fallo de IA o respuesta inválida, se informa fallo y riesgo indeterminado; nunca se degrada a bajo. |
-| CA-09 | RNF-03 | Al finalizar y ante errores se verifica el tratamiento temporal y que el contenido no quede en archivos, registros o base de datos por defecto. No es una prueba de retención del proveedor externo. |
-| CA-10 | RNF-04 | Se comprueba que las claves no llegan al navegador y que el envío externo utiliza el contenido protegido previsto. |
-| CA-11 | RN-03 | Cada indicador comunicado se puede relacionar con evidencia y criterio; no se inventan fragmentos. |
-| CA-12 | RNF-02 | El flujo básico funciona en el entorno de referencia con objetivos de carga y respuesta que aún deben definirse. |
-| CA-13 | RNF-06 | Una petición o decisión humana relevante se registra con actor, hora de registro, hora real si consta, motivo y estado, sin atribuciones falsas. |
+| CA-01 | Texto aceptado dentro del límite y exceso rechazado sin truncar. | test_app: test_text_runs_without_image, test_text_boundary_is_accepted, test_text_limit_rejected_without_truncation |
+| CA-02 | Vacío, doble modalidad y campos repetidos rechazados. | test_app: test_empty_input_rejected_before_engine, test_two_modalities_rejected, test_duplicate_text_fields_rejected_without_choosing_one |
+| CA-03 | Host externo, Origin ajeno y CSRF incorrecto no llegan al motor. | test_app: test_external_host_is_rejected, test_cross_origin_request_does_not_reach_engine, test_csrf_is_required, test_wrong_csrf_is_rejected, test_unicode_csrf_is_rejected_without_server_error |
+| CA-04 | Imagen válida normalizada; formato, corrupción, píxeles y tamaño excesivos rechazados. | test_ocr: test_png_and_jpeg_send_normalized_image_to_fixed_endpoint, test_corrupt_capture_is_rejected_before_http_client, test_gif_is_rejected_before_http_client, test_decoded_pixel_limit_is_checked_before_upload; test_app: test_oversized_request_rejected_before_engine |
+| CA-05 | EXIF no se envía; el contenido visible sí puede enviarse. | test_ocr: test_exif_metadata_not_sent_to_provider; lectura del payload de ocr.py |
+| CA-06 | Ilegibilidad es insuficiencia, no bajo ni fallo técnico. | test_app: test_empty_ocr_is_insufficient_evidence_not_low_or_technical_failure; test_ocr: test_illegible_discards_any_proposed_text |
+| CA-07 | Timeout y errores técnicos no se presentan como bajo ni revelan detalles internos. | test_app: test_timeout_is_explicit_technical_failure, test_unexpected_exception_does_not_expose_internal_details; test_engine: test_provider_failure_is_not_low |
+| CA-08 | Hallazgos con evidencia literal y niveles coherentes; no puntuaciones añadidas. | test_engine: test_invented_evidence_is_rejected, test_visible_evidence_is_preserved_exactly, test_risk_requires_evidence, test_insufficient_evidence_requires_indeterminate, test_low_cannot_include_danger_finding, test_arbitrary_score_field_is_rejected, test_generated_percentage_is_rejected |
+| CA-09 | Dos pasadas sobre la misma entrada protegida; revisión validada de nuevo. | test_engine: test_two_passes_review_same_protected_input, test_review_is_validated_again, test_invalid_first_pass_stops_before_review |
+| CA-10 | Minimización del texto y consejos públicos de catálogo. | test_engine: test_known_sensitive_data_is_not_sent_to_provider, test_url_query_values_are_protected_without_visiting_destination, test_public_recommendation_comes_from_controlled_catalogue, test_all_indicators_keep_quotes_and_do_not_publish_model_prose |
+| CA-11 | Estado no expone la clave y resultados no se cachean. | test_app: test_status_does_not_expose_key, test_api_result_not_cached |
+| CA-12 | Inicio, guía, ayuda y privacidad adaptables; cinco imágenes y flujo entrada/carga/resultado. | Evidencias visuales históricas AI-031/AI-032 y primera-version.md; sin cambios de interfaz en H-063. |
+| CA-13 | Integración real de Gemini/MCP documentada con fallos conservados. | evaluacion-2026-12-06.json; evidencia histórica de MCP en primera-version.md. No se ejecuta Gemini en este cierre documental. |
+| CA-14 | Modelo de datos, arquitectura final, specs, cambios, trazabilidad y PR revisado disponibles. | Matriz académica y evidencia de cierre de entregables. |
 
-## Criterios derivados de la investigación recibida (sin ejecutar)
+## Alcance de las comprobaciones
 
-| ID | Regla | Resultado esperado propuesto |
-|---|---|---|
-| CA-14 | RN-03 | Cada hallazgo incluye evidencia presente, explicación, limitaciones y recomendación; cualquier transformación protectora del fragmento se declara. |
-| CA-15 | RN-12 | No tratar «nunca compartas tu contraseña» ni una cita educativa como petición de entrega; detectar la solicitud explícita posterior de un mensaje mixto. |
-| CA-16 | RN-11 | No devolver porcentajes de certeza, puntos arbitrarios ni usar conteos de NIST como riesgo de fraude. |
-| CA-17 | RN-13 | Reconocer identidad y enlaces ocultos como no verificables desde esta entrada; no afirmar navegación, autenticación o reputación no realizadas. |
-| CA-18 | RN-14 | Bajo se acompaña de límite claro; no se presenta como seguro, legítimo o autorización para proceder. |
-| CA-19 | RN-04 | Diferenciar OCR ejecutado pero ilegible de motor OCR caído/timeout y de entrada rechazada. Estado, causa y recuperación deben reflejarlo. |
-| CA-20 | RN-15 | Hallazgos trazables a un indicador y a una fuente pertinente; reglas y etiquetas esperadas identificadas como propias. |
-| CA-21 | RN-12 | No elevar automáticamente por fecha límite, transferencia, enlace, ortografía o diseño; no rebajar una petición peligrosa por logo o buena redacción. |
-| CA-22 | RN-04 | Una captura incompleta puede conservar evidencia relevante; no inventar contenido ausente ni exigir indeterminado si la acción peligrosa visible ya está clara. |
+La suite automatizada usa dobles para HTTP/modelo, sin credenciales ni consultas reales. Son 60 pruebas unitarias/de integración local; el resultado de esta ejecución y su contexto están en [cierre de entregables](../docs/evidencias/cierre-entregables.md). La muestra real anterior consta de diez textos sintéticos: ocho coincidencias con expectativas y dos fallos técnicos; la comprobación adicional R-12 conserva un límite de selección contextual I-05. No se publica un porcentaje de eficacia ni se interpreta el fallo técnico como falso positivo/negativo.
 
-CA-03 aplica a evaluaciones obtenidas; CA-07/CA-08 deben leerse con el estado/causa separados del riesgo. D-03 / H-021 fija indeterminado para fallos técnicos, con causa explícita de que no se pudo completar el análisis. No equivale a evidencia insuficiente ni a evaluación exitosa; estos casos siguen sin ejecutar. Los escenarios y la justificación están en [casos de evaluación](../docs/investigacion/casos-evaluacion.md); no se duplican aquí.
-
-## Estrategia de pruebas pendiente
-
-Unitarias para validación, protección de datos y esquema de resultado; integración para texto/OCR/modelo/MCP; recorrido completo en navegador. Evaluar criterios con ejemplos sintéticos etiquetados y casos documentados autorizados, incluyendo falsos positivos y falsos negativos. No fijar exactitud ni declarar eficacia antes de ejecutar una evaluación.
-
-Ver requisitos académicos para la obligación de entregar pruebas automatizadas y unitarias. Aún no hay código de pruebas de la aplicación.
-
-## Primera ejecución parcial — H-039
-
-La implementación existe y la suite de50pruebas pasó. El encabezado histórico de «todos sin ejecutar» describía el estado documental inicial. Ver [evidencias y alcance real por verificación](../docs/evidencias/primera-version.md). No se declaran todos los criterios satisfechos: evaluación empírica completa, privacidad del proveedor, recursos y revisión humana siguen pendientes.
-
-
-## Flujo por estados y aviso previo — H-049
-
-Estos criterios corresponden al cambio de interfaz, no a eficacia del clasificador. Comprobados puntualmente con respuestas simuladas en navegador; ver evidencias.
-
-| ID | Resultado esperado |
-|---|---|
-| CA-23 | Inicio es visible en la navegación del analizador, guía, funcionamiento y privacidad, y vuelve al formulario. |
-| CA-24 | Entrada, carga y resultado se sustituyen; nunca se presentan formulario y resultado uno debajo del otro. El resultado comienza arriba con acciones visibles. |
-| CA-25 | La carga identifica texto/captura sin porcentaje o progreso inventado ni afirmar autenticación externa; una petición en curso no se duplica. |
-| CA-26 | Aviso visible antes de seleccionar/enviar captura: retirar datos propios/de terceros, envío visual completo a Gemini al analizar, sin ocultación automática garantizada. Seleccionar solo genera preview local. |
-| CA-27 | Editar conserva texto o captura seleccionada; analizar otro restablece el formulario y retira resultado/preview anterior. |
-| CA-28 | Error de entrada devuelve el formulario conservando contenido; fallo de servicio/red e insuficiencia muestran resultados indeterminados con causas diferenciadas. Evidencia se representa como texto literal. |
-| CA-29 | En escritorio el resumen usa dos columnas; en móvil una, sin desbordamiento horizontal. Detalles expandibles mantienen acceso a evidencia, explicación, límites y recomendaciones. El contenido extenso puede requerir desplazamiento; no se recorta. |
-
-
-## Páginas informativas nuevas — H-050
-
-| ID | Resultado esperado y alcance comprobado |
-|---|---|
-| CA-30 | Guía con cinco ejemplos, solo uno visible; anterior/siguiente y puntos cambian contador, Home/End permiten ir a extremos. Sin autoplay. Verificación real en navegador. |
-| CA-31 | En escritorio controles/contador están a la izquierda y rectángulo de ayuda a la derecha, ambos debajo de la tarjeta. En móvil se apilan sin desbordamiento. |
-| CA-32 | Cómo funciona muestra tres PNG recortados de entrada/carga/resultado; resultado simulado rotulado; ampliación abre un recurso local. No captura completa del navegador. |
-| CA-33 | Privacidad no usa cards; resumen y envío de imagen a Gemini visibles, tres desplegables utilizables y enlaces de índice funcionan. Sin atribución ficticia de responsable ni cumplimiento integral. |
-| CA-34 | Las tres páginas mantienen Inicio y página activa; imágenes y recursos locales cargan sin solicitudes externas automáticas. Sin desbordamiento horizontal observado a 320/390/768/1440 px. |
-
-Estas verificaciones de presentación no acreditan eficacia del análisis, anonimización completa, conformidad jurídica ni auditoría total de accesibilidad.
-
-
-## Actualización final — H-054
-
-CA-33 queda sustituido, para esta versión, por tres explicaciones breves de privacidad, aviso de envío completo a Gemini y condiciones propias del proveedor, sin cards, referencias legales ni bloque de pendientes. La guía tiene cinco capturas reales aportadas y procedencia reportada 3 internet/2 personales, sin representación inventada. Comprobado en navegador junto al carrusel, navegación, recuperación y exclusión de vistas. CA-32 se conserva: Cómo funciona no cambia. La ausencia de cambios del clasificador no resuelve los defectos abiertos #12/#14.
+No están acreditadas una auditoría exhaustiva, calidad visual para toda captura, resistencia universal a instrucciones maliciosas, conformidad legal certificada, aceptación docente o entrega en Teams. La revisión de este PR se identifica como revisión del asistente, no como aprobación independiente de Eric.

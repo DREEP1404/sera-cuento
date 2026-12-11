@@ -1,0 +1,24 @@
+# Trazabilidad de contribuciones y revisión
+
+## Cómo interpretar la autoría
+
+Eric define el problema, aporta experiencias, capturas/diseño e instrucciones, decide el alcance y autoriza las operaciones. El asistente y los agentes documentados implementan/redactan según esos pedidos. La identidad de Git configurada es la cuenta de Eric: el campo Author por sí solo no demuestra quién escribió materialmente el código.
+
+No se alteran autores ni fechas pasadas. Los commits de esta rama añaden `Requested-by: Eric` y `Implemented-by: Codex (assistant)` al mensaje. Una revisión del asistente se identifica como tal, sin atribuir aprobación humana o independencia de otra cuenta. La publicación de una revisión con la cuenta conectada no la convierte en una revisión material de Eric.
+
+| Evidencia | Participación humana / autorización | Trabajo asistido registrado | Límite de atribución |
+|---|---|---|---|
+| H-001–H-060, AI-001–AI-033 | Solicitudes y decisiones de Eric, capturas, correcciones, alcance. | Investigación, programación, diseño, pruebas y participación diferenciada cuando el AI log la identifica. | No se infieren fechas de acciones ni revisiones humanas ausentes. |
+| H-061 / AI-034; commits 7074e0f–711d572 | Autoriza commits temáticos. | El asistente principal organiza y crea commits del trabajo acumulado. | Consolidación el 10 de diciembre, sin commits retroactivos. |
+| H-062 / AI-035; a5d4e2c | Autoriza push a main. | El asistente publica y verifica remoto. | No hubo PR ni revisión previa de aquella consolidación; no se inventan ahora. |
+| H-063 / AI-036; rama docs/entregables-finales | Autoriza completar entregables con rama, PR y revisión antes de main; sin funciones nuevas. | Documentación, diagramas, comprobaciones y revisión del asistente principal. | La revisión humana del contenido sigue pendiente de Eric. |
+
+## Flujo de esta entrega
+
+1. Crear rama desde main sincronizada a5d4e2c y preservar documentación anterior.
+2. Actualizar artefactos vigentes y ejecutar verificaciones existentes sin Gemini.
+3. Publicar rama y abrir PR con alcance, comprobaciones y limitaciones.
+4. Revisar el diff y los contratos; registrar revisión COMMENT anclada al commit exacto. Resolver hallazgos antes de integrar. No se solicita APPROVE a la misma cuenta autora.
+5. Integrar mediante merge normal con comprobación del SHA revisado; conservar rama y PR como evidencia. No hacer squash/force-push ni simular un flujo anterior.
+
+El [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) registra el flujo. El detalle de comprobación se mantiene en [cierre de entregables](evidencias/cierre-entregables.md). GitHub conserva fecha, commit revisado y resultado real de integración. Este documento describe el procedimiento; el registro remoto acredita su ejecución.
