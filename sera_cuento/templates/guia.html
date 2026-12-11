@@ -65,7 +65,7 @@
   <section id="guide-carousel" class="guide-carousel" role="region" aria-roledescription="carrusel" aria-label="Situaciones y señales para revisar">
     <div class="guide-stack">
       {% for example in examples %}
-      <article id="guide-slide-{{ loop.index0 }}" class="guide-card" data-guide-slide data-guide-title="{{ example.title }}" role="group" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ total_slides }}: {{ example.category }}"{% if not loop.first %} hidden{% endif %}>
+      <article id="guide-slide-{{ loop.index0 }}" class="guide-card" data-guide-slide data-guide-title="{{ example.title }}" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ total_slides }}: {{ example.category }}"{% if not loop.first %} hidden{% endif %}>
         <div class="guide-copy">
           <div class="guide-category"><span class="guide-category-icon" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><span>{{ example.category }}</span></div>
           <h2>{{ example.title }}</h2>
@@ -86,7 +86,7 @@
         </figure>
       </article>
       {% endfor %}
-      <article id="guide-slide-5" class="guide-card guide-card-reminder" data-guide-slide data-guide-title="Estas no son las únicas formas de engaño" role="group" aria-roledescription="diapositiva" aria-label="6 de {{ total_slides }}: Actúa con calma" hidden>
+      <article id="guide-slide-5" class="guide-card guide-card-reminder" data-guide-slide data-guide-title="Estas no son las únicas formas de engaño" aria-roledescription="diapositiva" aria-label="6 de {{ total_slides }}: Actúa con calma" hidden>
         <div class="guide-copy">
           <div class="guide-category"><span class="guide-category-icon" aria-hidden="true">06</span><span>Para tener presente</span></div>
           <h2>Estas no son las únicas formas de engaño</h2>
@@ -107,10 +107,11 @@
     <div class="guide-bottom">
       <div class="guide-controls" aria-label="Recorrer la guía" hidden>
         <button id="guide-prev" class="guide-control-button" type="button" aria-controls="guide-carousel" disabled><span aria-hidden="true">←</span> Anterior</button>
-        <div class="guide-dots" role="group" aria-label="Elegir una tarjeta">
+        <fieldset class="guide-dots">
+          <legend class="guide-sr-only">Elegir una tarjeta</legend>
           {% for example in examples %}<button class="guide-dot" type="button" data-guide-target="{{ loop.index0 }}" aria-label="Ver ejemplo {{ loop.index }}: {{ example.category }}" aria-controls="guide-slide-{{ loop.index0 }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
           <button class="guide-dot" type="button" data-guide-target="5" aria-label="Ver tarjeta 6: Actúa con calma" aria-controls="guide-slide-5"></button>
-        </div>
+        </fieldset>
         <span id="guide-counter" class="guide-counter" aria-hidden="true">1 / {{ total_slides }}</span>
         <button id="guide-next" class="guide-control-button guide-control-next" type="button" aria-controls="guide-carousel">Siguiente <span aria-hidden="true">→</span></button>
       </div>

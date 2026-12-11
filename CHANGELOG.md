@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026-12-10 — Semántica accesible del carrusel (H-071)
+
+- Corregidos los tres patrones role=group señalados por SonarCloud del PR #24 mediante artículos nativos y fieldset/legend para sus controles; contenido y aspecto conservados.
+- 60 pruebas aprobadas y navegación/nombres accesibles comprobados en cinco anchos; sin modificar reglas del analizador estático.
+
 ## 2026-12-10 — Cierre de la guía con orientación adicional (H-070)
 
 - Pregunta «¿Tienes dudas sobre un mensaje que recibiste?» completamente en negrita.

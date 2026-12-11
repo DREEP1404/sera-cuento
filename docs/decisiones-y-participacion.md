@@ -508,10 +508,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Estado: implementado en ui/guia-recordatorio, separada sobre la rama del PR #23 todavía abierto. El asistente concreta el texto «Estas no son las únicas formas de engaño» con tres acciones: pausa, verificación por un contacto conocido y apoyo. No usa cifras de prevalencia, un ranking de las cinco más frecuentes ni advertencias fatalistas. Motivo expresado: completar la orientación de la guía con un mensaje claro; Eric delega su redacción.
 - Se mantienen cinco casos/capturas y se añade un recordatorio, no un sexto fraude ni una captura inventada. Relaciona H-069; comprobaciones AI-041. Revisión humana del texto final y del registro: pendiente.
 
+## H-071 — Revisar y corregir los avisos de SonarCloud del PR #24
+
+- registrado_en: 2026-12-10T21:19:56-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: reporte y solicitud de corrección (paráfrasis).
+- Reporta que no puede integrar el PR #24 y que SonarCloud detectó algo, aunque no observa conflictos. Pide revisarlo y dejarlo limpio. Motivo expresado: completar las comprobaciones del PR.
+- Estado inicial comprobado: PR abierto, mergeable/CLEAN y SonarCloud Code Analysis SUCCESS/Quality Gate passed, con tres anotaciones warning de HTML en guia.html (líneas68/89/110 del commit cb02595). El reporte humano de bloqueo no se convierte en prueba de que el control estuviese fallando.
+- Corrección en la misma rama/PR: mantener artículos con su semántica nativa y agrupar los controles en fieldset con legend accesible, conservando diseño y navegación. Sin silenciar reglas, aceptar issues ni alterar SonarCloud para aprobar. Trabajo AI-042; no autoriza merge en esta unidad. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-071 (siguiente correlativo)
+ID: H-072 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

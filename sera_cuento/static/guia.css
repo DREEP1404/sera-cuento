@@ -20,3 +20,6 @@
 .guide-reminder-steps li{font-size:15px;line-height:1.8;color:var(--muted)}
 .guide-reminder-steps strong{font-weight:700;color:var(--primary)}
 @media(max-width:900px){.guide-card-reminder{grid-template-columns:minmax(0,1fr)}.guide-reminder-actions{padding-top:20px}.guide-reminder-steps li{font-size:14px}}
+
+/* Native fieldset retains the marker layout without browser-default framing. */
+fieldset.guide-dots{border:0;margin:0;min-inline-size:0}
