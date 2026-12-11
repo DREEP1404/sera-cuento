@@ -554,10 +554,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Estado: implementación autorizada; los detalles del ciclo son concreción del asistente dentro del comportamiento solicitado, pendientes de revisión de Eric. Cerrar el aviso no se registra como consentimiento ni como garantía de anonimización; no se cambia el envío a Gemini ni se guarda la decisión de cierre en cookies/storage.
 - Rama ui/aviso-captura-descartable sobre ui/footer-gris (#28 abierto); PR separado, sin merge. Relaciona H-073/H-075/H-076. Autor material: Codex. Revisión humana del registro: pendiente.
 
+## H-078 — Recorte local antes de enviar capturas
+
+- registrado_en: 2026-12-11T01:55:44-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): implementar la opción de recortar capturas antes de enviarlas para retirar datos personales sin salir de la aplicación, en un PR nuevo. Motivo expresado: facilitar esa preparación dentro del aplicativo.
+- Estado: autorizado; PF-04 deja de ser solo propuesta. Implementación: selección por ratón/dedo y ajuste numérico con teclado, aplicar/cancelar, restaurar original y vista previa del archivo activo. El recorte se genera localmente; no se envía nada hasta Analizar. Solo se retiran las zonas excluidas: los datos conservados siguen visibles. Después de un resultado, editar requiere un análisis nuevo; no se modifica retroactivamente la captura evaluada.
+- Se conservan límites5MiB/12MP, validación del servidor, API, proveedor y clasificador. Sin nuevas dependencias, publicación ni compras. Original y recorte permanecen temporalmente en memoria del navegador para restaurar, no como historial de consultas.
+- Rama ui/recortar-capturas desde origin/ui/footer-gris, que contiene el merge #29. Comprobación remota: #28 se integró en ui/titulo-privacidad después de la integración de #27 a main, y #29 en ui/footer-gris; esos cambios todavía no están en main. El nuevo PR apunta a main para proponer su integración junto al recorte, preservando commits y revisiones existentes, sin merge automático ni reescritura. Relaciona H-073/PF-04/H-075/H-077. Autor material: Codex. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-078 (siguiente correlativo)
+ID: H-079 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

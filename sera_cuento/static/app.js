@@ -12,6 +12,38 @@
   const loadingRegion = document.getElementById('loading-region');
   const progress = document.getElementById('progress');
   let previewUrl = null;
+  let activeCapture = null;
+  let originalCapture = null;
+  const cropButton = document.getElementById('image-crop');
+  const restoreButton = document.getElementById('image-restore');
+  const cropper = new CaptureCropper(document.getElementById('capture-crop'), file => {
+    if (inFlight) return;
+    originalCapture ??= getCaptureFile();
+    activeCapture = file;
+    clearError();
+    clearResult();
+    updatePreview();
+    cropButton.focus();
+  });
+
+  function getCaptureFile() { return activeCapture || image.files[0] || null; }
+  function discardCapture() {
+    activeCapture = null;
+    originalCapture = null;
+    image.value = '';
+  }
+
+  cropButton.addEventListener('click', () => {
+    if (!inFlight) cropper.open(getCaptureFile());
+  });
+  restoreButton.addEventListener('click', () => {
+    if (inFlight || !originalCapture) return;
+    activeCapture = null;
+    clearError();
+    clearResult();
+    updatePreview();
+    cropButton.focus();
+  });
   const viewer = document.getElementById('capture-viewer');
   const viewerImage = document.getElementById('capture-viewer-image');
   const captureZone = document.getElementById('capture-zone');
@@ -44,7 +76,7 @@
     button.addEventListener('click', () => {
       if (!previewUrl || inFlight) return;
       viewerImage.src = previewUrl;
-      document.getElementById('capture-viewer-filename').textContent = image.files[0].name;
+      document.getElementById('capture-viewer-filename').textContent = getCaptureFile().name;
       viewer.showModal();
       viewer.querySelector('.capture-viewer-stage').scrollTop = 0;
     });
@@ -84,11 +116,14 @@
   }
 
   function clearPreview() {
+    cropper.close();
     closeViewer();
     captureZone.classList.remove('has-capture');
     document.getElementById('capture-empty').hidden = false;
     image.hidden = false;
     document.getElementById('image-preview').hidden = true;
+    restoreButton.hidden = true;
+    document.getElementById('capture-edit-status').textContent = '';
     document.getElementById('image-preview-img').removeAttribute('src');
     document.getElementById('result-image-preview').hidden = true;
     document.getElementById('result-image').removeAttribute('src');
@@ -98,7 +133,7 @@
 
   function updatePreview() {
     clearPreview();
-    const file = image.files[0];
+    const file = getCaptureFile();
     if (!file || file.size > 5 * 1024 * 1024 || !['image/png', 'image/jpeg'].includes(file.type)) return;
     previewUrl = URL.createObjectURL(file);
     document.getElementById('image-preview-img').src = previewUrl;
@@ -106,6 +141,9 @@
     document.getElementById('capture-empty').hidden = true;
     image.hidden = true;
     captureZone.classList.add('has-capture');
+    document.getElementById('file-description').textContent = file.name;
+    restoreButton.hidden = !activeCapture;
+    document.getElementById('capture-edit-status').textContent = activeCapture ? 'Recorte preparado. Se enviará la imagen que ves aquí.' : '';
   }
 
   function clearError() { errorBox.hidden = true; errorBox.textContent = ''; }
@@ -146,6 +184,8 @@
     document.getElementById('clear-button').disabled = busy;
     document.getElementById('image-remove').disabled = busy;
     document.getElementById('image-change').disabled = busy;
+    cropButton.disabled = busy;
+    restoreButton.disabled = busy;
   }
 
   function stringList(value) { return Array.isArray(value) && value.every(item => typeof item === 'string'); }
@@ -232,13 +272,15 @@
   });
   document.getElementById('image-preview-img').addEventListener('error', () => {
     if (!previewUrl) return;
-    image.value = '';
+    discardCapture();
     document.getElementById('file-description').textContent = '';
     clearPreview();
     showError('No pudimos mostrar la captura. Selecciona otra imagen PNG o JPG.');
   });
   image.addEventListener('change', () => {
-    const file = image.files[0];
+    activeCapture = null;
+    originalCapture = image.files[0] || null;
+    const file = getCaptureFile();
     document.getElementById('file-description').textContent = file ? file.name : '';
     clearError();
     clearResult();
@@ -246,7 +288,7 @@
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (inFlight) return;
+    if (inFlight || document.getElementById('capture-crop').open) return;
     clearError();
     clearResult();
     const useImage = form.elements.modo.value === 'imagen';
@@ -254,14 +296,14 @@
       showError('Escribe un mensaje de hasta 6.000 caracteres para analizar.'); return;
     }
     if (useImage) {
-      const file = image.files[0];
+      const file = getCaptureFile();
       if (!file) { showError('Selecciona una captura PNG o JPG.'); return; }
       if (file.size > 5 * 1024 * 1024) { showError('La captura supera los 5 MiB. Selecciona una más pequeña.'); return; }
       if (!['image/png', 'image/jpeg'].includes(file.type)) { showError('Selecciona una imagen PNG o JPG.'); return; }
     }
     const body = new FormData();
     body.append('csrf_token', form.elements.csrf_token.value);
-    if (useImage) body.append('imagen', image.files[0]);
+    if (useImage) body.append('imagen', getCaptureFile());
     else body.append('texto', text.value);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 150000);
@@ -286,6 +328,7 @@
   document.getElementById('reset-button').addEventListener('click', () => {
     if (inFlight) return;
     form.reset();
+    discardCapture();
     document.getElementById('character-count').textContent = '0 / 6.000';
     document.getElementById('file-description').textContent = '';
     updateMode();
@@ -295,7 +338,7 @@
     if (inFlight) return;
     showCaptureNotice();
     text.value = '';
-    image.value = '';
+    discardCapture();
     document.getElementById('character-count').textContent = '0 / 6.000';
     document.getElementById('file-description').textContent = '';
     clearPreview();
@@ -305,7 +348,7 @@
   });
   document.getElementById('image-remove').addEventListener('click', () => {
     if (inFlight) return;
-    image.value = '';
+    discardCapture();
     document.getElementById('file-description').textContent = '';
     clearPreview();
     clearError();

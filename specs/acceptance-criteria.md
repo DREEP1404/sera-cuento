@@ -48,3 +48,11 @@ Inicio, Guía y Privacidad comparten separación superior en escritorio/móvil. 
 El aviso celeste tiene X accesible. Cerrarlo lo oculta durante la preparación de la misma revisión; no reaparece por seleccionar/cambiar/quitar/ampliar la imagen, alternar modalidades o mostrar un error de validación. Se muestra de nuevo al regresar del resultado, iniciar otro análisis, Limpiar o volver a Inicio desde otra página/recargar. En modalidad texto permanece fuera de la vista. No hay repetición por temporizador ni almacenamiento de la decisión de cierre.
 
 Cerrar mueve el foco a un control de captura disponible y retira su descripción oculta del selector; mostrar de nuevo restaura la descripción. Se conserva la advertencia de que Gemini recibe el contenido visible y las tres pautas de Privacidad. [Evidencias](../docs/evidencias/aviso-captura/checks.json), con comprobación sintética de la rama bfcache identificada.
+
+## CA-20 — Recorte local antes del envío (H-078)
+
+Desde una captura seleccionada, Recortar permite marcar el área conservada con ratón/dedo o campos accesibles con teclado. Aplicar genera una imagen real de esa área y actualiza nombre, preview y ampliación; X/Escape/Cancelar mantienen el archivo activo anterior. Restaurar original recupera sus bytes, y quitar/reemplazar/Limpiar/nuevo análisis eliminan el recorte anterior. No se envía nada durante la edición.
+
+Analizar adjunta solo el File activo; el resultado muestra esa misma captura. Se rechazan coordenadas negativas/fraccionarias, área vacía/fuera de imagen, fuente>12MP y salida>5MiB, sin aplicar un recorte fallido. Una exportación cancelada no puede aplicarse después ni cerrar otro editor. Editar un resultado exige otro análisis; recortar no anonimiza los datos conservados.
+
+Evidencias de multipart real, dimensiones/píxeles, restauración exacta, JPEG orientado, gesto táctil y fallos simulados: [comprobaciones](../docs/evidencias/recorte/checks.json). El receptor de pruebas es local y sustituye el motor solo en esa ejecución; ninguna consulta Gemini.

@@ -8,6 +8,8 @@ Versión contrastada con `__init__.py`, `schemas.py`, `engine.py`, `ocr.py` y `c
 |---|---|---|
 | Sesión Flask | csrf_token: string aleatorio | Una sesión de navegador; cookie firmada HttpOnly/SameSite Strict. No contiene mensajes. La clave de firma se genera al crear la app. |
 | Solicitud | csrf_token: string; texto?: string; imagen?: archivo | Exactamente una entrada no vacía. Una solicitud produce una respuesta. Recepción HTTP puede usar temporales administrados por la biblioteca. |
+| Captura original local (H-078) | File PNG/JPEG seleccionado | Memoria del navegador para la revisión/restauración; se descarta al quitar/reemplazar/Limpiar/nuevo análisis. No es historial. |
+| Captura activa local (H-078) | File original o PNG del recorte aplicado | Exactamente un archivo activo en preview, ampliación, POST y captura revisada. Canvas exporta solo el área conservada; el original no se adjunta al recorte. Cancelar mantiene el archivo activo previo. |
 | Captura normalizada | bytes JPEG; orientación aplicada, RGB, sin EXIF | 0..1 por solicitud; memoria del proceso y envío remoto. No hay archivo de historial propio. |
 | Transcription | texto: string; legible: bool | 0..1 salida de Gemini Vision, schema estricto sin campos extra. Si legible=false, se descarta texto propuesto. |
 | Texto protegido | string | 0..1 entrada al análisis. Minimiza patrones comunes, no anonimiza garantizadamente; imágenes ya se enviaron completas. |

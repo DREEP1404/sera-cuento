@@ -50,3 +50,7 @@ Todas las respuestas reciben Cache-Control no-store, X-Content-Type-Options nosn
 ## MCP
 
 Servidor `sera-cuento-criterios`, subproceso `python -m sera_cuento.mcp_server`, transporte stdio. Herramienta `obtener_criterios(version: str = "2026-12-04.1") -> dict`: devuelve versión, ocho indicadores, reglas y advertencia. Otra versión produce error. El cliente comprueba coincidencia de versión. No acepta contenido del mensaje ni hace navegación. Este contrato MCP es distinto del HTTP del navegador.
+
+## Preparación local de imagen (H-078)
+
+El recorte no añade rutas ni campos: el navegador prepara un File PNG y lo utiliza como único campo `imagen` del mismo POST. No se adjunta el original junto al recorte. Se conservan CSRF, límite5MiB/12MP, validación y formato de respuesta; el servidor vuelve a validar y normalizar la imagen recibida. Restaurar original cambia el File activo antes de enviar, no un resultado ya obtenido.

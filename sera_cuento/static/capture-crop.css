@@ -1,0 +1,22 @@
+/* The shaded editor is local; exported pixels are created separately. */
+.crop-dialog{width:min(960px,calc(100% - 32px))}
+.crop-body{padding:0 20px 16px;overflow:auto;min-block-size:0;overscroll-behavior:contain}
+.crop-body>p{font-size:13px;line-height:1.75;margin:0 0 12px}
+.crop-workspace{display:flex;justify-content:center;background:var(--soft);padding:12px;border-radius:10px;margin-block:12px}
+.crop-stage{position:relative;inline-size:fit-content;max-inline-size:100%;overflow:hidden;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none}
+.crop-stage img{display:block;max-inline-size:100%;max-block-size:48vh;max-block-size:48dvh;inline-size:auto;block-size:auto}
+.crop-selection{position:absolute;pointer-events:none;border:2px solid #007d9c;box-shadow:0 0 0 9999px rgb(11 29 57 / 58%)}
+.crop-precise{font-size:13px;margin-block:12px}
+.crop-precise summary{cursor:pointer;min-block-size:44px;display:list-item;align-content:center;color:var(--secondary);font-weight:600}
+.crop-precise fieldset{margin:8px 0 0;border:1px solid var(--line);border-radius:8px;padding:12px}
+.crop-precise legend{font-size:12px;padding-inline:4px;color:var(--muted)}
+.crop-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.crop-fields label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;min-inline-size:0}
+.crop-fields input{inline-size:100%;min-inline-size:0;min-block-size:44px;border:1px solid #8aa4b4;border-radius:6px;padding:8px;font:inherit;color:var(--ink);background:#fff}
+.crop-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 16px;padding:12px 20px;border-block-start:1px solid var(--line);flex-shrink:0}
+.crop-actions form{margin:0}
+.crop-actions button{min-block-size:44px}
+.crop-actions>button:first-child{margin-inline-end:auto}
+.crop-privacy-note{color:var(--muted)}
+#capture-edit-status{margin-block:8px 0}
+@media(max-width:540px){.crop-dialog{width:calc(100% - 16px)}.crop-body{padding-inline:12px}.crop-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.crop-actions{padding-inline:12px}.crop-actions .primary-button{flex:1}.crop-workspace{padding:8px}}

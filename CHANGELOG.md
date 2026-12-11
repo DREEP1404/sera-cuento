@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-11 — Recorte local de capturas (H-078)
+
+- Editor con ratón/dedo y ajuste numérico, aplicar/cancelar/restaurar original. Vista previa, envío y resultado utilizan el mismo archivo activo; solo se envía al pulsar Analizar.
+- Límites y fallos de exportación controlados; el recorte no oculta datos que permanezcan dentro. API, proveedor y dependencias conservados. [Evidencias](docs/evidencias/recorte/checks.json).
+
+
 ## 2026-12-11 — Aviso de captura descartable (H-077)
 
 - X en el aviso celeste, sin repetirlo durante el mismo borrador. Se restablece al regresar del resultado, empezar otra revisión o volver desde otra página.
