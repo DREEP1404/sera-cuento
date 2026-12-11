@@ -176,5 +176,6 @@
     "Chromium comprobado; no certifica todos los navegadores.",
     "El diálogo no incorpora recorte, zoom por edición ni anonimización.",
     "Detección estática limitada por Jinja y elementos de imagen ocultos sin src inicial."
-  ]
+  ],
+  "sonar_corrections_rechecked": true
 }

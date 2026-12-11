@@ -153,7 +153,7 @@ body:has(:focus-visible) .guide-card,body:has(:focus-visible) #input-region,body
 button,input,textarea,select{font-family:inherit}
 .intro-column{container-type:inline-size}
 body .intro h1.title-reference{font-size:clamp(19px,2.2vw,36px);font-weight:700;line-height:1.25;letter-spacing:-.025em;margin-bottom:22px}
-body .intro h1.title-reference .hero-line{display:block;white-space:nowrap;color:var(--primary)}
+body .intro h1.title-reference .hero-line{display:block;white-space:nowrap;color:var(--primary);margin-block-start:0}
 body .intro h1.title-reference .title-brand{display:inline;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;margin:0;color:var(--secondary)}
 @supports(font-size:1cqi){body .intro h1.title-reference{font-size:clamp(18px,7cqi,36px)}}
 
@@ -187,4 +187,3 @@ textarea{height:clamp(160px,22vh,260px);min-height:160px;max-width:100%}
 .main-content,.info-shell{padding-block-start:clamp(24px,3vw,48px)}
 .intro-column,.guide-page,.privacy-page{padding-block-start:0}
 body .info-shell .guide-intro h1{margin-block-start:0}
-body .intro h1.title-reference .hero-line{margin-block-start:0}
