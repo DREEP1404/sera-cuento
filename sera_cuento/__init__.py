@@ -3,7 +3,7 @@ import secrets
 import threading
 from hmac import compare_digest
 
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from .engine import Engine, TechnicalError
@@ -76,7 +76,7 @@ def create_app(config=None, engine=None):
 
     @app.get('/como-funciona')
     def how_it_works():
-        return render_template('como_funciona.html', title='Cómo funciona', active_page='como')
+        return redirect(url_for('index'), code=302)
 
     @app.get('/privacidad')
     def privacy():

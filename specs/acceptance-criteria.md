@@ -15,7 +15,7 @@ Estado al 10 de diciembre de 2026. Los nombres de tests son funciones reales de 
 | CA-09 | Dos pasadas sobre la misma entrada protegida; revisión validada de nuevo. | test_engine: test_two_passes_review_same_protected_input, test_review_is_validated_again, test_invalid_first_pass_stops_before_review |
 | CA-10 | Minimización del texto y consejos públicos de catálogo. | test_engine: test_known_sensitive_data_is_not_sent_to_provider, test_url_query_values_are_protected_without_visiting_destination, test_public_recommendation_comes_from_controlled_catalogue, test_all_indicators_keep_quotes_and_do_not_publish_model_prose |
 | CA-11 | Estado no expone la clave y resultados no se cachean. | test_app: test_status_does_not_expose_key, test_api_result_not_cached |
-| CA-12 | Inicio, guía, ayuda y privacidad adaptables; cinco imágenes y flujo entrada/carga/resultado. | Evidencias visuales históricas AI-031/AI-032 y primera-version.md; sin cambios de interfaz en H-063. |
+| CA-12 | Inicio, guía y privacidad adaptables; cinco imágenes de casos y flujo entrada/carga/resultado. Ayuda trasladada a docs/guia-de-uso.md. | Evidencias visuales históricas AI-031/AI-032 y primera-version.md; sin cambios de interfaz en H-063. |
 | CA-13 | Integración real de Gemini/MCP documentada con fallos conservados. | evaluacion-2026-12-06.json; evidencia histórica de MCP en primera-version.md. No se ejecuta Gemini en este cierre documental. |
 | CA-14 | Modelo de datos, arquitectura final, specs, cambios, trazabilidad y PR revisado disponibles. | Matriz académica y evidencia de cierre de entregables. |
 
@@ -32,3 +32,7 @@ Al preparar una página, el contenido real se representa con placeholders de su 
 La opción actual conserva aria-current y se identifica con raya inferior, sin fondo celeste. En navegación normal la raya parte del origen y viaja hasta la opción elegida, pasando por debajo de las intermedias sin abrirlas. Movimiento reducido elimina el viaje y el barrido del esqueleto; almacenamiento restringido conserva una raya estática. No se almacenan datos de análisis para este efecto.
 
 Comprobación, capturas, revisión separada y límites en [evidencias](../docs/evidencias/esqueleto-navbar/checks.json) y [revisión visual](../docs/evidencias/esqueleto-navbar/revision.json). Sustituye la propuesta visual del PR #22, cerrado sin merge.
+
+## CA-17 — Manual de uso documental
+
+La ayuda de tres pasos y sus capturas se conserva en docs/guia-de-uso.md, enlazada desde README. No aparece en los menús activos. GET /como-funciona redirige al inicio sin evaluar contenido ni perder sus recursos documentales. Las propuestas de recuperación y revisión de enlaces no se implementan con este cambio.

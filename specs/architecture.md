@@ -6,7 +6,7 @@ Contrastada con el código el 10 de diciembre de 2026. [Diagrama PNG](../docs/di
 
 ## Componentes y flujo
 
-1. Navegador: Flask/Jinja sirve cuatro páginas, CSS, JavaScript y Poppins locales. El formulario alterna texto/captura; entrada, carga y resultado se muestran como estados excluyentes.
+1. Navegador: Flask/Jinja sirve Inicio, Guía y Privacidad, CSS, JavaScript y Poppins locales. El formulario alterna texto/captura; entrada, carga y resultado se muestran como estados excluyentes.
 2. Waitress escucha en 127.0.0.1:8080 con dos hilos. Flask valida Host local, Origin cuando existe, token CSRF y una sola modalidad. Un semáforo permite un análisis simultáneo por instancia.
 3. Texto: se limita a 6.000 caracteres. Captura: se comprueba PNG/JPEG, tamaño y píxeles; Pillow normaliza orientación/RGB y elimina EXIF al generar JPEG en memoria. `ocr.py` conserva un nombre histórico: usa Gemini Vision, no Tesseract.
 4. La captura normalizada completa se envía a Gemini Vision para obtener `{texto, legible}`. Un resultado ilegible se trata como evidencia insuficiente; un error de servicio se trata como fallo técnico. Una transcripción que exceda 6.000 caracteres se rechaza sin truncarla.
@@ -45,3 +45,5 @@ La coordinación del producto está implementada en Python. Los agentes de desar
 | Desarrollo/publicación por decidir | Demo únicamente local; código en GitHub no equivale a servidor público. |
 
 Se conserva [el diagrama inicial aportado](../docs/diagramas/arquitectura-inicial-propuesta.png) como propuesta histórica, con su título original «Alerta Digital Panamá». No representa el nombre ni el funcionamiento actuales, ni acredita aprobación docente. Los archivos Excalidraw enviados por Eric no constan como fuentes editables en este repositorio.
+
+La ayuda «Cómo funciona» se conserva en [el manual de uso](../docs/guia-de-uso.md), con las capturas originales. La ruta antigua redirige al inicio; no se ha implementado una pantalla sustituta.

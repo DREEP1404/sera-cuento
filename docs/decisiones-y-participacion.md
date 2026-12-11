@@ -515,10 +515,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Estado inicial comprobado: PR abierto, mergeable/CLEAN y SonarCloud Code Analysis SUCCESS/Quality Gate passed, con tres anotaciones warning de HTML en guia.html (líneas68/89/110 del commit cb02595). El reporte humano de bloqueo no se convierte en prueba de que el control estuviese fallando.
 - Corrección en la misma rama/PR: mantener artículos con su semántica nativa y agrupar los controles en fieldset con legend accesible, conservando diseño y navegación. Sin silenciar reglas, aceptar issues ni alterar SonarCloud para aprobar. Trabajo AI-042; no autoriza merge en esta unidad. Revisión humana del registro: pendiente.
 
+## H-072 — Trasladar Cómo funciona y explicar dos propuestas antes de programarlas
+
+- registrado_en: 2026-12-10T21:53:32-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: decisión de organización y consulta previa (paráfrasis).
+- Confirma pasar «Cómo funciona» a la documentación, conservando su contenido en vez de eliminarlo. Pide explicar mejor «Ya respondí/caí, ¿qué hago?» y revisión de enlaces antes de empezar a programarlas.
+- Estado: autoriza manual documental, retirada del menú y conservación de capturas. Se implementa redirección de la dirección antigua al inicio para compatibilidad, sin nueva pantalla sustituta. Propuestas de recuperación y enlaces solo explicadas/documentadas; su programación no está autorizada en esta unidad.
+- Rama docs/trasladar-como-funciona sobre la del PR #24, ahora integrado en la rama del #23; #23 continúa abierto según comprobación remota. Se conserva el trabajo acumulado y se abre PR separado con esa base, sin merge. Motivo expresado: guardar las instrucciones como documentación y evaluar otra utilidad para su espacio. Relaciona H-069/H-070/H-071. Revisión humana del registro y propuestas: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-072 (siguiente correlativo)
+ID: H-073 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
