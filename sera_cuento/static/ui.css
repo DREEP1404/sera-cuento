@@ -55,6 +55,9 @@ textarea:focus-visible{outline:3px solid #006787;outline-offset:3px}
 .privacy-note details{margin-top:12px}
 .capture-notice{border:1px solid #a8c6d6;border-radius:10px;padding:16px;background:#edf6fa;font-size:13px}
 .capture-notice strong{font-size:14px}
+.capture-notice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block-end:8px}
+.capture-notice-heading strong{margin:0}
+.capture-notice-heading .capture-close{flex-shrink:0}
 .file-zone{border-radius:12px;background:#f8fafb;padding:24px 16px}
 .file-zone p,.field-note{font-size:13px;line-height:1.7}
 input[type=file]{max-width:100%;font-size:13px}

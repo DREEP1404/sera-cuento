@@ -42,3 +42,9 @@ La ayuda de tres pasos y sus capturas se conserva en docs/guia-de-uso.md, enlaza
 La captura seleccionada y su archivo sustituyen el contenido de la misma zona de subida; no aparece un segundo recuadro ni «Vista previa local». Se puede cambiar/quitar la selección y ampliar antes del envío y desde «Captura revisada». El visor oscurece y desenfoca el fondo, mantiene una X accesible, cierra con Escape y devuelve el foco al botón de origen mediante dialog nativo. No carga ni envía archivos por abrirlo. Reemplazo/quitar liberan la vista local anterior; una imagen no decodificable permite seleccionar otra.
 
 Inicio, Guía y Privacidad comparten separación superior en escritorio/móvil. Se conserva el carrusel de seis tarjetas y el flujo entrada/carga/resultado. Evidencias: [comprobaciones de navegador](../docs/evidencias/visor-capturas/checks.json). El recorte aún es propuesta PF-04.
+
+## CA-19 — Aviso de captura descartable (H-077)
+
+El aviso celeste tiene X accesible. Cerrarlo lo oculta durante la preparación de la misma revisión; no reaparece por seleccionar/cambiar/quitar/ampliar la imagen, alternar modalidades o mostrar un error de validación. Se muestra de nuevo al regresar del resultado, iniciar otro análisis, Limpiar o volver a Inicio desde otra página/recargar. En modalidad texto permanece fuera de la vista. No hay repetición por temporizador ni almacenamiento de la decisión de cierre.
+
+Cerrar mueve el foco a un control de captura disponible y retira su descripción oculta del selector; mostrar de nuevo restaura la descripción. Se conserva la advertencia de que Gemini recibe el contenido visible y las tres pautas de Privacidad. [Evidencias](../docs/evidencias/aviso-captura/checks.json), con comprobación sintética de la rama bfcache identificada.

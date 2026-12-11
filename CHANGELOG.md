@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-11 — Aviso de captura descartable (H-077)
+
+- X en el aviso celeste, sin repetirlo durante el mismo borrador. Se restablece al regresar del resultado, empezar otra revisión o volver desde otra página.
+- Cierre con teclado, foco y descripción accesible ajustados; sin persistir la decisión ni cambiar el envío a Gemini. [Comprobaciones](docs/evidencias/aviso-captura/checks.json).
+
+
 ## 2026-12-11 — Footer gris compartido (H-075)
 
 - Pie adaptable con enlaces a Inicio, Guía y Privacidad, mención de Gemini y límites del análisis. Las tres pautas de Privacidad permanecen intactas.
