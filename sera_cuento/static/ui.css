@@ -149,7 +149,7 @@ button:active:not(:disabled),.primary-button:active,.how-cta:active,.guide-help-
 body:has(:focus-visible) .guide-card,body:has(:focus-visible) #input-region,body:has(:focus-visible) #loading-region,body:has(:focus-visible) #result-region{animation:none!important}
 
 /* Poppins alojada localmente; dos renglones según la referencia de Eric. */
-:root{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;font-size-adjust:from-font}
+:root{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;font-size-adjust:.548}
 button,input,textarea,select{font-family:inherit}
 .intro-column{container-type:inline-size}
 body .intro h1.title-reference{font-size:clamp(19px,2.2vw,36px);font-weight:700;line-height:1.25;letter-spacing:-.025em;margin-bottom:22px}
@@ -182,3 +182,17 @@ textarea{height:clamp(160px,22vh,260px);min-height:160px;max-width:100%}
 /* El aviso existente acompaña al formulario en el lugar del dato estadístico. */
 .examples-support .process-strip{grid-template-columns:minmax(0,1fr);margin:0;padding-block:20px;gap:14px}
 .examples-support .limits-note{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:24px}
+
+/* Poppins tiene una relación x-height/em de .548: no recalcularla desde la fuente provisional. */
+html{scrollbar-gutter:stable}
+/* Fundido de la instantánea de pantalla; nunca interpolar tamaño, posición o escala. */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation:none}
+::view-transition-old(root){animation:page-crossfade-out 140ms ease-out both;mix-blend-mode:normal}
+::view-transition-new(root){animation:page-crossfade-in 180ms ease-out both;mix-blend-mode:normal}
+@keyframes page-crossfade-out{to{opacity:0}}
+@keyframes page-crossfade-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none}
+}

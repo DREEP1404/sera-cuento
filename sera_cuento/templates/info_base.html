@@ -3,8 +3,13 @@
 <html lang="es">
 
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Orientación para revisar mensajes y conocer cómo se trata tu información."><title>{{ title }} · ¿Será Cuento?</title><link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-500.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-700.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="expect" href="#contenido" blocking="render">
 <link rel="stylesheet" href="{{ url_for('static', filename='fonts/poppins.css') }}">
-<link rel="stylesheet" href="{{ url_for('static',filename='app.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='info.css') }}">{% block page_styles %}{% endblock %}<link rel="stylesheet" href="{{ url_for('static',filename='ui.css') }}"></head>
+<link rel="stylesheet" href="{{ url_for('static',filename='app.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='info.css') }}">{% block page_styles %}{% endblock %}<link rel="stylesheet" href="{{ url_for('static',filename='ui.css') }}"><script src="{{ url_for('static', filename='navigation.js') }}"></script>
+</head>
 
 <body>
 

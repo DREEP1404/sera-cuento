@@ -1,0 +1,28 @@
+{
+  "mode": "reduced",
+  "data": {
+    "transition": false,
+    "frames": [],
+    "errors": []
+  },
+  "version": "158.0.8127.108",
+  "capture": {
+    "method": "Playwright CDP Page.startScreencast; real browser compositor frames",
+    "frames": 3,
+    "timestamps_ms": [
+      0.0,
+      183.3,
+      366.6
+    ],
+    "selected": [
+      0,
+      1,
+      2
+    ],
+    "limitations": [
+      "Not a frame-budget or performance benchmark.",
+      "Native capture helper failed on cross-document navigation; CDP used instead.",
+      "Only desktop 1000x760 navigation home to privacy captured here."
+    ]
+  }
+}

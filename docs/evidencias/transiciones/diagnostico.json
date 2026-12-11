@@ -1,0 +1,65 @@
+{
+  "registrado_en": "2026-12-10T19:52:42-05:00",
+  "metodo": "Contexto Chromium nuevo a 1440x1000, fuentes WOFF2 demoradas artificialmente 450 ms; muestreo requestAnimationFrame del título de Privacidad.",
+  "antes": {
+    "font_size": "38px constante",
+    "adjust": [
+      "0.5",
+      "0.548",
+      "0.548"
+    ],
+    "width_px": [
+      176.921875,
+      194.78125,
+      199.03125
+    ],
+    "height_px": [
+      51,
+      55,
+      52
+    ]
+  },
+  "despues": {
+    "font_size": "38px constante",
+    "adjust": [
+      "0.548",
+      "0.548"
+    ],
+    "width_px": [
+      194.78125,
+      199.03125
+    ],
+    "height_px": [
+      55,
+      52
+    ]
+  },
+  "interpretacion": "Se elimina el cambio de font-size-adjust derivado de from-font; la precarga anticipa los cuatro pesos. La sustitución fallback/Poppins aún puede cambiar glifos/ancho en carga fría deliberadamente demorada. En navegación capturada el título permaneció estable.",
+  "navegacion": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "motion": [
+      "no-preference",
+      "reduce"
+    ],
+    "rutas": [
+      "/guia",
+      "/como-funciona",
+      "/privacidad",
+      "/"
+    ],
+    "historial_y_teclado": "atrás/adelante y Enter operativos",
+    "javascript_deshabilitado": "enlaces HTML operativos",
+    "pageerrors_finales": 0
+  },
+  "flujo_analizador": "Siete anchos 1920/1440/1024/980/768/390/320; entrada/carga/resultado/reinicio con respuesta interceptada, sin Gemini.",
+  "pruebas": {
+    "unittest": 60,
+    "resultado": "OK",
+    "seconds": 1.202,
+    "nota": "Ejecutadas en esta unidad antes del pequeño manejador de cancelación posterior; este se verificó con node --check y navegador, no se repitió la suite."
+  },
+  "limites_captura": "La herramienta motion-capture no admite correctamente este cambio de documento (fallo ready); se utilizó captura real CDP y se revisaron los fotogramas. No es un benchmark."
+}

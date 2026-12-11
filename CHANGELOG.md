@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-10 — Transición suave entre páginas (H-068)
+
+- Fundido nativo por opacidad, sin zoom ni interpolación geométrica; desactivado con movimiento reducido. Navegación normal como alternativa sin soporte.
+- Métricas de Poppins estabilizadas y cuatro pesos precargados; cancelación de instantáneas gestionada sin interceptar enlaces.
+- [Secuencia normal](docs/evidencias/transiciones/normal-filmstrip.png), [movimiento reducido](docs/evidencias/transiciones/reduced-filmstrip.png), [diagnóstico y límites](docs/evidencias/transiciones/diagnostico.json), [revisión de agente](docs/evidencias/transiciones/revision.json).
+
 ## 2026-12-10 — Privacidad en dos columnas (H-065/H-067)
 
 - Texto distribuido en dos mitades sobre 900 px y una columna en pantallas pequeñas; título y retorno a ancho completo.

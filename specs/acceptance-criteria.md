@@ -24,3 +24,9 @@ Estado al 10 de diciembre de 2026. Los nombres de tests son funciones reales de 
 La suite automatizada usa dobles para HTTP/modelo, sin credenciales ni consultas reales. Son 60 pruebas unitarias/de integración local; el resultado de esta ejecución y su contexto están en [cierre de entregables](../docs/evidencias/cierre-entregables.md). La muestra real anterior consta de diez textos sintéticos: ocho coincidencias con expectativas y dos fallos técnicos; la comprobación adicional R-12 conserva un límite de selección contextual I-05. No se publica un porcentaje de eficacia ni se interpreta el fallo técnico como falso positivo/negativo.
 
 No están acreditadas una auditoría exhaustiva, calidad visual para toda captura, resistencia universal a instrucciones maliciosas, conformidad legal certificada, aceptación docente o entrega en Teams. La revisión de este PR se identifica como revisión del asistente, no como aprobación independiente de Eric.
+
+## CA-15 — Continuidad visual entre páginas (H-068)
+
+En navegador compatible, navegación HTML entre las cuatro rutas con fundido por opacidad, sin escalar el texto. Movimiento reducido conserva cambio directo; sin soporte, los enlaces siguen funcionando sin animación nativa. Mantener atrás/adelante, teclado y navegación sin JavaScript; cancelaciones de instantánea no generan promesas sin controlar. La sustitución de fuente en carga fría deliberadamente lenta sigue siendo un límite distinto de una animación de escala.
+
+Evidencia de navegación y dimensiones en [diagnóstico](../docs/evidencias/transiciones/diagnostico.json), [secuencia normal](../docs/evidencias/transiciones/normal-filmstrip.png), [reducida](../docs/evidencias/transiciones/reduced-filmstrip.png) y [revisión visual](../docs/evidencias/transiciones/revision.json). No equivale a validación en todos los navegadores ni a medición de FPS.

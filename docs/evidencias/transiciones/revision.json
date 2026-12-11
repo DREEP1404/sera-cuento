@@ -1,0 +1,21 @@
+{
+  "registrado_en": "2026-12-10T19:52:42-05:00",
+  "revisor_material": "/root/impeccable_motion_reviewer (agente separado, sin historial heredado)",
+  "disposition": "ship",
+  "scope": "Inicio → Privacidad, Chromium, 1000x760; solo evidencia visual provista",
+  "continuity": "25 fotogramas normales, título 157.15625 x 41 px, tamaño 30 px, ajuste .548 y transform none constantes; sin crecimiento ni desplazamiento perceptible.",
+  "craft": "Fundido único; superposición/aclarado temporal esperables. Logo parcial en primer fotograma de origen, completado antes del fundido. No certifica rendimiento.",
+  "reduced_motion": "Tres fotogramas, transition=false, cambio directo al mismo destino final.",
+  "material_fixes": [],
+  "keep": [
+    "Fundido por opacidad sin interpolación geométrica",
+    "Movimiento reducido sin fundido",
+    "Navegación sin esperas añadidas"
+  ],
+  "limitations": [
+    "No equivale a revisión humana.",
+    "No amplía revisión visual a otros navegadores/rutas/tamaños.",
+    "Con carga fría y fuentes artificialmente demoradas puede persistir sustitución de glifos; no afirmar eliminación universal del cambio de ancho."
+  ],
+  "revision_final": "Revisión inicial y confirmación sobre capturas actualizadas tras añadir manejo de cancelación nativa."
+}

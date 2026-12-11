@@ -7,10 +7,15 @@
   <meta name="description" content="Revisa señales de posibles estafas digitales en un mensaje o una captura de pantalla.">
   <title>¿Será Cuento? · Revisa un mensaje</title>
   <link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-500.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-700.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="expect" href="#contenido" blocking="render">
 <link rel="stylesheet" href="{{ url_for('static', filename='fonts/poppins.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+<script src="{{ url_for('static', filename='navigation.js') }}"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>

@@ -1,0 +1,827 @@
+{
+  "mode": "normal",
+  "data": {
+    "transition": true,
+    "frames": [
+      {
+        "t": 163.69999998807907,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 171.10000002384186,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 215.69999998807907,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 226.60000002384186,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 241.5,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 260.9000000357628,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 277.19999998807907,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 293.30000001192093,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 308.4000000357628,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 325,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 341.69999998807907,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 358.4000000357628,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 375.10000002384186,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 392.5,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": [
+          {
+            "name": "page-crossfade-in",
+            "pseudo": "::view-transition-new(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "1",
+                "computedOffset": 1
+              }
+            ]
+          },
+          {
+            "name": "page-crossfade-out",
+            "pseudo": "::view-transition-old(root)",
+            "keyframes": [
+              {
+                "offset": 0,
+                "easing": "ease-out",
+                "composite": "replace",
+                "opacity": "1",
+                "computedOffset": 0
+              },
+              {
+                "offset": 1,
+                "easing": "ease-out",
+                "composite": "auto",
+                "opacity": "0",
+                "computedOffset": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "t": 411.10000002384186,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": []
+      },
+      {
+        "t": 426.30000001192093,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": []
+      },
+      {
+        "t": 441.5,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": []
+      },
+      {
+        "t": 457.9000000357628,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": []
+      },
+      {
+        "t": 474.5,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": []
+      },
+      {
+        "t": 491.10000002384186,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": []
+      },
+      {
+        "t": 507.80000001192093,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": []
+      },
+      {
+        "t": 524.5,
+        "width": 157.15625,
+        "height": 41,
+        "fontSize": "30px",
+        "adjust": "0.548",
+        "transform": "none",
+        "animations": []
+      }
+    ],
+    "errors": []
+  },
+  "version": "158.0.8127.108",
+  "capture": {
+    "method": "Playwright CDP Page.startScreencast; real browser compositor frames",
+    "frames": 25,
+    "timestamps_ms": [
+      0.0,
+      16.7,
+      33.3,
+      50.0,
+      66.7,
+      83.3,
+      100.0,
+      116.7,
+      133.4,
+      150.0,
+      166.6,
+      183.3,
+      200.0,
+      216.7,
+      250.0,
+      450.0,
+      466.7,
+      483.3,
+      500.0,
+      550.0,
+      533.3,
+      566.7,
+      600.0,
+      616.6,
+      650.0
+    ],
+    "selected": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24
+    ],
+    "limitations": [
+      "Not a frame-budget or performance benchmark.",
+      "Native capture helper failed on cross-document navigation; CDP used instead.",
+      "Only desktop 1000x760 navigation home to privacy captured here."
+    ]
+  }
+}
