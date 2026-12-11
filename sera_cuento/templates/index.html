@@ -7,18 +7,25 @@
   <meta name="description" content="Revisa señales de posibles estafas digitales en un mensaje o una captura de pantalla.">
   <title>¿Será Cuento? · Revisa un mensaje</title>
   <link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-500.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url_for('static', filename='fonts/poppins/poppins-latin-700.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="{{ url_for('static', filename='logo.png') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='fonts/poppins.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='page-shell.css') }}">
+<script src="{{ url_for('static', filename='page-shell.js') }}"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header"><div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="¿Será Cuento? Inicio"><img src="{{ url_for('static', filename='logo.png') }}" alt="¿Será Cuento?" height="56"></a>
+    <a class="brand" href="/" aria-label="¿Será Cuento? Inicio"><img src="{{ url_for('static', filename='logo.png') }}" alt="¿Será Cuento?" height="56" decoding="sync" fetchpriority="high"></a>
     <nav class="main-nav" aria-label="Navegación principal"><a href="/" aria-current="page">Inicio</a><a href="/guia">Guía contra estafas</a><a href="/como-funciona">Cómo funciona</a><a href="/privacidad">Privacidad</a></nav>
   </div></header>
-  <main id="contenido" class="wrap main-content" data-view="entry">
+  <p id="page-load-status" class="sr-only" role="status" aria-live="polite"></p>
+<main id="contenido" class="wrap main-content" data-view="entry">
     <div class="workspace">
       <aside class="intro-column" aria-labelledby="page-title">
         <div class="intro">

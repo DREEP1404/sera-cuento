@@ -24,3 +24,11 @@ Estado al 10 de diciembre de 2026. Los nombres de tests son funciones reales de 
 La suite automatizada usa dobles para HTTP/modelo, sin credenciales ni consultas reales. Son 60 pruebas unitarias/de integración local; el resultado de esta ejecución y su contexto están en [cierre de entregables](../docs/evidencias/cierre-entregables.md). La muestra real anterior consta de diez textos sintéticos: ocho coincidencias con expectativas y dos fallos técnicos; la comprobación adicional R-12 conserva un límite de selección contextual I-05. No se publica un porcentaje de eficacia ni se interpreta el fallo técnico como falso positivo/negativo.
 
 No están acreditadas una auditoría exhaustiva, calidad visual para toda captura, resistencia universal a instrucciones maliciosas, conformidad legal certificada, aceptación docente o entrega en Teams. La revisión de este PR se identifica como revisión del asistente, no como aprobación independiente de Eric.
+
+## CA-15 — Preparación por esqueleto y ubicación en navbar (H-069)
+
+Al preparar una página, el contenido real se representa con placeholders de su propia estructura; sin fundido de pantalla completa ni spinner inicial. aria-busy, inert y aria-hidden temporales se retiran conjuntamente y el estado se anuncia fuera del área. Los fallos no dejan el contenido bloqueado; sin JS se mantiene la navegación habitual.
+
+La opción actual conserva aria-current y se identifica con raya inferior, sin fondo celeste. En navegación normal la raya parte del origen y viaja hasta la opción elegida, pasando por debajo de las intermedias sin abrirlas. Movimiento reducido elimina el viaje y el barrido del esqueleto; almacenamiento restringido conserva una raya estática. No se almacenan datos de análisis para este efecto.
+
+Comprobación, capturas, revisión separada y límites en [evidencias](../docs/evidencias/esqueleto-navbar/checks.json) y [revisión visual](../docs/evidencias/esqueleto-navbar/revision.json). Sustituye la propuesta visual del PR #22, cerrado sin merge.
