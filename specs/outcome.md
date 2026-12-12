@@ -37,3 +37,8 @@ No hay conjunto representativo ni medición de precisión general. La muestra si
 ## RF-09 — Consulta de reportes de enlaces (H-090 sustituye H-088/H-089)
 
 Dentro del resultado, elegir/corregir/pegar URL y confirmar envío a Google Safe Browsing. Sin entidad ni comparación de dominios. MCP devuelve amenaza reportada, sin reportes o consulta no disponible; evidencia del proveedor, fecha y acción clara, sin prometer seguridad. No nueva llamada Gemini ni cambio del riesgo. No abrir destinos, comprobar disponibilidad, redirecciones o contenido. H-091: configuración reportada por Eric, clave detectada y respuestas reales del proveedor comprobadas en dos direcciones públicas mediante MCP y POST local; sin abrirlas ni medir eficacia general.
+
+
+## Ajuste H-099 para cierre de entrega
+
+Se conserva la funcionalidad existente; el catálogo contextual panameño distingue conversación cotidiana de ambigüedad esencial y peticiones delicadas. La consulta de reportes se ofrece solo cuando se detecta un candidato literal en el texto o transcripción. La confirmación sigue siendo obligatoria; no se navega por el destino. La nueva muestra sintética comprueba expectativas concretas, no precisión general.

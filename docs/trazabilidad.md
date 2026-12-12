@@ -74,3 +74,8 @@ La implementación inicial se publicó directamente en main durante la consolida
 Los 15 vínculos se comprobaron en closingIssuesReferences de GitHub. Las referencias inicialmente añadidas a #26/#29 no aparecían en Desarrollo por dirigirse a ramas intermedias; #8 se vincula a #23 (integración main de #26) y #11 a #33 (seguimiento de seguridad), conservando las referencias secundarias. No se alteran aquellos PRs cerrados para simular bases distintas.
 
 #6, #17 y #18 siguen descartadas/no planificadas; se documenta que no existe un PR de implementación de sus criterios, sin inventarlo ni marcarlas completadas. Las issues nuevas #35–#37 conservan sus vínculos #33/#34/#31, respectivamente.
+
+
+## H-099/H-100 — Ajuste de cierre
+
+Issue #39: catálogo2026-12-12.2 y panel condicional; fuentes F29–F33,13casos sintéticos con un timeout conservado/reintento separado,100Python/10Node y18combinaciones de navegador. Documentación y diagrama final sincronizados. Revisión material por Codex principal, no independiente. PR y Sonar pendientes de publicación/comprobación; sin merge automático.

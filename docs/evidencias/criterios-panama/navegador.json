@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "caso": "texto-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "caso": "texto-enlace",
+      "panel_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "caso": "siguiente-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "caso": "imagen-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "caso": "imagen-con-enlace",
+      "panel_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "caso": "fallo-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "caso": "texto-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "caso": "texto-enlace",
+      "panel_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "caso": "siguiente-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "caso": "imagen-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "caso": "imagen-con-enlace",
+      "panel_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "caso": "fallo-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "caso": "texto-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "caso": "texto-enlace",
+      "panel_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "caso": "siguiente-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "caso": "imagen-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "caso": "imagen-con-enlace",
+      "panel_visible": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "caso": "fallo-sin-enlace",
+      "panel_visible": false,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "consultas_externas_por_la_prueba": 0,
+  "backend_analisis": "simulado exclusivamente para comprobar interfaz"
+}

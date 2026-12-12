@@ -553,3 +553,18 @@ Registro del trabajo de IA realmente realizado. Las decisiones humanas se conser
 
 - Registrado: 2026-12-12T18:00:06-05:00; America/Panama. Codex principal, sin delegación. Auditoría de las issues1–18 y PRs existentes/commits directos.15issues completadas con commit inicial/PR de documentación o seguimiento, vínculos bidireccionales explícitos y confirmados en closingIssuesReferences.3descartadas conservadas sin implementación inventada. Bases intermedias26/29 no mostraban relación en Desarrollo; se utilizan23/33 como principales con referencia secundaria. Estados no cambiados;35–37 ya vinculadas se conservan.
 - Docs/trazabilidad y registro actualizados en la rama del PR #34 abierto. No cambios de aplicativo o pruebas nuevas; no se repiten100unitarias por metadatos/documentación. Verificación final de Sonar sobre SHA publicado se registra en PR; sin merge automático o trabajo de orientación31.
+
+
+## AI-066 — Criterios panameños y visibilidad contextual (H-099)
+
+- Registrado: 2026-12-12T18:44:18-05:00; America/Panama. Codex principal sin delegación. Fuentes originales panameñas consultadas F29–F33, separadas de reglas propias y resultados esperados sintéticos.
+- Catálogo/prompts, explicación I-06, referencias de interfaz y panel condicional. Ocho indicadores y contrato conservados, sin dependencias, navegación, claves nuevas o funciones de orientación posterior.
+- Se añaden 13 casos sintéticos. Pruebas de contrato/regresión, evaluación Gemini y navegador pendientes en esta entrada inicial; los resultados se agregarán antes del cierre. No se atribuye una causa retrospectiva al fallo del arroz con pollo, que no conserva diagnóstico interno.
+
+
+- AI-066 comprobado (2026-12-12T18:55:53-05:00):100Python/10Node correctas; un test fijaba la versión previa y se actualizó a la nueva, manteniendo la exigencia de versión. MCP stdio real recuperó el catálogo;13casos con Gemini real:12coinciden inicialmente, PA-01 agotó tiempo. Único reintento dirigido de PA-01 devuelve bajo; ambas respuestas se conservan. No se simula éxito ni se atribuye el timeout a los criterios. No hay evaluación representativa.
+- Chromium320/390/1440:18combinaciones, panel sin candidatos ausente y fuera del foco, texto/imagen con dirección editable y visor, reset/cambio de resultado sin residuos. Cero errores/overflow/consultas al proveedor en esa prueba; HTTP de análisis simulado solo para interfaz. Capturas inspeccionadas. Dos procesos previos de la app sirvieron plantillas distintas en la primera comprobación; se detuvieron solo procesos identificados de esta app y se dejó una instancia actualizada, sin error JS en la comprobación final. Detector no resuelve CSS Jinja e identifica imágenes dinámicas ocultas; sin supresiones ni cambio de estilo por falsos positivos.
+- Autorrevisión de Python y JS contra requisitos: sin defectos accionables nuevos identificados, no revisión independiente. Fuente/criterios/reglas/contratos conservan ocho indicadores y separación de fallo técnico. Auditoría solicitada por Eric de lista de entregables detecta diagrama anterior sin reportes externos; se actualizan las tres representaciones y referencias vigentes, sin alterar la arquitectura implementada. Advertencia previa pydantic_settings/lifespan permanece sin fallo en pruebas. Sonar remoto se verificará en el PR.
+
+
+- H-100: chequeo de lista de entrega sobre archivos reales; se actualiza matriz académica y diagrama SVG/PNG/Mermaid del renderizador propio para incluir Safe Browsing y catálogo vigente. No imagen de referencia recreada, sin datos personales. Se preserva propuesta inicial. No se garantiza aprobación del profesor ni requisitos de autoría humana no acreditados.

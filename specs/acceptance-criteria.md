@@ -80,3 +80,11 @@ H-092: título anuncia enlace(s) solo si existen candidatos; sin candidatos preg
 H-093: sección Contenido revisado, aclaración breve sobre identidad y details nativo Ver el mensaje analizado cerrado inicialmente/en cada resultado. Muestra texto original del envío como texto literal o captura activa con ampliación; sin recuadro de protección automática/advertencia genérica repetida. Nota Riesgo bajo no significa que el mensaje sea seguro solo junto a riesgo bajo en estado evaluado. Cambios de nivel/entrada/reset limpian nota y contenido; sin API, motor o privacidad previa alterados.
 
 H-094: textos globales con instrucciones de acción, sin jerga de HTTP/caché/formatos internos o avisos de demo en rutas activas; advertencias de envío/privacidad, límites de señales, atribución y resultado no concluyente conservados. Prosa final de señales se aplica después de validación sin alterar entrada del modelo, criterios, niveles o contratos. Guía conserva capturas/atribución y seis tarjetas; privacidad conserva tres pautas. PR separado dependiente de #33, sin nuevas funcionalidades.
+
+
+## H-099 — Comprobaciones del ajuste final
+
+- Sin candidato en texto, transcripción vacía/imagen sin texto o fallo sin candidatos: no existe panel visible ni controles de enlaces accesibles por teclado; tampoco un cuadro vacío.
+- Con uno/varios candidatos: título, selección, edición y confirmación existentes. Cambiar a un análisis sin enlaces o reiniciar elimina panel y consulta previa.
+- Catálogo real MCP entrega versión nueva, fuentes trazables y reglas de contexto panameño. Proveedor conserva dos pasadas y validación literal.
+- Evaluar matriz sintética de 13 casos con Gemini, registrando resultados y fallos reales sin presentarla como medición representativa. Un fallo de cuota no se maquilla como clasificación correcta.

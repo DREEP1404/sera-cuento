@@ -53,3 +53,8 @@ Véanse [API](../specs/api.md), [arquitectura](../specs/architecture.md) y [prue
 Entrada HTTP: csrf_token/direccion/confirmado. No entidad, archivos o mensajes adicionales. MCP direccion/version, respuesta estado/version/proveedor/direccion_sha256/tipos/consultado_en/cache_segundos/motivo. Esquema completo en specs/api.md. Dirección literal permanece en UI/memoria del procesamiento; hash de caché no es anonimización garantizada.
 
 No base de datos o historial. Caché transitoria acotada de hash y respuesta sin URL en claro hasta TTL proveedor, desaparece al cerrar. Google recibe dirección completa y tiene sus propias condiciones. Las evidencias de comparación previa son historia, no salida actual.
+
+
+## H-099 — Candidatos y visibilidad
+
+`enlaces_detectados`: lista de hasta ocho candidatos literales http(s)/www, extraídos del texto original o transcripción disponible; ausente en algunos errores y vacía si no se detecta. La UI oculta toda la sección en ausencia de candidatos; no abre un formulario manual independiente. Candidatos y dirección editable viven en la sesión de vista, se borran al reiniciar; no se añaden a historial. Los contratos de reportes y estados permanecen iguales. Catálogo vigente2026-12-12.2 con ocho indicadores.

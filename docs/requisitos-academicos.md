@@ -26,3 +26,12 @@ La documentación no sustituye aceptación del profesor, envío en Teams ni expo
 No se crean PPT, tareas de publicación ni nuevas funcionalidades en esta unidad. Los 16 laboratorios tienen una correspondencia histórica ya documentada; no se afirma que todos sus mecanismos estén implementados. La aplicación usa nube y MCP local; no usa RAG, n8n, modelos locales o agentes autónomos solo por aparecer en un laboratorio.
 
 Para revisar primero: [alcance real](../specs/outcome.md), [limitaciones de análisis](../specs/business-rules.md) y [atribución honesta](trazabilidad.md). La investigación legal anterior se conserva como antecedente, no como certificación ni requisito añadido a la interfaz.
+
+
+## Auditoría de la lista «Entregar» — 2026-12-12T18:55:53-05:00 / H-100
+
+Se contrastan los11renglones de la captura reenviada por Eric: Git con ramas, issues, commits atribuibles, PR/revisión, pruebas automatizadas, historial, unitarias, modelo de datos, arquitectura final, README y AI log/specs. Todos tienen artefactos/evidencias en este índice. El diagrama estaba desfasado respecto de la consulta de reportes ya implementada; PNG/SVG/Mermaid se actualizan en el PR de H-099 junto con la versión del catálogo. Modelo de datos sin base de datos sigue siendo válido como contrato/ciclo de vida.
+
+Pendiente antes de dar por cerrado: revisar e integrar este PR y la decisión documental de #38 (mientras continúe abierto), verificar Sonar del SHA final y ejecutar comprobación local de la rama integrada. #31 no debe integrarse, por decisión de exclusión de Eric; #37 no planificada. La falta de PR original de la consolidación temprana sigue declarada, sin inventar commits humanos o revisiones independientes. La autoría técnica asistida y la dirección/decisiones humanas están separadas; si el profesor exige commits de código escritos por una persona, eso no se sustituye afirmando autoría humana ficticia.
+
+La existencia de archivos no acredita aprobación docente, exposición o envío a plataforma. Este chequeo cubre la lista aportada, no una garantía de calificación ni un requisito adicional inferido. No se añaden funcionalidades o presentaciones.

@@ -371,3 +371,8 @@ Protocolo adicional propuesto: comparar V-ORT-01/02/03 con copias de igual signi
 ## Actualización de ejecución parcial — H-039
 
 Se ejecutaron ejemplos correspondientes a L-01 (texto y variante de imagen), S-01 (navegador), S-05 y A-03. Las fichas conservan su redacción documental inicial; los resultados observados y fallos se consultan en [evaluación inicial](../evidencias/evaluacion-inicial.json). No se ejecutaron todos los 24 casos ni se acredita estabilidad por una coincidencia individual. S-05 tuvo un fallo técnico antes del reintento correcto. Las variantes ortográficas siguen pendientes de evaluación real.
+
+
+## Matriz panameña H-099
+
+[13 casos sintéticos y expectativas](../../tests/fixtures/criterios-panama.json): conversación cotidiana, saludo, letra aislada, código ambiguo, Yappy de almuerzo, token bancario, préstamo con anticipo, emergencia familiar sin verificación, supuesta plaza pública con depósito, consejo preventivo, actualización con amenaza, cuenta prestada y enlace de clase. Ninguno es un fraude real confirmado. La justificación distingue alertas oficiales de los niveles propios. Las pruebas con proveedor falso verifican el contrato, no la clasificación de Gemini; las ejecuciones reales se registrarán separadamente con fallos incluidos.

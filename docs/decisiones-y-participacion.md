@@ -684,3 +684,18 @@ revisión_humana_del_registro: pendiente / corrección solicitada / confirmada p
 ```
 
 Revisión humana de esta reconstrucción: **pendiente**. Eric puede corregir una atribución mediante nueva entrada; no se afirma que haya revisado este documento.
+
+
+## H-099 — Contexto panameño y enlaces solo detectados
+
+- registrado_en: 2026-12-12T18:44:18-05:00; zona: America/Panama; ocurrido_en: no informado. Actor decisor: Eric. Tipo: corrección/solicitud de implementación en PR nuevo. Evidencia: mensaje del chat sobre saludos, frases cotidianas, letra A/imagen de bandera y panel manual sin enlaces.
+- Paráfrasis: ajustar/ampliar o reducir criterios según investigación panameña y mostrar revisión de enlaces únicamente cuando se encuentre una dirección en texto/captura. Motivo expresado: resultados cotidianos incoherentes y funcionalidad visible cuando no corresponde; presentación el 14, cierre sin funciones adicionales.
+- Estado: implementación autorizada. Sustituye el acceso manual sin candidatos; mantiene edición/confirmación de un enlace detectado, Google Safe Browsing sin visitar destinos y exclusión de orientación posterior (H-098 en PR #38, todavía abierto al iniciar esta unidad). No reinterpreta todo fallo como una carencia de criterios.
+- Actor material: Codex principal, sin agentes delegados. Revisión humana del registro: pendiente.
+
+
+## H-100 — Contrastar la entrega antes del merge final
+
+- registrado_en: 2026-12-12T18:55:53-05:00; zona: America/Panama; ocurrido_en: no informado. Actor: Eric, solicitud. Evidencia: reenvía captura «Entregar» y expresa que revisará/hará merge del último arreglo; no se registra merge aún no ocurrido.
+- Pide continuar documentación y consulta si hay agentes trabajando. Se aclara que Codex principal realiza esta unidad sin delegación; no atribuir revisión independiente. Solicita confirmar cobertura de lista de entregables después del arreglo. Estado: auditoría realizada, integración/revisión humanas pendientes. No autoriza crear funcionalidades nuevas.
+- Resultado: índice actualizado, diagrama existente sincronizado con reportes implementados. Conserva atribución humana/agente e historial, sin fingir entregas docentes, commits previos o aprobaciones.
