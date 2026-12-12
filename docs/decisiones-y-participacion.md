@@ -657,10 +657,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se explica que falta cierre de integración, no ampliar alcance. PR #31 contiene implementación de «Ya respondí, ¿qué hago?» con catálogo/MCP y acceso navbar/footer; sigue OPEN y GitHub informa CONFLICTING/DIRTY con main. No está en la rama actual. Su Sonar anterior aprobado no certifica una integración nueva. Se crea retrospectivamente #37 para resolver/verificar esa integración existente, vinculada al PR #31; no se modifica su código ni se afirma integrada.
 - Recomendación del asistente: cerrar #34 y resolver/revisar #31 antes de una comprobación completa de la demo; no añadir más funcionalidades. No se acredita cumplimiento académico exhaustivo o aprobación del profesor. Actor material/revisor de este trabajo: Codex principal, sin delegación. Revisión humana del registro pendiente.
 
+## H-097 — Completar vínculos de las issues antiguas
+
+- registrado_en: 2026-12-12T18:00:06-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud literal: «la demas isues siguen sin prs asigandos.» Se interpreta como asociación de las issues iniciales, no asignación de responsables humanos ni permiso para falsificar historia.
+- Se revisan todas las issues/PRs, archivos cambiados y commits de consolidación. Quince issues completadas tienen ahora commit inicial y PR relacionado: #19 para documentación/verificación de #1/#2/#3/#4/#7/#10/#14/#15/#16; #23→#8, #30→#9, #32→#13, #33→#5/#11 y #34→#12. La implementación inicial fue en commits directos a main; se explicita que estos son PRs de documentación/seguimiento, no PRs originales de implementación.
+- Verificado en closingIssuesReferences: los15vínculos aparecen en GitHub. Dos primeras referencias a PRs de ramas intermedias (#26/#29) no se reflejaban en Desarrollo y se sustituyen como principales por #23/#33, manteniendo las referencias secundarias. Issues ya cerradas no cambian fechas o estados. #6/#17/#18 conservan descarte y nota explícita de ausencia de PR de implementación; no se crea cobertura ficticia.
+- Solo metadatos GitHub y documentación/trazabilidad. No modificaciones de aplicación, nuevas funcionalidades, merges, asignaciones de implementación a Eric o movimientos Projects afirmados. Actor material/revisor Codex principal, sin delegación. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-097 (siguiente correlativo)
+ID: H-098 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
