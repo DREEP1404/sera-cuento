@@ -8,6 +8,8 @@ from werkzeug.exceptions import RequestEntityTooLarge
 
 from .engine import Engine, TechnicalError
 from .ocr import InvalidImage, OCRUnavailable, extract_text, ocr_available
+from .recovery import load_orientation, validate_orientation
+from .recovery_catalogue import build_orientation
 
 WARNING = 'Resultado orientativo: no confirma una estafa ni garantiza que el mensaje sea seguro.'
 
@@ -25,23 +27,34 @@ def create_app(config=None, engine=None):
         app.config.update(config)
     analyzer = engine if engine is not None else Engine()
     busy = threading.BoundedSemaphore(1)
+    recovery_busy = threading.BoundedSemaphore(1)
+    recovery_loader = app.config.get('RECOVERY_LOADER', load_orientation)
+
+    def request_error(cause, status):
+        if request.path == '/api/orientacion-posterior':
+            return jsonify(estado='entrada_invalida', mensaje=cause), status
+        return result_error(cause, status, 'entrada_invalida')
 
     @app.before_request
     def local_only():
         # La vinculación del servidor y esta lista impiden hosts externos/rebinding.
         host = request.host.split(':', 1)[0].lower()
         if host not in {'127.0.0.1', 'localhost'}:
-            return result_error('Esta aplicación solo admite acceso local.', 403, 'entrada_invalida')
+            return request_error('Esta aplicación solo admite acceso local.', 403)
+        if request.path == '/api/orientacion-posterior':
+            request.max_content_length = 4096
         if request.method == 'POST':
             origin = request.headers.get('Origin')
             if origin and origin != request.host_url.rstrip('/'):
-                return result_error('Origen de la solicitud no permitido.', 403, 'entrada_invalida')
+                return request_error('Origen de la solicitud no permitido.', 403)
+            if request.path == '/api/orientacion-posterior' and request.content_length and request.content_length > 4096:
+                return request_error('La selección supera el tamaño permitido.', 413)
             token = request.form.get('csrf_token', '')
             expected = session.get('csrf_token', '')
             if any(len(request.form.getlist(name)) > 1 for name in ('texto', 'csrf_token')) or len(request.files.getlist('imagen')) > 1:
-                return result_error('La solicitud contiene campos repetidos.', 422, 'entrada_invalida')
+                return request_error('La solicitud contiene campos repetidos.', 422)
             if not token or not expected or not compare_digest(token.encode(), expected.encode()):
-                return result_error('Recarga la página antes de volver a analizar.', 403, 'entrada_invalida')
+                return request_error('Recarga la página antes de volver a analizar.', 403)
 
     @app.after_request
     def headers(response):
@@ -81,6 +94,30 @@ def create_app(config=None, engine=None):
     @app.get('/privacidad')
     def privacy():
         return render_template('privacidad.html', title='Privacidad', active_page='privacidad')
+
+    @app.get('/ya-respondi')
+    def recovery():
+        session.setdefault('csrf_token', secrets.token_urlsafe(32))
+        return render_template('recovery.html', title='Ya respondí, ¿qué hago?',
+                               active_page='recovery', csrf_token=session['csrf_token'])
+
+    @app.post('/api/orientacion-posterior')
+    def orientation():
+        if request.files or set(request.form) != {'csrf_token', 'situaciones'}:
+            return request_error('Selecciona únicamente las situaciones que ocurrieron, sin adjuntar datos ni archivos.', 422)
+        try:
+            situaciones = build_orientation(request.form.getlist('situaciones'))['situaciones']
+        except ValueError:
+            return request_error('Selecciona entre una y seis situaciones distintas de la lista.', 422)
+        if not recovery_busy.acquire(blocking=False):
+            return jsonify(estado='no_disponible', mensaje='Ya se está preparando una orientación. Espera y vuelve a intentarlo.'), 429
+        try:
+            payload = recovery_loader(situaciones)
+            return jsonify(validate_orientation(payload, situaciones))
+        except Exception:
+            return jsonify(estado='no_disponible', mensaje='No pudimos preparar la orientación. Tus selecciones se conservan; puedes volver a intentarlo.'), 503
+        finally:
+            recovery_busy.release()
 
     @app.post('/api/analizar')
     def analyze():
@@ -129,6 +166,8 @@ def create_app(config=None, engine=None):
 
     @app.errorhandler(RequestEntityTooLarge)
     def too_large(error):
-        return result_error('La solicitud supera el tamaño permitido (captura de hasta 5 MiB).', 413, 'entrada_invalida')
+        if request.path == '/api/orientacion-posterior':
+            return request_error('La selección supera el tamaño permitido (4 KiB).', 413)
+        return request_error('La solicitud supera el tamaño permitido (captura de hasta 5 MiB).', 413)
 
     return app
