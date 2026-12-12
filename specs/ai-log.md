@@ -555,6 +555,12 @@ Registro del trabajo de IA realmente realizado. Las decisiones humanas se conser
 - Docs/trazabilidad y registro actualizados en la rama del PR #34 abierto. No cambios de aplicativo o pruebas nuevas; no se repiten100unitarias por metadatos/documentación. Verificación final de Sonar sobre SHA publicado se registra en PR; sin merge automático o trabajo de orientación31.
 
 
+## AI-065 — Registro del alcance final (H-098)
+
+- Registrado: 2026-12-12T18:16:26-05:00; America/Panama. Autor/revisor: Codex principal, sin delegación.
+- PR #31 conservado abierto y sin merge; comentario y descripción distinguen implementación histórica de integración descartada. #37 cerrada not_planned. Verificación mediante GitHub del estado y motivo; sin resolver conflictos, modificar código o borrar ramas.
+- Documentos: registro humano, outcome, propuestas futuras y trazabilidad. Rama documental separada de PR #34 ya integrado. Se consulta documentación oficial de Safe Browsing v5 para explicar reportes conocidos, no navegación por el destino. No llamadas Gemini, URLs personales, cambios funcionales ni repetición de pruebas de aplicación por documentación/metadatos. La revisión documental no acredita una prueba funcional.
+
 ## AI-066 — Criterios panameños y visibilidad contextual (H-099)
 
 - Registrado: 2026-12-12T18:44:18-05:00; America/Panama. Codex principal sin delegación. Fuentes originales panameñas consultadas F29–F33, separadas de reglas propias y resultados esperados sintéticos.
@@ -568,3 +574,5 @@ Registro del trabajo de IA realmente realizado. Las decisiones humanas se conser
 
 
 - H-100: chequeo de lista de entrega sobre archivos reales; se actualiza matriz académica y diagrama SVG/PNG/Mermaid del renderizador propio para incluir Safe Browsing y catálogo vigente. No imagen de referencia recreada, sin datos personales. Se preserva propuesta inicial. No se garantiza aprobación del profesor ni requisitos de autoría humana no acreditados.
+
+- Cierre de rama: incorporado el commit documental de #38 conservando historial; cuatro conflictos de anexos documentales resueltos colocando H-098/AI-065 antes de H-099/H-100/AI-066. Sin merge a main. Consulta remota posterior encuentra #31 CLOSED con mergedAt=null, a diferencia del estado OPEN comprobado al comenzar; no se modifica ese estado externo ni se atribuye autor o motivo desconocido. El requisito de no integrar/eliminar su historial se conserva.
