@@ -56,3 +56,9 @@ Desde una captura seleccionada, Recortar permite mover el área desde el centro 
 Analizar adjunta solo el File activo; el resultado muestra esa misma captura. Se rechazan coordenadas negativas/fraccionarias, área vacía/fuera de imagen, fuente>12MP y salida>5MiB, sin aplicar un recorte fallido. Una exportación cancelada no puede aplicarse después ni cerrar otro editor. Editar un resultado exige otro análisis; recortar no anonimiza los datos conservados.
 
 Evidencias de multipart real, dimensiones/píxeles, restauración exacta, JPEG orientado, gesto táctil y fallos simulados: [comprobaciones](../docs/evidencias/recorte/checks.json). El receptor de pruebas es local y sustituye el motor solo en esa ejecución; ninguna consulta Gemini.
+
+## CA-22 — Carga breve y resultado legible (H-083)
+
+Carga de texto/captura muestra el encabezado correspondiente y un único mensaje de espera, sin «Análisis en curso» ni la advertencia inferior repetida. El resultado se titula «Resultado del análisis», con nivel/explicación y recomendaciones en dos columnas equivalentes; señales y entrada/límites ocupan el ancho inferior. En móvil se conserva el orden del DOM, sin desbordamiento.
+
+Cada señal muestra título, cita literal, explicación y recomendación sin abrir controles. «Límites y fuentes» está cerrado inicialmente, admite teclado y contiene referencias conocidas del catálogo; no crea enlaces desde el mensaje ni desde IDs desconocidos. Son fuentes del criterio, no prueba de autenticidad del caso. Se conserva la advertencia general y la distinción entre bajo, evidencia insuficiente y fallo técnico. Editar/nuevo análisis, vista ampliada y recorte siguen disponibles. API, motor y dependencias permanecen iguales; revisar enlaces sigue sin implementarse.

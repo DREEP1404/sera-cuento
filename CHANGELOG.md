@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2026-12-12 — Carga y resultado más claros (H-083)
+
+- Mensaje de carga breve sin rótulo en mayúsculas ni advertencia repetida.
+- Resultado dividido en nivel/explicación, acciones, señales y entrada/límites; citas y explicaciones visibles, límites/fuentes desplegables.
+- Presentación adaptable y referencias conocidas del catálogo; sin modificar clasificador, APIs ni dependencias. Revisión de enlaces continúa en planificación.
+
+
 ## 2026-12-11 — Marco de recorte móvil y ajustable (H-079)
 
 - Arrastre desde el centro y desde las cuatro esquinas; ajuste por flechas/Mayús y campos numéricos, con límites y cancelación del gesto.
