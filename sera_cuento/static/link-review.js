@@ -101,10 +101,10 @@ class LinkReview {
   }
 
   validate(data) {
-    const types = ['MALWARE', 'SOCIAL_ENGINEERING', 'UNWANTED_SOFTWARE', 'POTENTIALLY_HARMFUL_APPLICATION', 'OTRA_AMENAZA'];
+    const types = new Set(['MALWARE', 'SOCIAL_ENGINEERING', 'UNWANTED_SOFTWARE', 'POTENTIALLY_HARMFUL_APPLICATION', 'OTRA_AMENAZA']);
     if (data?.version !== '2026-12-12.2' || data.proveedor !== 'Google Safe Browsing') return false;
     if (!['amenaza_reportada', 'sin_reportes'].includes(data.estado) || !Array.isArray(data.tipos)) return false;
-    if (!data.tipos.every(value => types.includes(value)) || (data.estado === 'amenaza_reportada') !== Boolean(data.tipos.length)) return false;
+    if (!data.tipos.every(value => types.has(value)) || (data.estado === 'amenaza_reportada') !== Boolean(data.tipos.length)) return false;
     const time = Date.parse(data.consultado_en);
     return Number.isFinite(time) && Date.now() - time >= -5000 && Date.now() - time < 1800000;
   }

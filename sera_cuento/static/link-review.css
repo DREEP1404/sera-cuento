@@ -29,6 +29,5 @@
 
 .link-review-result[data-status="amenaza_reportada"]{background:#fff1ef;border-color:#b64136;color:#74251e}
 .link-review-result[data-status="sin_reportes"]{background:#f5f8fa;border-color:#78909f}
-.link-review-result h5{margin-block-start:20px}
 .link-review-result li{font-size:16px;line-height:1.8}
 .link-review-result[data-status="amenaza_reportada"] .link-provenance{color:#74251e}

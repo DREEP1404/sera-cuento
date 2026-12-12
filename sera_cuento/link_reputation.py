@@ -113,21 +113,23 @@ def _parse_provider(data, address):
 
 def _lookup(address, key):
     try:
-        with httpx.Client(timeout=httpx.Timeout(8, connect=4), follow_redirects=False, trust_env=False) as client:
-            with client.stream('GET', ENDPOINT, params={'urls': address}, headers={'x-goog-api-key': key, 'Accept': 'application/json'}) as response:
-                if response.status_code in (401, 403):
-                    return unavailable(address, 'acceso_denegado')
-                if response.status_code == 429:
-                    return unavailable(address, 'cuota_agotada')
-                if response.status_code != 200:
-                    return unavailable(address, 'proveedor_no_disponible')
-                body = bytearray()
-                for chunk in response.iter_bytes():
-                    body.extend(chunk)
-                    if len(body) > 65536:
-                        return unavailable(address, 'respuesta_invalida')
-                import json
-                return _parse_provider(json.loads(body), address)
+        with (
+            httpx.Client(timeout=httpx.Timeout(8, connect=4), follow_redirects=False, trust_env=False) as client,
+            client.stream('GET', ENDPOINT, params={'urls': address}, headers={'x-goog-api-key': key, 'Accept': 'application/json'}) as response,
+        ):
+            if response.status_code in (401, 403):
+                return unavailable(address, 'acceso_denegado')
+            if response.status_code == 429:
+                return unavailable(address, 'cuota_agotada')
+            if response.status_code != 200:
+                return unavailable(address, 'proveedor_no_disponible')
+            body = bytearray()
+            for chunk in response.iter_bytes():
+                body.extend(chunk)
+                if len(body) > 65536:
+                    return unavailable(address, 'respuesta_invalida')
+            import json
+            return _parse_provider(json.loads(body), address)
     except httpx.TimeoutException:
         return unavailable(address, 'timeout')
     except (httpx.HTTPError, ValueError, TypeError):
