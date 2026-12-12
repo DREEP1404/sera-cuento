@@ -1,0 +1,7 @@
+{
+  "nativeNamePropertyRemoved": true,
+  "exclusiveFallback": "passed",
+  "keyboard": "passed",
+  "scope": "Emulated missing property in Chromium; not an old-browser hardware test",
+  "geminiCalls": 0
+}

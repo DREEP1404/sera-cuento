@@ -112,7 +112,8 @@
     setView('entry');
     document.querySelectorAll('.processing-details').forEach(detail => { detail.open = false; });
     document.getElementById('risk-label').textContent = '';
-    document.getElementById('risk-banner').removeAttribute('data-risk');
+    delete document.getElementById('risk-banner').dataset.risk;
+    delete document.querySelector('.result-overview').dataset.risk;
     document.getElementById('findings').replaceChildren();
     document.getElementById('recommendations').replaceChildren();
     document.getElementById('result-image-preview').hidden = true;
@@ -174,10 +175,8 @@
     if (busy) {
       const useImage = form.elements.modo.value === 'imagen';
       document.getElementById('loading-heading').textContent = useImage
-        ? 'Tu captura se está analizando' : 'Tu texto se está analizando';
-      progress.textContent = useImage
-        ? 'Estamos leyendo el texto de tu captura y revisando posibles señales de estafa. Esto puede tardar unos segundos.'
-        : 'Estamos revisando el contexto y posibles señales de estafa en tu mensaje. Esto puede tardar unos segundos.';
+        ? 'Estamos analizando tu captura' : 'Estamos analizando tu mensaje';
+      progress.textContent = 'Revisamos el texto y las posibles señales de estafa. Esto puede tardar unos segundos.';
       setView('loading');
       document.getElementById('loading-heading').focus({ preventScroll: true });
     }
@@ -201,14 +200,95 @@
       && Array.isArray(data.hallazgos) && data.hallazgos.every(finding => finding && ['indicador', 'evidencia', 'explicacion', 'limitaciones', 'recomendacion'].every(key => typeof finding[key] === 'string'));
   }
 
+  // Only documented, fixed references can become links; never URLs from the message.
+  const findingSources = {
+    F01: ['NIST: Phish Scale', 'https://www.nist.gov/publications/nist-phish-scale-user-guide'],
+    F02: ['FTC: cómo evitar una estafa', 'https://consumer.ftc.gov/articles/how-avoid-scam'],
+    F03: ['FTC: códigos de verificación', 'https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it?page=0'],
+    F04: ['Tu Balboa con Sentido: protección de cuentas', 'https://www.tubalboaconsentido.gob.pa/blog/como-proteger-tus-cuentas-bancarias-del-fraude-digital/'],
+    F05: ['Policía Nacional: alerta de enlaces fraudulentos', 'https://www.policia.gob.pa/27983-alerta-por-link-fraudulento-enviado-por-whatsapp-que-puede-robar-los-datos-personales-y-bancarios.php'],
+    F07: ['Berkeley: Why Phishing Works', 'https://www.ischool.berkeley.edu/research/publications/2006/why-phishing-works'],
+    F10: ['Caja de Ahorros: seguridad bancaria', 'https://www.cajadeahorros.com.pa/recomendaciones-seguridad-bancaria/'],
+    F11: ['Banco General: seguridad de banca móvil', 'https://www.bgeneral.com/personas/banca-movil/'],
+    F12: ['Banistmo: actualización de datos', 'https://www.banistmo.com/personas/actualizacion-de-datos'],
+    F13: ['RFC 3986: sintaxis de direcciones', 'https://www.rfc-editor.org/rfc/rfc3986.html'],
+    F14: ['Python: interpretación de direcciones', 'https://docs.python.org/3.12/library/urllib.parse.html'],
+    F15: ['tldextract: sufijos de dominios', 'https://github.com/john-kurkowski/tldextract']
+  };
+  const findingLabels = {
+    'I-01': 'Solicitud de contraseñas o códigos', 'I-02': 'Pago previo para recibir un premio',
+    'I-03': 'Presión para actuar con urgencia', 'I-04': 'Identidad que conviene verificar',
+    'I-05': 'Dirección o enlace que conviene revisar', 'I-06': 'Condiciones de pago preocupantes',
+    'I-07': 'Beneficio extraordinario condicionado', 'I-08': 'Contradicciones en el contexto'
+  };
+
+  function resultText(tag, value, className) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    if (className) node.className = className;
+    return node;
+  }
+
+  if (!('name' in document.createElement('details'))) {
+    document.getElementById('findings').addEventListener('toggle', event => {
+      const opened = event.target;
+      if (!opened.matches('details.finding') || !opened.open) return;
+      for (const other of document.querySelectorAll('#findings > details.finding')) {
+        if (other !== opened) other.open = false;
+      }
+    }, true);
+  }
+
+  function renderFinding(finding) {
+    const article = document.createElement('details');
+    article.className = 'finding';
+    article.name = 'analysis-signals';
+    article.append(resultText('summary', findingLabels[finding.indicador] || 'Señal que conviene revisar'));
+    const body = document.createElement('div');
+    body.className = 'finding-body';
+    body.append(resultText('blockquote', finding.evidencia), resultText('p', finding.explicacion, 'finding-explanation'));
+    body.append(resultText('p', `Qué hacer: ${finding.recomendacion}`, 'finding-recommendation'));
+    const details = document.createElement('details');
+    details.className = 'finding-context';
+    details.append(resultText('summary', 'Límites y fuentes'), resultText('p', finding.limitaciones));
+    const references = Array.isArray(finding.fuentes) ? [...new Set(finding.fuentes)].filter(id => Object.hasOwn(findingSources, id)) : [];
+    if (references.length) {
+      details.append(resultText('p', 'Estas fuentes fundamentan el criterio; no verifican este mensaje.'));
+      const sources = document.createElement('ul');
+      for (const id of references) {
+        const item = document.createElement('li');
+        const [title, url] = findingSources[id];
+        const link = resultText('a', title);
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        item.append(link);
+        sources.append(item);
+      }
+      details.append(sources);
+    } else {
+      details.append(resultText('p', 'No se adjuntaron referencias para esta señal.'));
+    }
+    body.append(details);
+    article.append(body);
+    return article;
+  }
+
   function renderResult(data) {
     const banner = document.getElementById('risk-banner');
     banner.dataset.risk = data.nivel_riesgo;
-    document.getElementById('risk-caption').textContent = data.estado_analisis === 'evaluado' ? 'Riesgo orientativo' : 'Evaluación no concluyente';
+    document.querySelector('.result-overview').dataset.risk = data.nivel_riesgo;
+    document.getElementById('risk-caption').textContent = data.estado_analisis === 'evaluado' ? 'Nivel de riesgo' : stateLabels[data.estado_analisis];
     document.getElementById('risk-label').textContent = riskLabels[data.nivel_riesgo];
-    document.getElementById('result-state').textContent = stateLabels[data.estado_analisis];
-    document.getElementById('result-cause').textContent = data.causa;
-    document.getElementById('result-explanation').textContent = typeof data.explicacion === 'string' ? data.explicacion : '';
+    const reasonTitle = document.getElementById('result-reason-title');
+    reasonTitle.hidden = data.estado_analisis !== 'evaluado';
+    reasonTitle.textContent = data.estado_analisis === 'evaluado'
+      ? `¿Por qué aparece riesgo ${riskLabels[data.nivel_riesgo].toLowerCase()}?` : '';
+    for (const [id, value] of [['result-cause', data.causa], ['result-explanation', data.explicacion]]) {
+      const paragraph = document.getElementById(id);
+      paragraph.textContent = typeof value === 'string' ? value : '';
+      paragraph.hidden = !paragraph.textContent.trim();
+    }
     document.getElementById('result-protection').textContent = data.origen === 'imagen' ? (data.estado_analisis === 'fallo_tecnico' ? 'El procesamiento de la captura no se completó. La imagen puede haberse enviado a Gemini antes del fallo; no se garantiza ocultar datos visibles.' : 'La captura se envió a Gemini antes de proteger el texto. Revisa la evidencia: la transcripción visual puede contener errores.') : data.datos_protegidos
       ? 'La evidencia mostrada corresponde al texto preparado: se enmascararon algunos datos. Esta protección no garantiza anonimización completa.'
       : 'La evidencia corresponde al texto preparado. Revisa que no hayas incluido datos personales: la protección automática puede omitirlos.';
@@ -219,30 +299,8 @@
     }
     const findings = document.getElementById('findings');
     findings.replaceChildren();
-    for (const finding of data.hallazgos) {
-      const article = document.createElement('details');
-      article.className = 'finding';
-      const heading = document.createElement('summary');
-      const labels = {
-        'I-01': 'Solicitud de contraseñas o códigos', 'I-02': 'Pago previo para recibir un premio',
-        'I-03': 'Presión para actuar con urgencia', 'I-04': 'Identidad que conviene verificar',
-        'I-05': 'Dirección o enlace que conviene revisar', 'I-06': 'Condiciones de pago preocupantes',
-        'I-07': 'Beneficio extraordinario condicionado', 'I-08': 'Contradicciones en el contexto'
-      };
-      heading.textContent = labels[finding.indicador] || 'Señal que conviene revisar';
-      const evidence = document.createElement('blockquote');
-      evidence.textContent = finding.evidencia;
-      const description = document.createElement('dl');
-      for (const [label, value] of [['Explicación', finding.explicacion], ['Límites', finding.limitaciones], ['Recomendación', finding.recomendacion]]) {
-        const dt = document.createElement('dt');
-        dt.textContent = label;
-        const dd = document.createElement('dd');
-        dd.textContent = value;
-        description.append(dt, dd);
-      }
-      article.append(heading, evidence, description);
-      findings.append(article);
-    }
+    for (const finding of data.hallazgos) findings.append(renderFinding(finding));
+    findings.querySelector('.finding')?.setAttribute('open', '');
     if (data.hallazgos.length === 0) {
       const note = document.createElement('p');
       note.className = 'no-findings';
@@ -259,7 +317,7 @@
       recommendations.append(li);
     }
     document.getElementById('recommendations-section').hidden = data.recomendaciones.length === 0;
-    document.getElementById('result-warning').textContent = data.advertencia + (data.nivel_riesgo === 'bajo' ? ' Un riesgo bajo no significa que el mensaje sea seguro.' : '');
+    document.getElementById('result-warning').textContent = data.advertencia + (data.nivel_riesgo === 'bajo' && !data.advertencia.toLowerCase().includes('bajo no significa') ? ' Un riesgo bajo no significa que el mensaje sea seguro.' : '');
     content.hidden = false;
     setView('result');
     document.getElementById('result-heading').focus({ preventScroll: true });

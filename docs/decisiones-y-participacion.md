@@ -567,10 +567,44 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Estado: implementación autorizada como refinamiento del recorte H-078, en el mismo PR #30 abierto. Cuatro controles visibles, movimiento desde el centro, selección dentro de límites sin cruce de esquinas y sin cambio de tamaño al mover. Flechas y Mayús permiten ajustar con teclado; los campos numéricos se conservan. Un clic/toque sin arrastre no sustituye el recorte; cancelar el gesto recupera la selección previa.
 - Sin cambios de API, archivo activo, proveedor, límites ni envío. No se integra a main en esta unidad. Autor material: Codex. Revisión humana del registro: pendiente.
 
+## H-082 — Planificación de revisión de enlaces integrada
+
+- registrado_en: 2026-12-12T04:16:44-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Decisión (paráfrasis): empezar sin abrir páginas sospechosas, dentro del analizador existente; definir la confirmación de direcciones extraídas de capturas antes de implementar. Motivo expresado: mantener coherencia del producto y evitar errores de transcripción. Estado: dirección de planificación aceptada; implementación no autorizada todavía. No se elimina «Ya respondí».
+- No se programan extracción, confirmación, reputación, visitas o comparación de dominios en esta unidad. El futuro análisis de enlaces tendrá un PR separado. Relaciona PF-02/H-080; revisión humana del registro pendiente.
+
+## H-083 — Carga breve y resultado con evidencia visible
+
+- registrado_en: 2026-12-12T04:16:44-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud y aceptación (paráfrasis): quitar el rótulo de carga en mayúsculas y la advertencia repetida; usar «Resultado del análisis», reorganizar bloques y explicar el nivel. Aprueba citas/explicaciones siempre visibles y límites/fuentes desplegables. Autoriza implementación en PR nuevo, separado de enlaces. Motivo expresado: repetición de mensajes, texto pequeño, distribución poco uniforme y razones del riesgo poco visibles.
+- Se concretan cuatro bloques con nivel/explicación, acciones, señales y entrada/límites; dos columnas superiores y orden único en móvil. Se reutilizan explicación, citas, recomendaciones y referencias de la respuesta; no se cambian reglas, niveles ni APIs. Fuentes fijas documentadas, nunca enlaces arbitrarios del mensaje. Se preservan edición, nuevo análisis y visor/recorte. Autor material: asistente principal Codex; sin delegación en esta unidad ni aprobación humana atribuida.
+- Rama ui/resultado-claro desde origin/main; PR #31 seguía abierto y no se incorpora a este cambio independiente. H-080/H-081 y AI-051 se conservan en su rama/PR, sin renumerarlos. Revisión humana del registro pendiente.
+
+## H-084 — Un solo cuadro sin rayas internas
+
+- registrado_en: 2026-12-12T04:31:53-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Corrección de diseño (paráfrasis): dejar todo el resultado del análisis en un solo cuadro y quitar las rayas. Motivo: prefiere esa presentación; no expresa otro motivo.
+- Sustituye la separación en cuatro tarjetas de H-083: un contenedor exterior, sin bordes de secciones ni separadores horizontales. Se conservan columnas adaptables, espacios, citas/explicaciones visibles y límites/fuentes desplegables. Ajuste en el mismo PR #32 abierto; sin modificar clasificador ni implementar enlaces. Autor material: Codex principal, sin delegación. Revisión humana del registro pendiente.
+
+## H-085 — Agrupar información y desplegar una señal cada vez
+
+- registrado_en: 2026-12-12T04:39:27-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitudes consecutivas (paráfrasis): añadir cuadros a cierta información porque parece flotar en el lienzo y hacer desplegables que cierren el anterior al abrir otro. Motivo expresado: agrupación visual más clara.
+- Refinamiento de H-084/H-083: se mantiene contenedor principal sin rayas divisorias; nivel/explicación y recomendaciones tienen cuadros suaves. Cada señal pasa a details con el mismo name: solo una abierta a la vez, primera abierta al mostrar un resultado y posibilidad de cerrar todas. Su cita/explicación/recomendación están dentro; límites/fuentes conservan su propio desplegable. Sustituye la condición anterior de todas las citas siempre visibles; las acciones y el nivel siguen visibles.
+- Implementación en el PR #32 abierto, sin modificar análisis o enlaces. Autor material: Codex principal, sin delegación. Revisión humana del registro pendiente.
+
+## H-086 — Animación suave del acordeón
+
+- registrado_en: 2026-12-12T04:57:08-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): añadir animación suave al abrir y cerrar las señales. Motivo: no expresa otro motivo.
+- Ajuste en el mismo PR #32: transición por altura220ms al abrir/180ms al cerrar, sin escalar ni desvanecer texto, manteniendo exclusividad. Movimiento reducido y teclado conservan cambio inmediato; navegadores sin soporte usan el desplegable funcional sin transición. No se cambia análisis ni planificación de enlaces.
+- Autor material: Codex principal. Revisión visual independiente por /root/motion_review_result solicitada por el procedimiento local de revisión de movimiento; no aprobación humana atribuida. Revisión humana del registro pendiente.
+
+## H-087 — Texto de indeterminado y cuadro con color del nivel
+
+- registrado_en: 2026-12-12T12:11:17-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): arreglar disposición del texto indeterminado y revisar que el cuadro de cada riesgo tenga el color de su nivel. Aporta captura de fallo de visión con encabezados repetidos. Después pide continuar. Motivo expresado: disposición incorrecta del texto.
+- Se usa un único encabezado de estado para indeterminado, se elimina la repetición «Qué impide completar la evaluación» y la causa pasa a peso normal. El cuadro entero se tiñe por nivel: alto rojo, medio ámbar, bajo verde e indeterminado gris; siempre con etiqueta textual. Fallo técnico y falta de información se mantienen distintos, sin reinterpretar los niveles ni cambiar motor/API.
+- Mismo PR #32 abierto. Autor material: Codex principal, sin delegación. El primer intento de aplicar el cambio no se ejecutó por fallo de revisión automática al agotarse uso; tras «continua» se reintentó mediante el mismo control, que permitió ejecutarlo, sin eludirlo. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-080 (siguiente correlativo)
+ID: H-088 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

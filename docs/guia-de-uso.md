@@ -42,3 +42,7 @@ Puedes usar «Editar contenido» para corregir la entrada o «Analizar otro mens
 Las capturas son las mismas de la guía anterior, conservadas sin recrearlas; la tercera ilustra un resultado previo, no una nueva consulta realizada durante este traslado. No reflejan necesariamente cada detalle del diseño más reciente.
 
 La dirección antigua `/como-funciona` redirige al inicio. La plantilla y estilos originales permanecen como [historial](historial/como-funciona/README.md). Instalación, ejecución y pruebas en el [README principal](../README.md); contrato vigente en [API](../specs/api.md).
+
+### Lectura del resultado (H-083)
+
+«Resultado del análisis» muestra primero el nivel y su explicación, junto a los pasos recomendados. Las señales son desplegables: al abrir una se cierra la anterior. La primera aparece abierta; dentro se muestran la cita, explicación y recomendación. Abre «Límites y fuentes» de una señal para conocer sus precauciones y referencias; estas fundamentan el criterio, no verifican el mensaje particular. «Mensaje revisado y límites» conserva la entrada y la captura ampliable. Editar y analizar otro mensaje mantienen su comportamiento. No se ha habilitado revisión de enlaces.

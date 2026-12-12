@@ -1,0 +1,263 @@
+{
+  "report": [
+    {
+      "reduced": false,
+      "action": "close",
+      "frames": [
+        {
+          "timeMs": 22,
+          "height": 285.578125,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-close-0.png"
+        },
+        {
+          "timeMs": 141,
+          "height": 63.140625,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-close-1.png"
+        },
+        {
+          "timeMs": 239,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-close-2.png"
+        },
+        {
+          "timeMs": 315,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-close-3.png"
+        },
+        {
+          "timeMs": 408,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-close-4.png"
+        },
+        {
+          "timeMs": 510,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-close-5.png"
+        },
+        {
+          "timeMs": 607,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-close-6.png"
+        }
+      ],
+      "before": "frames/cdp-normal-close-before.png",
+      "settled": "frames/cdp-normal-close-settled.png"
+    },
+    {
+      "reduced": false,
+      "action": "open",
+      "frames": [
+        {
+          "timeMs": 31,
+          "height": 130.8125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-open-0.png"
+        },
+        {
+          "timeMs": 151,
+          "height": 282.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-open-1.png"
+        },
+        {
+          "timeMs": 272,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-open-2.png"
+        },
+        {
+          "timeMs": 409,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-open-3.png"
+        },
+        {
+          "timeMs": 509,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-open-4.png"
+        },
+        {
+          "timeMs": 620,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-open-5.png"
+        },
+        {
+          "timeMs": 726,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-normal-open-6.png"
+        }
+      ],
+      "before": "frames/cdp-normal-open-before.png",
+      "settled": "frames/cdp-normal-open-settled.png"
+    },
+    {
+      "reduced": true,
+      "action": "close",
+      "frames": [
+        {
+          "timeMs": 25,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-close-0.png"
+        },
+        {
+          "timeMs": 119,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-close-1.png"
+        },
+        {
+          "timeMs": 207,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-close-2.png"
+        },
+        {
+          "timeMs": 304,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-close-3.png"
+        },
+        {
+          "timeMs": 395,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-close-4.png"
+        },
+        {
+          "timeMs": 486,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-close-5.png"
+        },
+        {
+          "timeMs": 582,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-close-6.png"
+        }
+      ],
+      "before": "frames/cdp-reduced-close-before.png",
+      "settled": "frames/cdp-reduced-close-settled.png"
+    },
+    {
+      "reduced": true,
+      "action": "open",
+      "frames": [
+        {
+          "timeMs": 33,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-open-0.png"
+        },
+        {
+          "timeMs": 148,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-open-1.png"
+        },
+        {
+          "timeMs": 244,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-open-2.png"
+        },
+        {
+          "timeMs": 334,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-open-3.png"
+        },
+        {
+          "timeMs": 438,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-open-4.png"
+        },
+        {
+          "timeMs": 532,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-open-5.png"
+        },
+        {
+          "timeMs": 642,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "image": "frames/cdp-reduced-open-6.png"
+        }
+      ],
+      "before": "frames/cdp-reduced-open-before.png",
+      "settled": "frames/cdp-reduced-open-settled.png"
+    }
+  ],
+  "capture": "CDP real-time PNG frames; no animation pause or fabricated clock",
+  "fixture": "No Gemini; local deterministic fixture",
+  "harnessOnly": "extra bottom space and overflow-anchor:none keep viewport fixed"
+}

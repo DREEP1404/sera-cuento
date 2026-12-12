@@ -1,0 +1,187 @@
+{
+  "views": [
+    {
+      "width": 1440,
+      "blocks": [
+        {
+          "left": 206.046875,
+          "top": 216.6072998046875,
+          "width": 490.453125
+        },
+        {
+          "left": 728.5,
+          "top": 216.6072998046875,
+          "width": 490.453125
+        },
+        {
+          "left": 206.046875,
+          "top": 499.1854248046875,
+          "width": 1012.90625
+        },
+        {
+          "left": 206.046875,
+          "top": 936.4510498046875,
+          "width": 1012.90625
+        }
+      ],
+      "overflow": false,
+      "fontSize": "16px"
+    },
+    {
+      "width": 1024,
+      "blocks": [
+        {
+          "left": 76.78125,
+          "top": 216,
+          "width": 411.703125
+        },
+        {
+          "left": 520.484375,
+          "top": 216,
+          "width": 411.71875
+        },
+        {
+          "left": 76.78125,
+          "top": 527.375,
+          "width": 855.421875
+        },
+        {
+          "left": 76.78125,
+          "top": 964.640625,
+          "width": 855.421875
+        }
+      ],
+      "overflow": false,
+      "fontSize": "16px"
+    },
+    {
+      "width": 768,
+      "blocks": [
+        {
+          "left": 64.546875,
+          "top": 216,
+          "width": 295.953125
+        },
+        {
+          "left": 392.5,
+          "top": 216,
+          "width": 295.953125
+        },
+        {
+          "left": 64.546875,
+          "top": 584.671875,
+          "width": 623.90625
+        },
+        {
+          "left": 64.546875,
+          "top": 1021.9375,
+          "width": 623.90625
+        }
+      ],
+      "overflow": false,
+      "fontSize": "16px"
+    },
+    {
+      "width": 740,
+      "blocks": [
+        {
+          "left": 41,
+          "top": 350.046875,
+          "width": 643
+        },
+        {
+          "left": 41,
+          "top": 620.625,
+          "width": 643
+        },
+        {
+          "left": 41,
+          "top": 796.71875,
+          "width": 643
+        },
+        {
+          "left": 41,
+          "top": 1221.984375,
+          "width": 643
+        }
+      ],
+      "overflow": false,
+      "fontSize": "16px"
+    },
+    {
+      "width": 390,
+      "blocks": [
+        {
+          "left": 41,
+          "top": 402.046875,
+          "width": 293
+        },
+        {
+          "left": 41,
+          "top": 758.71875,
+          "width": 293
+        },
+        {
+          "left": 41,
+          "top": 992.40625,
+          "width": 293
+        },
+        {
+          "left": 41,
+          "top": 1616.03125,
+          "width": 293
+        }
+      ],
+      "overflow": false,
+      "fontSize": "16px"
+    },
+    {
+      "width": 320,
+      "blocks": [
+        {
+          "left": 41,
+          "top": 433.09375,
+          "width": 223
+        },
+        {
+          "left": 41,
+          "top": 818.5625,
+          "width": 223
+        },
+        {
+          "left": 41,
+          "top": 1167.140625,
+          "width": 223
+        },
+        {
+          "left": 41,
+          "top": 1877.15625,
+          "width": 223
+        }
+      ],
+      "overflow": false,
+      "fontSize": "16px"
+    }
+  ],
+  "scenarios": [
+    "medio",
+    "bajo",
+    "insuficiente",
+    "tecnico",
+    "sin-recomendaciones",
+    "fuente-no-confiable"
+  ],
+  "intercepted": 8,
+  "fixture": "Synthetic responses intercepted in browser; no Gemini calls or personal captures",
+  "errors": [],
+  "failures": [],
+  "registrado_en": "2026-12-12T04:41:28-05:00",
+  "layout": "H-085: cuadros suaves y señales desplegables exclusivas",
+  "accordionChecks": [
+    "first open",
+    "opening second closes first",
+    "can close all",
+    "Enter opens signal",
+    "nested limits independent"
+  ]
+}
