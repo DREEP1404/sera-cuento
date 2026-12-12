@@ -2,8 +2,14 @@
 
 - reputacion/mcp.json: stdio real con proveedor deshabilitado identifica obtener_criterios/revisar_reputacion_enlace y ausencia de herramienta vieja; sin clave produce no_disponible, entrada inválida rechazada. No acredita respuesta Google real.
 - reputacion/navegador.json: Chromium cinco anchos sin overflow/errores/solicitudes externas del navegador. Consulta local real sin clave devuelve503, no sin_reportes. Amenaza/no reportes/cuota/respuesta tardía simulados expresamente; sin Gemini/capturas personales. Capturas de estados sintéticos inspeccionadas; aviso previo se acorta después, sin cambio de distribución.
--90 pruebas Python vigentes (incluyen proveedor httpx simulado, parsers, claves/errores, tamaños, caché/vigencia/hash, confirmación/CSRF/concurrencia), seis Node del recorte. No mide exactitud o cobertura del proveedor. Nueva integración con Google pendiente hasta activar servicio y clave.
+-90 pruebas Python vigentes (incluyen proveedor httpx simulado, parsers, claves/errores, tamaños, caché/vigencia/hash, confirmación/CSRF/concurrencia), seis Node del recorte. No mide exactitud o cobertura del proveedor. En esa etapa la integración Google estaba pendiente; H-091 la comprueba realmente, ver cierre siguiente.
 - Detector una vez: limitaciones conocidas Jinja/stylesheet y previews ocultos dinámicos, jerarquía aparente sin CSS; cadencia del aviso acortada sin eliminar información. Sin suprimir reglas. No Safari/Firefox/usuarios.
+
+## H-091 — Consulta real después de configurar la clave
+
+- reputacion/consulta-real-mcp.json y consulta-real-http.json: clave detectada sin guardarla; stdio y POST/CSRF locales reales a Google. Phishing público de prueba: amenaza_reportada/SOCIAL_ENGINEERING; example.com: sin_reportes. AmbosHTTP200; TTL300s. Sin visitas a destinos, Gemini o imágenes personales.
+- reputacion/fallo-inicial-real.json: primer intento esperaba JSON pero v5 entrega protobuf; falló cerrado en ambos casos. Diagnóstico alt=json dio400. Se corrige con decoder limitado al esquema y se preserva el fallo.
+-100 unitarias Python (10 nuevas de formato binario) correctas; fixtures públicos observados, truncamientos/overflow/wire inválido, MIME/límites, packed/unpacked/enum futuro, cacheDuration0/duplicado/rango y transporte binario cubiertos. No instala protobuf ni otra dependencia. El navegador previamente verificado no cambia; se comprueba ahora la ruta local real completa. No eficacia/cobertura universal.
 
 ## Evidencias históricas de comparación (sustituidas, no describen la versión actual)
 

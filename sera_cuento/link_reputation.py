@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 
 import httpx
 from .link_structure import LinkInputError, _parse_address
+from .safe_browsing_wire import decode_response
 
 VERSION = '2026-12-12.2'
 ENDPOINT = 'https://safebrowsing.googleapis.com/v5/urls:search'
@@ -115,7 +116,7 @@ def _lookup(address, key):
     try:
         with (
             httpx.Client(timeout=httpx.Timeout(8, connect=4), follow_redirects=False, trust_env=False) as client,
-            client.stream('GET', ENDPOINT, params={'urls': address}, headers={'x-goog-api-key': key, 'Accept': 'application/json'}) as response,
+            client.stream('GET', ENDPOINT, params={'urls': address}, headers={'x-goog-api-key': key, 'Accept': 'application/x-protobuf'}) as response,
         ):
             if response.status_code in (401, 403):
                 return unavailable(address, 'acceso_denegado')
@@ -128,8 +129,7 @@ def _lookup(address, key):
                 body.extend(chunk)
                 if len(body) > 65536:
                     return unavailable(address, 'respuesta_invalida')
-            import json
-            return _parse_provider(json.loads(body), address)
+            return _parse_provider(decode_response(body, response.headers.get('content-type', '')), address)
     except httpx.TimeoutException:
         return unavailable(address, 'timeout')
     except (httpx.HTTPError, ValueError, TypeError):

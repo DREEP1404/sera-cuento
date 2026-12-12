@@ -1,0 +1,9 @@
+{
+  "registrado_en": "2026-12-12T13:59:53-05:00",
+  "key_detected": true,
+  "provider_content_type": "application/x-protobuf",
+  "initial_result_both_cases": "no_disponible/respuesta_invalida",
+  "cause": "Adapter expected JSON; first actual provider test exposed binary format. Corrected using bounded decoder; subsequent real MCP/HTTP checks in separate files.",
+  "targets_opened": false,
+  "gemini_calls": 0
+}

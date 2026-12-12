@@ -11,7 +11,7 @@ Fuentes originales consultadas el 12 de diciembre de 2026:
 
 Reglas propias: tres estados y acciones breves; no etiqueta seguro, porcentaje o cambio de riesgo. HTTP/HTTPS explícito, sin credenciales/ambigüedad y longitud2.048. Fuente fija y versión .2, caché128 en memoria por hash sin URL en claro; no alertas mayores30min aunque TTL proveedor siga vigente. Confirmación previa de envío, no consultas automáticas desde la captura, no mensaje/captura al servicio.
 
-Pendientes: clave/activación y prueba real de API; eficacia/cobertura con usuarios/datos representativos. Pruebas simuladas verifican contratos, no reputación real ni exhaustividad. No abrir páginas, seguir redirecciones o comprobar existencia. El servicio puede no conocer un fraude nuevo y puede marcar erróneamente una página legítima.
+Pendientes de evaluación: eficacia/cobertura con usuarios/datos representativos. H-091 resuelve clave/activación y primera prueba real de API, conservando el fallo inicial de formato y la corrección binaria. Pruebas simuladas verifican contratos, no reputación real ni exhaustividad. No abrir páginas, seguir redirecciones o comprobar existencia. El servicio puede no conocer un fraude nuevo y puede marcar erróneamente una página legítima.
 
 ## Historial de la propuesta de comparación (sustituida)
 
@@ -37,3 +37,5 @@ La lista pequeña, límite2.048, máximo8candidatos, confirmación, tres estados
 ## Límites y evaluación pendiente
 
 No se afirma que un enlace sea seguro, que un dominio diferente sea fraudulento, que el remitente sea quien dice o que una página exista/haya cambiado. Tampoco se interpreta una consulta fallida como ausencia de reportes. Hay que mantener el catálogo/fuentes versionados y evaluar comprensión con usuarios. Las pruebas de software no miden eficacia general ni legitimidad de instituciones/mensajes. No se verificaron certificados, WHOIS o páginas sospechosas. Las consultas a sitios oficiales durante desarrollo no son navegación del motor.
+
+H-091: https://developers.google.com/safe-browsing/reference indica que los cuerpos son protocol-buffer, aunque urls/search muestre JSON de referencia. Se comprueba application/x-protobuf real y se corrige el adaptador. La URL de ensayo SOCIAL_ENGINEERING proviene de https://github.com/google/safebrowsing/blob/master/README.md y se envía a la API sin abrirla. Dos casos no prueban exhaustividad.

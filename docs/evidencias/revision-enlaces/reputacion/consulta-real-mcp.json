@@ -1,0 +1,41 @@
+{
+  "registrado_en": "2026-12-12T14:02:46-05:00",
+  "key_detected": true,
+  "transport": "real MCP stdio to Google Safe Browsing v5",
+  "target_pages_opened": false,
+  "gemini_calls": 0,
+  "cases": [
+    {
+      "address": "http://testsafebrowsing.appspot.com/apiv4/ANY_PLATFORM/SOCIAL_ENGINEERING/URL/",
+      "expected": "amenaza_reportada",
+      "result": {
+        "estado": "amenaza_reportada",
+        "version": "2026-12-12.2",
+        "proveedor": "Google Safe Browsing",
+        "direccion_sha256": "cb8a99a21356f45c32b81a6dd0f9c76b94e6ad5f79c3c3f060a68e0fa7143c29",
+        "tipos": [
+          "SOCIAL_ENGINEERING"
+        ],
+        "consultado_en": "2026-12-12T19:02:53+00:00",
+        "cache_segundos": 300.0,
+        "motivo": null
+      },
+      "matches_expectation": true
+    },
+    {
+      "address": "https://example.com/",
+      "expected": "sin_reportes",
+      "result": {
+        "estado": "sin_reportes",
+        "version": "2026-12-12.2",
+        "proveedor": "Google Safe Browsing",
+        "direccion_sha256": "0f115db062b7c0dd030b16878c99dea5c354b49dc37b38eb8846179c7783e9d7",
+        "tipos": [],
+        "consultado_en": "2026-12-12T19:02:57+00:00",
+        "cache_segundos": 300.0,
+        "motivo": null
+      },
+      "matches_expectation": true
+    }
+  ]
+}

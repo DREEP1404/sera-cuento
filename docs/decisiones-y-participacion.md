@@ -620,10 +620,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - El asistente concreta Google Safe Browsing v5 para el proyecto no comercial; Eric informa que no tiene habilitada la API y pide instrucciones mientras se prepara la integración. Clave nueva SAFE_BROWSING_API_KEY, fuera del repositorio. No se atribuye configuración, aceptación de términos o respuesta real del proveedor aún no comprobada. Consulta envía dirección completa a Google, con aviso previo y actualización de Privacidad; no captura ni mensaje completo.
 - Resultado: amenaza_reportada, sin_reportes o no_disponible. Sin reportes no es seguridad; errores no se presentan como ausencia de amenazas. No se cambia nivel del analizador. Comparación/cuatro entidades retiradas del código y pantalla; su historial se conserva en commits y registros. Continúa PR #33 abierto, con título/cuerpo actualizados, sin merge automático. Autor material: Codex principal; revisión humana del registro pendiente.
 
+## H-091 — Configuración reportada y prueba real de Safe Browsing
+
+- registrado_en: 2026-12-12T14:05:58-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: acción reportada. Evidencia literal «lIsto ya esta.» tras instrucciones de creación/restricción y variable SAFE_BROWSING_API_KEY. Se interpreta como configuración lista para comprobar; no se registra valor o captura de la clave.
+- Comprobación del asistente: credencial detectada como booleano y consultas reales HTTP200 a Safe Browsing mediante MCP. Dirección pública oficial de ensayo de phishing: amenaza_reportada/SOCIAL_ENGINEERING; example.com: sin_reportes. No se abren esos destinos ni se llama Gemini. Se comprueba además POST local real con CSRF, sin simulaciones de proveedor. No acredita eficacia exhaustiva, seguridad de example.com o configuración de cuota/facturación.
+- Primer intento real falló de forma cerrada: el adaptador esperaba JSON y el proveedor devolvió protobuf. Se corrige lectura binaria acotada y se añaden fixtures de regresión, sin dependencias. Se conserva fallo inicial en evidencia, no se atribuye a la configuración de Eric. PR #33 continúa abierto, con commit/push/revisión; sin merge, compras o publicación. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-091 (siguiente correlativo)
+ID: H-092 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
