@@ -595,10 +595,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Ajuste en el mismo PR #32: transición por altura220ms al abrir/180ms al cerrar, sin escalar ni desvanecer texto, manteniendo exclusividad. Movimiento reducido y teclado conservan cambio inmediato; navegadores sin soporte usan el desplegable funcional sin transición. No se cambia análisis ni planificación de enlaces.
 - Autor material: Codex principal. Revisión visual independiente por /root/motion_review_result solicitada por el procedimiento local de revisión de movimiento; no aprobación humana atribuida. Revisión humana del registro pendiente.
 
+## H-087 — Texto de indeterminado y cuadro con color del nivel
+
+- registrado_en: 2026-12-12T12:11:17-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): arreglar disposición del texto indeterminado y revisar que el cuadro de cada riesgo tenga el color de su nivel. Aporta captura de fallo de visión con encabezados repetidos. Después pide continuar. Motivo expresado: disposición incorrecta del texto.
+- Se usa un único encabezado de estado para indeterminado, se elimina la repetición «Qué impide completar la evaluación» y la causa pasa a peso normal. El cuadro entero se tiñe por nivel: alto rojo, medio ámbar, bajo verde e indeterminado gris; siempre con etiqueta textual. Fallo técnico y falta de información se mantienen distintos, sin reinterpretar los niveles ni cambiar motor/API.
+- Mismo PR #32 abierto. Autor material: Codex principal, sin delegación. El primer intento de aplicar el cambio no se ejecutó por fallo de revisión automática al agotarse uso; tras «continua» se reintentó mediante el mismo control, que permitió ejecutarlo, sin eludirlo. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-087 (siguiente correlativo)
+ID: H-088 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

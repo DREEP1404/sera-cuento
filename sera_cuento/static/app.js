@@ -113,6 +113,7 @@
     document.querySelectorAll('.processing-details').forEach(detail => { detail.open = false; });
     document.getElementById('risk-label').textContent = '';
     document.getElementById('risk-banner').removeAttribute('data-risk');
+    document.querySelector('.result-overview').removeAttribute('data-risk');
     document.getElementById('findings').replaceChildren();
     document.getElementById('recommendations').replaceChildren();
     document.getElementById('result-image-preview').hidden = true;
@@ -276,13 +277,13 @@
   function renderResult(data) {
     const banner = document.getElementById('risk-banner');
     banner.dataset.risk = data.nivel_riesgo;
-    document.getElementById('risk-caption').textContent = data.estado_analisis === 'evaluado' ? 'Nivel de riesgo' : 'Evaluación no concluyente';
+    document.querySelector('.result-overview').dataset.risk = data.nivel_riesgo;
+    document.getElementById('risk-caption').textContent = data.estado_analisis === 'evaluado' ? 'Nivel de riesgo' : stateLabels[data.estado_analisis];
     document.getElementById('risk-label').textContent = riskLabels[data.nivel_riesgo];
-    const state = document.getElementById('result-state');
-    state.textContent = stateLabels[data.estado_analisis];
-    state.hidden = data.estado_analisis === 'evaluado';
-    document.getElementById('result-reason-title').textContent = data.estado_analisis === 'evaluado'
-      ? `¿Por qué aparece riesgo ${riskLabels[data.nivel_riesgo].toLowerCase()}?` : 'Qué impide completar la evaluación';
+    const reasonTitle = document.getElementById('result-reason-title');
+    reasonTitle.hidden = data.estado_analisis !== 'evaluado';
+    reasonTitle.textContent = data.estado_analisis === 'evaluado'
+      ? `¿Por qué aparece riesgo ${riskLabels[data.nivel_riesgo].toLowerCase()}?` : '';
     for (const [id, value] of [['result-cause', data.causa], ['result-explanation', data.explicacion]]) {
       const paragraph = document.getElementById(id);
       paragraph.textContent = typeof value === 'string' ? value : '';
