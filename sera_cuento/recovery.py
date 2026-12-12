@@ -55,7 +55,7 @@ def _decode_response(response):
     return json.loads(''.join(chunks))
 
 
-async def _request_orientation(situaciones):
+async def _request_orientation(situaciones, errors):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
 
@@ -63,22 +63,24 @@ async def _request_orientation(situaciones):
         command=sys.executable, args=['-m', 'sera_cuento.mcp_server'],
         env=child_environment(), cwd=str(Path(__file__).resolve().parent.parent),
     )
-    with open(os.devnull, 'w', encoding='utf-8') as errors:
-        async with asyncio.timeout(20):
-            async with stdio_client(params, errlog=errors) as (read, write):
-                async with ClientSession(read, write, read_timeout_seconds=timedelta(seconds=10)) as session:
-                    await session.initialize()
-                    response = await session.call_tool('obtener_orientacion_posterior', {
-                        'situaciones': situaciones, 'version': RECOVERY_VERSION,
-                    })
-                    return _decode_response(response)
+    async with (
+        asyncio.timeout(20),
+        stdio_client(params, errlog=errors) as (read, write),
+        ClientSession(read, write, read_timeout_seconds=timedelta(seconds=10)) as session,
+    ):
+        await session.initialize()
+        response = await session.call_tool('obtener_orientacion_posterior', {
+            'situaciones': situaciones, 'version': RECOVERY_VERSION,
+        })
+        return _decode_response(response)
 
 
 def load_orientation(situaciones):
     # Invalid selections are rejected before starting a subprocess.
     normalized = build_orientation(situaciones, version=RECOVERY_VERSION)['situaciones']
     try:
-        payload = asyncio.run(_request_orientation(normalized))
+        with open(os.devnull, 'w', encoding='utf-8') as errors:
+            payload = asyncio.run(_request_orientation(normalized, errors))
         return validate_orientation(payload, normalized)
     except Exception:
         # Never expose transport output or substitute a local success on failure.

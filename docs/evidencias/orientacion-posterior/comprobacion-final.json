@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "version": "2026-12-12.1",
+  "steps": [
+    "detener_contacto",
+    "revisar_enlace_abierto",
+    "conservar_evidencia"
+  ],
+  "loading": "Preparando tus próximos pasos…",
+  "focused": "recovery-result-title",
+  "keyboard": "Space selects; Enter submits",
+  "errors": []
+}

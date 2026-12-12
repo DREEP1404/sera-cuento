@@ -14,7 +14,7 @@ Revisión:12 de diciembre de 2026. Alcance H-080/H-081. Recomendaciones informat
 
 ## Reglas propuestas por el proyecto
 
-Seis categorías, posibilidad de selección múltiple, orden numérico editorial y deduplicación de acciones. Instalación sustituye la acción de descarga cuando coinciden. Las fuentes respaldan acciones generales; no validan ese orden, estas63 combinaciones ni la eficacia de la pantalla. No se calcula riesgo, porcentaje ni probabilidad de fraude en esta función.
+Seis categorías, posibilidad de selección múltiple, orden numérico editorial y deduplicación de acciones. Instalación sustituye la acción de descarga cuando coinciden. Las fuentes respaldan acciones generales; no validan ese orden, estas 63 combinaciones ni la eficacia de la pantalla. No se calcula riesgo, porcentaje ni probabilidad de fraude en esta función.
 
 ## Decisiones y evaluación pendientes
 

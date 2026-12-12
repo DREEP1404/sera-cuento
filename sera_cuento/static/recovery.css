@@ -21,8 +21,8 @@
 .recovery-aside a,.recovery-sources a{color:var(--secondary);text-decoration:underline;text-underline-offset:3px}
 .recovery-error{border:1px solid #b74949;background:#fff4f3;color:#862626;border-radius:8px;padding:14px;line-height:1.7;margin:0 0 20px}
 .recovery-loading{padding-block:28px;min-block-size:230px}
-.recovery-loading p:first-child{font-size:var(--section-title-size);font-weight:700}
-.recovery-loading p{line-height:1.8;color:var(--muted)}
+.recovery-loading output{display:block;font-size:var(--section-title-size);font-weight:700;margin-block:1em}
+.recovery-loading :is(output,p){line-height:1.8;color:var(--muted)}
 .recovery-result-header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .recovery-selected{color:var(--muted);line-height:1.8;margin-block:18px 8px}
 .recovery-steps{padding-inline-start:24px;margin:0}

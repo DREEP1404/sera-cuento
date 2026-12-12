@@ -11,6 +11,8 @@ from .ocr import InvalidImage, OCRUnavailable, extract_text, ocr_available
 from .recovery import load_orientation, validate_orientation
 from .recovery_catalogue import build_orientation
 
+RECOVERY_API_PATH = '/api/orientacion-posterior'
+
 WARNING = 'Resultado orientativo: no confirma una estafa ni garantiza que el mensaje sea seguro.'
 
 
@@ -31,7 +33,7 @@ def create_app(config=None, engine=None):
     recovery_loader = app.config.get('RECOVERY_LOADER', load_orientation)
 
     def request_error(cause, status):
-        if request.path == '/api/orientacion-posterior':
+        if request.path == RECOVERY_API_PATH:
             return jsonify(estado='entrada_invalida', mensaje=cause), status
         return result_error(cause, status, 'entrada_invalida')
 
@@ -41,13 +43,13 @@ def create_app(config=None, engine=None):
         host = request.host.split(':', 1)[0].lower()
         if host not in {'127.0.0.1', 'localhost'}:
             return request_error('Esta aplicación solo admite acceso local.', 403)
-        if request.path == '/api/orientacion-posterior':
+        if request.path == RECOVERY_API_PATH:
             request.max_content_length = 4096
         if request.method == 'POST':
             origin = request.headers.get('Origin')
             if origin and origin != request.host_url.rstrip('/'):
                 return request_error('Origen de la solicitud no permitido.', 403)
-            if request.path == '/api/orientacion-posterior' and request.content_length and request.content_length > 4096:
+            if request.path == RECOVERY_API_PATH and request.content_length and request.content_length > 4096:
                 return request_error('La selección supera el tamaño permitido.', 413)
             token = request.form.get('csrf_token', '')
             expected = session.get('csrf_token', '')
@@ -101,7 +103,7 @@ def create_app(config=None, engine=None):
         return render_template('recovery.html', title='Ya respondí, ¿qué hago?',
                                active_page='recovery', csrf_token=session['csrf_token'])
 
-    @app.post('/api/orientacion-posterior')
+    @app.post(RECOVERY_API_PATH)
     def orientation():
         if request.files or set(request.form) != {'csrf_token', 'situaciones'}:
             return request_error('Selecciona únicamente las situaciones que ocurrieron, sin adjuntar datos ni archivos.', 422)
@@ -166,7 +168,7 @@ def create_app(config=None, engine=None):
 
     @app.errorhandler(RequestEntityTooLarge)
     def too_large(error):
-        if request.path == '/api/orientacion-posterior':
+        if request.path == RECOVERY_API_PATH:
             return request_error('La selección supera el tamaño permitido (4 KiB).', 413)
         return request_error('La solicitud supera el tamaño permitido (captura de hasta 5 MiB).', 413)
 

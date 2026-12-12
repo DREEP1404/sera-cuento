@@ -59,8 +59,8 @@ El recorte no añade rutas ni campos: el navegador prepara un File PNG y lo util
 
 - GET /ya-respondi: formulario de situaciones; inicializa CSRF.
 - POST /api/orientacion-posterior: FormData con csrf_token único y situaciones repetido entre 1 y 6 veces, sin duplicados. IDs: abri_enlace, comparti_acceso, comparti_datos, envie_dinero, descargue_archivo, instale_aplicacion. Rechaza campos extra, texto libre y archivos; límite total4 KiB, incluso recepción sin Content-Length.
-- HTTP200: estado=orientacion, version=2026-12-12.1, situaciones canónicas, pasos[{id,prioridad,titulo,descripcion,fuentes}], fuentes[{id,titulo,url,revisado_en}], advertencia. Las prioridades ordenan pasos; no son puntuaciones de riesgo.
-- HTTP422: selección inválida; 403: Host/Origin/CSRF; 413: tamaño. Devuelven {estado:entrada_invalida,mensaje}.
-- HTTP429: otra orientación en curso; 503: MCP falló, agotó tiempo o devolvió datos distintos de lo esperado. Devuelven {estado:no_disponible,mensaje}; no hay plan de respaldo presentado como éxito. El frontend conserva las selecciones para corregir/reintentar.
+- HTTP 200: estado=orientacion, version=2026-12-12.1, situaciones canónicas, pasos[{id,prioridad,titulo,descripcion,fuentes}], fuentes[{id,titulo,url,revisado_en}], advertencia. Las prioridades ordenan pasos; no son puntuaciones de riesgo.
+- HTTP 422: selección inválida; 403: Host/Origin/CSRF; 413: tamaño. Devuelven {estado:entrada_invalida,mensaje}.
+- HTTP 429: otra orientación en curso; 503: MCP falló, agotó tiempo o devolvió datos distintos de lo esperado. Devuelven {estado:no_disponible,mensaje}; no hay plan de respaldo presentado como éxito. El frontend conserva las selecciones para corregir/reintentar.
 
 Segunda herramienta del mismo servidor stdio: obtener_orientacion_posterior(situaciones:list[str], version:str="2026-12-12.1")->dict, con la misma estructura de éxito. Lista inválida/versión desconocida produce error MCP. obtener_criterios conserva su contrato y versión 2026-12-04.1. La nueva API no modifica /api/analizar. Se mantienen no-store, CSP y demás cabeceras comunes.

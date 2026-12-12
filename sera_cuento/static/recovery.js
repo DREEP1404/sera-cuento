@@ -74,7 +74,7 @@
   }
 
   function validateResponse(data, selected) {
-    if (!data || data.estado !== 'orientacion' || data.version !== '2026-12-12.1' || !isText(data.advertencia, 1600)) throw new Error('Invalid response');
+    if (data?.estado !== 'orientacion' || data.version !== '2026-12-12.1' || !isText(data.advertencia, 1600)) throw new Error('Invalid response');
     if (!Array.isArray(data.situaciones) || data.situaciones.length !== selected.length || new Set(data.situaciones).size !== selected.length || data.situaciones.some(id => !selected.includes(id))) throw new Error('Invalid selection');
     const sources = validateSources(data.fuentes);
     validateSteps(data.pasos, sources);
@@ -107,7 +107,8 @@
       link.href = officialUrl(source.url);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      item.append(link, element('small', `Revisado el ${dateFormat.format(new Date(`${source.revisado_en}T00:00:00Z`))}. Abre una fuente externa.`));
+      const reviewDate = dateFormat.format(new Date(`${source.revisado_en}T00:00:00Z`));
+      item.append(link, element('small', `Revisado el ${reviewDate}. Abre una fuente externa.`));
       sourceList.append(item);
     }
     document.querySelector('.recovery-sources').open = false;

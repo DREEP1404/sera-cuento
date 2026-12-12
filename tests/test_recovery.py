@@ -5,7 +5,7 @@ import json
 import os
 import unittest
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
+from unittest.mock import ANY, AsyncMock, patch
 from urllib.parse import urlsplit
 
 from sera_cuento.recovery import (
@@ -37,7 +37,7 @@ class RecoveryCatalogueTests(unittest.TestCase):
                         self.assertTrue(step['titulo'].strip())
                         self.assertTrue(step['descripcion'].strip())
                         self.assertTrue(step['fuentes'])
-                        self.assertTrue(set(step['fuentes']) <= set(sources))
+                        self.assertLessEqual(set(step['fuentes']), set(sources))
                     for source in sources.values():
                         parsed = urlsplit(source['url'])
                         self.assertEqual(parsed.scheme, 'https')
@@ -127,7 +127,7 @@ class RecoveryTransportTests(unittest.TestCase):
         with patch('sera_cuento.recovery._request_orientation', new=AsyncMock(return_value=plan)) as request:
             actual = load_orientation(['comparti_acceso', 'abri_enlace'])
         self.assertIs(actual, plan)
-        request.assert_awaited_once_with(['abri_enlace', 'comparti_acceso'])
+        request.assert_awaited_once_with(['abri_enlace', 'comparti_acceso'], ANY)
 
     def test_timeout_transport_error_or_altered_plan_has_no_local_fallback(self):
         for error in [TimeoutError(), RuntimeError('private transport detail')]:
