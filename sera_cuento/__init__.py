@@ -162,10 +162,10 @@ def create_app(config=None, engine=None):
         except InvalidImage:
             return result_error('La captura debe ser PNG o JPEG válida de hasta 12 millones de píxeles.', 422, 'entrada_invalida', origin)
         except OCRUnavailable:
-            return result_error('No pudimos leer el texto de la captura. Puedes pegar el mensaje o enviar una imagen más clara.', 503, origin=origin)
+            return result_error('No pudimos analizar la captura. Inténtalo de nuevo o pega el texto del mensaje.', 503, origin=origin)
         except TechnicalError as error:
             timeout = 'timeout' in str(error.code)
-            return result_error('No pudimos completar el análisis: tiempo de espera agotado.' if timeout else
+            return result_error('El análisis tardó demasiado. Inténtalo de nuevo.' if timeout else
                                 'No pudimos completar el análisis. Inténtalo de nuevo.',
                                 504 if timeout else 503, origin=origin)
         except Exception:

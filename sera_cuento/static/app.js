@@ -382,7 +382,9 @@
       const data = await response.json().catch(() => null);
       if (response.ok && validResult(data)) nextResult = data;
       else if (!response.ok && validResult(data) && data.estado_analisis === 'fallo_tecnico') nextResult = data;
-      else nextError = data && typeof data.causa === 'string' ? data.causa : data && typeof data.error === 'string' ? data.error : 'No pudimos mostrar el resultado. Inténtalo de nuevo.';
+      else if (data && typeof data.causa === 'string') nextError = data.causa;
+      else if (data && typeof data.error === 'string') nextError = data.error;
+      else nextError = 'No pudimos mostrar el resultado. Inténtalo de nuevo.';
     } catch (error) {
       nextResult = { estado_analisis: 'fallo_tecnico', nivel_riesgo: 'indeterminado', causa: error.name === 'AbortError' ? 'El análisis tardó demasiado. Inténtalo de nuevo.' : 'No pudimos conectar con el servicio. Inténtalo de nuevo en unos momentos.', hallazgos: [], recomendaciones: ['Comprueba tu conexión y vuelve a analizar el mensaje.'], advertencia: 'No se obtuvo una evaluación del mensaje. No interpretes este fallo como riesgo bajo.', origen: useImage ? 'imagen' : 'texto' };
     } finally {
