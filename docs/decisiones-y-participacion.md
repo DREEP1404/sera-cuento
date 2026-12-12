@@ -583,10 +583,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - registrado_en: 2026-12-12T04:31:53-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Corrección de diseño (paráfrasis): dejar todo el resultado del análisis en un solo cuadro y quitar las rayas. Motivo: prefiere esa presentación; no expresa otro motivo.
 - Sustituye la separación en cuatro tarjetas de H-083: un contenedor exterior, sin bordes de secciones ni separadores horizontales. Se conservan columnas adaptables, espacios, citas/explicaciones visibles y límites/fuentes desplegables. Ajuste en el mismo PR #32 abierto; sin modificar clasificador ni implementar enlaces. Autor material: Codex principal, sin delegación. Revisión humana del registro pendiente.
 
+## H-085 — Agrupar información y desplegar una señal cada vez
+
+- registrado_en: 2026-12-12T04:39:27-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitudes consecutivas (paráfrasis): añadir cuadros a cierta información porque parece flotar en el lienzo y hacer desplegables que cierren el anterior al abrir otro. Motivo expresado: agrupación visual más clara.
+- Refinamiento de H-084/H-083: se mantiene contenedor principal sin rayas divisorias; nivel/explicación y recomendaciones tienen cuadros suaves. Cada señal pasa a details con el mismo name: solo una abierta a la vez, primera abierta al mostrar un resultado y posibilidad de cerrar todas. Su cita/explicación/recomendación están dentro; límites/fuentes conservan su propio desplegable. Sustituye la condición anterior de todas las citas siempre visibles; las acciones y el nivel siguen visibles.
+- Implementación en el PR #32 abierto, sin modificar análisis o enlaces. Autor material: Codex principal, sin delegación. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-085 (siguiente correlativo)
+ID: H-086 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

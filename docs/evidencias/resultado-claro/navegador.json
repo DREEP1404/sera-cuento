@@ -5,22 +5,22 @@
       "blocks": [
         {
           "left": 206.046875,
-          "top": 217.98226928710938,
+          "top": 216.6072998046875,
           "width": 490.453125
         },
         {
           "left": 728.5,
-          "top": 217.98226928710938,
+          "top": 216.6072998046875,
           "width": 490.453125
         },
         {
           "left": 206.046875,
-          "top": 458.5603942871094,
+          "top": 499.1854248046875,
           "width": 1012.90625
         },
         {
           "left": 206.046875,
-          "top": 1077.8416748046875,
+          "top": 936.4510498046875,
           "width": 1012.90625
         }
       ],
@@ -42,12 +42,12 @@
         },
         {
           "left": 76.78125,
-          "top": 456.578125,
+          "top": 527.375,
           "width": 855.421875
         },
         {
           "left": 76.78125,
-          "top": 1075.859375,
+          "top": 964.640625,
           "width": 855.421875
         }
       ],
@@ -69,12 +69,12 @@
         },
         {
           "left": 64.546875,
-          "top": 485.375,
+          "top": 584.671875,
           "width": 623.90625
         },
         {
           "left": 64.546875,
-          "top": 1104.65625,
+          "top": 1021.9375,
           "width": 623.90625
         }
       ],
@@ -91,17 +91,17 @@
         },
         {
           "left": 41,
-          "top": 578.625,
+          "top": 620.625,
           "width": 643
         },
         {
           "left": 41,
-          "top": 712.71875,
+          "top": 796.71875,
           "width": 643
         },
         {
           "left": 41,
-          "top": 1320,
+          "top": 1221.984375,
           "width": 643
         }
       ],
@@ -118,17 +118,17 @@
         },
         {
           "left": 41,
-          "top": 659.421875,
+          "top": 758.71875,
           "width": 293
         },
         {
           "left": 41,
-          "top": 851.109375,
+          "top": 992.40625,
           "width": 293
         },
         {
           "left": 41,
-          "top": 1713.96875,
+          "top": 1616.03125,
           "width": 293
         }
       ],
@@ -145,17 +145,17 @@
         },
         {
           "left": 41,
-          "top": 747.765625,
+          "top": 818.5625,
           "width": 223
         },
         {
           "left": 41,
-          "top": 996.75,
+          "top": 1167.140625,
           "width": 223
         },
         {
           "left": 41,
-          "top": 1946,
+          "top": 1877.15625,
           "width": 223
         }
       ],
@@ -175,6 +175,13 @@
   "fixture": "Synthetic responses intercepted in browser; no Gemini calls or personal captures",
   "errors": [],
   "failures": [],
-  "registrado_en": "2026-12-12T04:33:05-05:00",
-  "layout": "H-084: un único cuadro exterior sin divisores internos"
+  "registrado_en": "2026-12-12T04:41:28-05:00",
+  "layout": "H-085: cuadros suaves y señales desplegables exclusivas",
+  "accordionChecks": [
+    "first open",
+    "opening second closes first",
+    "can close all",
+    "Enter opens signal",
+    "nested limits independent"
+  ]
 }

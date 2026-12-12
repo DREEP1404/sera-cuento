@@ -228,12 +228,25 @@
     return node;
   }
 
+  if (!('name' in document.createElement('details'))) {
+    document.getElementById('findings').addEventListener('toggle', event => {
+      const opened = event.target;
+      if (!opened.matches('details.finding') || !opened.open) return;
+      for (const other of document.querySelectorAll('#findings > details.finding')) {
+        if (other !== opened) other.open = false;
+      }
+    }, true);
+  }
+
   function renderFinding(finding) {
-    const article = document.createElement('article');
+    const article = document.createElement('details');
     article.className = 'finding';
-    article.append(resultText('h4', findingLabels[finding.indicador] || 'Señal que conviene revisar'));
-    article.append(resultText('blockquote', finding.evidencia), resultText('p', finding.explicacion, 'finding-explanation'));
-    article.append(resultText('p', `Qué hacer: ${finding.recomendacion}`, 'finding-recommendation'));
+    article.name = 'analysis-signals';
+    article.append(resultText('summary', findingLabels[finding.indicador] || 'Señal que conviene revisar'));
+    const body = document.createElement('div');
+    body.className = 'finding-body';
+    body.append(resultText('blockquote', finding.evidencia), resultText('p', finding.explicacion, 'finding-explanation'));
+    body.append(resultText('p', `Qué hacer: ${finding.recomendacion}`, 'finding-recommendation'));
     const details = document.createElement('details');
     details.className = 'finding-context';
     details.append(resultText('summary', 'Límites y fuentes'), resultText('p', finding.limitaciones));
@@ -255,7 +268,8 @@
     } else {
       details.append(resultText('p', 'No se adjuntaron referencias para esta señal.'));
     }
-    article.append(details);
+    body.append(details);
+    article.append(body);
     return article;
   }
 
@@ -285,6 +299,7 @@
     const findings = document.getElementById('findings');
     findings.replaceChildren();
     for (const finding of data.hallazgos) findings.append(renderFinding(finding));
+    findings.querySelector('.finding')?.setAttribute('open', '');
     if (data.hallazgos.length === 0) {
       const note = document.createElement('p');
       note.className = 'no-findings';

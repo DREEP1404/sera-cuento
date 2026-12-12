@@ -45,4 +45,4 @@ La dirección antigua `/como-funciona` redirige al inicio. La plantilla y estilo
 
 ### Lectura del resultado (H-083)
 
-«Resultado del análisis» muestra primero el nivel y su explicación, junto a los pasos recomendados. Las señales incluyen sus citas y explicaciones visibles. Abre «Límites y fuentes» de una señal para conocer sus precauciones y referencias; estas fundamentan el criterio, no verifican el mensaje particular. «Mensaje revisado y límites» conserva la entrada y la captura ampliable. Editar y analizar otro mensaje mantienen su comportamiento. No se ha habilitado revisión de enlaces.
+«Resultado del análisis» muestra primero el nivel y su explicación, junto a los pasos recomendados. Las señales son desplegables: al abrir una se cierra la anterior. La primera aparece abierta; dentro se muestran la cita, explicación y recomendación. Abre «Límites y fuentes» de una señal para conocer sus precauciones y referencias; estas fundamentan el criterio, no verifican el mensaje particular. «Mensaje revisado y límites» conserva la entrada y la captura ampliable. Editar y analizar otro mensaje mantienen su comportamiento. No se ha habilitado revisión de enlaces.

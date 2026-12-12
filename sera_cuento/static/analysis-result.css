@@ -8,6 +8,8 @@
 .result-panel .result-toolbar h2{font-size:clamp(23px,3vw,28px);line-height:1.35;margin:0}
 .result-panel .result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
 .result-panel .result-block{min-inline-size:0;border:0;border-radius:0;padding:0;background:transparent;margin:0}
+.result-panel .result-overview,.result-panel .recommendations-section{padding:20px;border:1px solid var(--line);border-radius:12px;background:#f7fafc}
+.result-panel .recommendations-section{background:#edf6fa}
 .result-panel .result-wide{grid-column:1 / -1}
 .result-panel .subheading{font-size:19px;line-height:1.5;margin:0 0 16px;font-weight:700}
 .result-panel .risk-banner{padding:0;border:0;border-radius:0;background:transparent;color:var(--primary);margin:0 0 24px}
@@ -21,11 +23,10 @@
 .result-panel .recommendations{margin:0;padding-inline-start:22px}
 .result-panel .recommendations li{font-size:16px;line-height:1.8;margin:0 0 12px}
 .result-panel .recommendations li:last-child{margin-block-end:0}
-.result-panel #findings{display:flex;flex-direction:column}
-.result-panel .finding{border:0;border-radius:0;padding:24px 0;margin:0;overflow:visible;font-size:16px}
-.result-panel .finding:first-child{padding-block-start:4px}
-.result-panel .finding:last-child{padding-block-end:0}
-.result-panel .finding h4{font-size:18px;line-height:1.5;margin:0 0 12px}
+.result-panel #findings{display:flex;flex-direction:column;gap:14px}
+.result-panel .finding{border:1px solid var(--line);border-radius:12px;padding:0;margin:0;overflow:visible;font-size:16px;background:#f7fafc}
+.result-panel .finding>summary{padding:16px 18px;font-size:17px;line-height:1.6;min-block-size:52px;font-weight:700;cursor:pointer;background:transparent;border:0;margin:0;color:var(--primary)}
+.result-panel .finding-body{padding:0 18px 18px}
 .result-panel .finding blockquote{font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px;padding:16px;background:var(--soft);border:0;border-radius:8px;color:var(--primary)}
 .result-panel .finding p{font-size:16px;line-height:1.8;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .result-panel .finding-recommendation{font-weight:500}

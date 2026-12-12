@@ -11,3 +11,5 @@
 La explicación del nivel y los hallazgos siguen siendo los devueltos por el backend. No se modifica la decisión ni se inventa un criterio para justificarla. No se prueban Safari/Firefox ni eficacia con usuarios. Los avisos del detector por Jinja/imágenes ocultas se distinguen de recursos rotos visibles; no se silencian.
 
 H-084 / AI-053: se repitió el recorrido sobre un único cuadro sin líneas internas. Capturas y JSON actualizados; versiones anteriores conservadas por Git. Seis anchos sin overflow ni errores, citas visibles, desplegables/teclado/visor y ocho respuestas interceptadas sin Gemini. Solo CSS y documentación cambiaron en este refinamiento.
+
+H-085 / AI-054: la presentación vigente agrupa nivel/acciones en cuadros suaves y las señales en desplegables exclusivos. Navegador: primera abierta, abrir otra cierra anterior, cerrar todas, Enter y fuentes anidadas. Se repitieron seis anchos y ocho escenarios sin overflow/errores. fallback-acordeon.json comprueba mediante simulación de propiedad ausente el comportamiento alternativo; no acredita Safari antiguo real. Capturas/JSON vigentes actualizados; no se consultó Gemini.

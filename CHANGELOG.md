@@ -4,6 +4,7 @@
 
 - Mensaje de carga breve sin rótulo en mayúsculas ni advertencia repetida.
 - Resultado dividido en nivel/explicación, acciones, señales y entrada/límites; citas y explicaciones visibles, límites/fuentes desplegables.
+- Ajuste H-085: cuadros suaves para nivel/acciones y señales desplegables exclusivas; se conserva un cuadro principal sin rayas divisorias.
 - Ajuste H-084: un único cuadro exterior sin divisores internos; presentación adaptable y referencias conocidas del catálogo; sin modificar clasificador, APIs ni dependencias. Revisión de enlaces continúa en planificación.
 
 
