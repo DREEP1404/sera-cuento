@@ -638,10 +638,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se implementa presentación, no procesamiento: texto original enviado se toma del FormData local para mostrarlo de forma literal (no se afirma que sea la versión enmascarada del modelo), imagen activa conserva vista/visor. Estado del desplegable cerrado en cada render/nuevo análisis. Nota de riesgo bajo solo para estado evaluado y nivel bajo; no se renderiza la advertencia API genérica en esa sección. API/clasificador/privacidad antes del envío permanecen iguales.
 - Mismo PR #33 abierto, commit/push/revisión, sin merge o funciones ajenas. Actor material Codex principal. Motivo de Eric: aceptación de simplificación previa; revisión humana del registro pendiente.
 
+## H-094 — Revisión global de textos en PR separado
+
+- registrado_en: 2026-12-12T15:39:25-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: solicitud. Paráfrasis: revisar globalmente textos de resultado y resto del sistema para quitar repeticiones, mensajes técnicos innecesarios y texto de versiones de prueba; sin cambiar funcionalidad y en otro PR.
+- Se crea rama fix/textos-claros-aplicacion sobre H-093/PR #33 aún abierto. PR nuevo usa esa rama anterior como base para mostrar solo esta limpieza; depende de integrar primero #33. No se integra nada automáticamente. Revisión de inicio, carga/resultados, enlaces, errores, recorte, seis tarjetas, privacidad y footer. Plantilla info.html sin referencias/ruta retirada del árbol activo, conservada en Git como historia.
+- Se simplifican textos e información repetida; advertencias de transferencia/datos, límites relevantes, origen real de capturas, precisión/atribución Google y distinción de fallo/evidencia/ausencia de reportes siguen presentes. Prosa final de señales se presenta en lenguaje común después de validación; catálogo, prompts, evidencia, nivel, estados, recomendaciones, campos/API, controles y cuotas no cambian. No se modifica investigación/documentación histórica para ocultar etapas anteriores. No nuevas funcionalidades, dependencias, compras o publicación.
+- Autor/revisor Codex principal, sin delegación o aprobación humana atribuida. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-094 (siguiente correlativo)
+ID: H-095 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

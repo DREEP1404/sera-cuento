@@ -21,7 +21,7 @@ ERROR_CODES = {'sin_configurar', 'acceso_denegado', 'cuota_agotada', 'timeout', 
 def validate_address(address):
     parsed, _, _, _, explicit = _parse_address(address)
     if not explicit:
-        raise LinkInputError('Pega la dirección completa con http:// o https://; no añadiremos un protocolo que no aparece en el original.')
+        raise LinkInputError('Pega el enlace completo, incluido http:// o https://.')
     if '@' in parsed.netloc:
         raise LinkInputError('No envíes enlaces que incluyan usuario o contraseña antes de @. Consigue una dirección pública sin credenciales.')
     return address

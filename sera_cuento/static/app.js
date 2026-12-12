@@ -37,7 +37,7 @@
     if (inFlight) return;
     cropper.open(getCaptureFile()).catch(() => {
       cropper.close();
-      showError('No pudimos abrir el editor de recorte. Tu captura no ha cambiado. Puedes intentarlo de nuevo.');
+      showError('No pudimos abrir el recorte. Inténtalo de nuevo; tu captura sigue igual.');
     });
   });
   restoreButton.addEventListener('click', () => {
@@ -255,10 +255,10 @@
     body.append(resultText('p', `Qué hacer: ${finding.recomendacion}`, 'finding-recommendation'));
     const details = document.createElement('details');
     details.className = 'finding-context';
-    details.append(resultText('summary', 'Límites y fuentes'), resultText('p', finding.limitaciones));
+    details.append(resultText('summary', 'Qué tener en cuenta y fuentes'), resultText('p', finding.limitaciones));
     const references = Array.isArray(finding.fuentes) ? [...new Set(finding.fuentes)].filter(id => Object.hasOwn(findingSources, id)) : [];
     if (references.length) {
-      details.append(resultText('p', 'Estas fuentes fundamentan el criterio; no verifican este mensaje.'));
+      details.append(resultText('p', 'Fuentes sobre esta señal:'));
       const sources = document.createElement('ul');
       for (const id of references) {
         const item = document.createElement('li');
@@ -272,7 +272,7 @@
       }
       details.append(sources);
     } else {
-      details.append(resultText('p', 'No se adjuntaron referencias para esta señal.'));
+      details.append(resultText('p', 'Esta señal no incluye fuentes adicionales.'));
     }
     body.append(details);
     article.append(body);
@@ -310,8 +310,8 @@
       const note = document.createElement('p');
       note.className = 'no-findings';
       note.textContent = data.estado_analisis === 'evaluado'
-        ? 'No se identificaron señales preocupantes en el contenido evaluado. Esto no verifica su legitimidad.'
-        : 'No hay hallazgos de contenido validados para mostrar.';
+        ? 'No encontramos señales que destacar en este mensaje.'
+        : 'No hay señales para mostrar porque no se completó la evaluación.';
       findings.append(note);
     }
     const recommendations = document.getElementById('recommendations');
@@ -382,9 +382,9 @@
       const data = await response.json().catch(() => null);
       if (response.ok && validResult(data)) nextResult = data;
       else if (!response.ok && validResult(data) && data.estado_analisis === 'fallo_tecnico') nextResult = data;
-      else nextError = data && typeof data.causa === 'string' ? data.causa : data && typeof data.error === 'string' ? data.error : 'No se pudo obtener una respuesta válida. Puedes reintentar.';
+      else nextError = data && typeof data.causa === 'string' ? data.causa : data && typeof data.error === 'string' ? data.error : 'No pudimos mostrar el resultado. Inténtalo de nuevo.';
     } catch (error) {
-      nextResult = { estado_analisis: 'fallo_tecnico', nivel_riesgo: 'indeterminado', causa: error.name === 'AbortError' ? 'La solicitud superó el tiempo de espera. No se pudo completar el análisis. Puedes reintentar.' : 'No se pudo conectar con la aplicación. Comprueba que siga ejecutándose e intenta de nuevo.', hallazgos: [], recomendaciones: ['Puedes reintentar cuando la aplicación y la conexión estén disponibles.'], advertencia: 'No se obtuvo una evaluación del mensaje. No interpretes este fallo como riesgo bajo.', origen: useImage ? 'imagen' : 'texto' };
+      nextResult = { estado_analisis: 'fallo_tecnico', nivel_riesgo: 'indeterminado', causa: error.name === 'AbortError' ? 'El análisis tardó demasiado. Inténtalo de nuevo.' : 'No pudimos conectar con el servicio. Inténtalo de nuevo en unos momentos.', hallazgos: [], recomendaciones: ['Comprueba tu conexión y vuelve a analizar el mensaje.'], advertencia: 'No se obtuvo una evaluación del mensaje. No interpretes este fallo como riesgo bajo.', origen: useImage ? 'imagen' : 'texto' };
     } finally {
       clearTimeout(timeout);
       setBusy(false);
@@ -431,7 +431,7 @@
   fetch('/api/estado', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
     .then(response => { if (!response.ok) throw new Error('status'); return response.json(); })
     .then(data => {
-      document.getElementById('service-message').textContent = data.gemini_configurada ? 'Puedes enviar texto o imágenes. La disponibilidad de Gemini se comprueba al analizar tu mensaje.' : 'El servicio de análisis aún no está disponible. Inténtalo más tarde.';
+      document.getElementById('service-message').textContent = data.gemini_configurada ? 'Puedes preparar el mensaje y enviarlo para analizarlo.' : 'El servicio de análisis aún no está disponible. Inténtalo más tarde.';
     })
     .catch(() => { document.getElementById('service-message').textContent = 'No pudimos comprobar la disponibilidad del análisis. Revisa tu conexión e inténtalo de nuevo.'; });
 })();

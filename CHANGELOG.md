@@ -114,3 +114,8 @@ Los commits siguientes agrupan trabajo acumulado; su fecha de Git es la fecha re
 ## 2026-12-02 — Repositorio inicial
 
 `6f9395d`: commit inicial. No se atribuye su autoría material a partir del nombre configurado en Git. Para fechas y participación previas a la consolidación, consultar [registro humano](docs/decisiones-y-participacion.md) y [AI log](specs/ai-log.md).
+
+## 2026-12-12 — Textos globales más claros (H-094)
+
+- Avisos, privacidad, guía, footer, errores y prosa del resultado simplificados; se retira plantilla info.html antigua no referenciada. Sin modificar comportamiento, criterios, prompts, citas, niveles o contratos.
+- PR separado sobre #33, con100Python/seisNode y comprobación de invariantes/navegador; historial documental anterior se conserva.

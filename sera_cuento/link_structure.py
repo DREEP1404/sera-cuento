@@ -29,7 +29,7 @@ def _validate_address_text(address):
     if type(address) is not str or not 1 <= len(address) <= MAX_URL_LENGTH:
         raise LinkInputError('Introduce una dirección completa de hasta 2.048 caracteres.')
     if any(ord(char) < 33 or ord(char) == 127 or char.isspace() or unicodedata.category(char).startswith('C') for char in address) or '\\' in address:
-        raise LinkInputError('La dirección contiene espacios, saltos o barras invertidas. Cópiala completa desde el mensaje original.')
+        raise LinkInputError('El enlace contiene espacios o caracteres que no podemos interpretar. Cópialo completo desde el mensaje original.')
     if any(marker in address for marker in ('...', '…', '[ilegible]')):
         raise LinkInputError('La dirección parece cortada o ilegible. Pega el enlace completo; no completaremos caracteres que faltan.')
 
@@ -40,7 +40,7 @@ def _parse_address(address):
     if not explicit and re.match(r'^[a-z][a-z0-9+.-]*:', address, re.I):
         prefix, remainder = address.split(':', 1)
         if '.' not in prefix or not re.match(r'^\d+(?:[/?#]|$)', remainder):
-            raise LinkInputError('Solo se revisan direcciones web HTTP o HTTPS. Pega la dirección completa.')
+            raise LinkInputError('Pega un enlace que comience con http:// o https://.')
     try:
         parsed = urlsplit(address if explicit or address.startswith('//') else '//' + address)
         if explicit and parsed.scheme.lower() not in {'http', 'https'}:
@@ -52,7 +52,7 @@ def _parse_address(address):
     except ValueError as error:
         if isinstance(error, LinkInputError):
             raise
-        raise LinkInputError('No pudimos interpretar una dirección web completa. Revisa dominio, protocolo y puerto; no adivinaremos el destino.') from None
+        raise LinkInputError('El enlace parece incompleto o mal escrito. Cópialo de nuevo desde el mensaje original.') from None
 
 
 def _validate_host(parsed, host, explicit):
@@ -61,7 +61,7 @@ def _validate_host(parsed, host, explicit):
     if not host or parsed.netloc.endswith(':') or '%' in host:
         raise ValueError('host')
     if not host.isascii():
-        raise LinkInputError('Esta versión requiere el dominio en su representación ASCII. Copia la dirección original; no sustituiremos caracteres internacionales.')
+        raise LinkInputError('Copia el enlace original desde el mensaje. No pudimos interpretar algunos caracteres de su dirección.')
     if host.endswith('.'):
         host = host[:-1]
     try:

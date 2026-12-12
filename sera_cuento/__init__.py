@@ -48,15 +48,15 @@ def create_app(config=None, engine=None):
             request.max_content_length = 16_384
             # Unknown-length form streams may otherwise parse a truncated body.
             if request.method == 'POST' and len(request.get_data(cache=True)) >= 16_384:
-                return input_error('La solicitud de revisión debe ser menor de 16 KiB.', 413)
+                return input_error('El envío es demasiado grande. Usa un enlace de hasta 2.048 caracteres.', 413)
         if request.method == 'POST':
             origin = request.headers.get('Origin')
             if origin and origin != request.host_url.rstrip('/'):
-                return input_error('Origen de la solicitud no permitido.', 403)
+                return input_error('No pudimos aceptar el envío. Abre la aplicación de nuevo e inténtalo otra vez.', 403)
             token = request.form.get('csrf_token', '')
             expected = session.get('csrf_token', '')
             if any(len(request.form.getlist(name)) > 1 for name in ('texto', 'csrf_token')) or len(request.files.getlist('imagen')) > 1:
-                return input_error('La solicitud contiene campos repetidos.', 422)
+                return input_error('No pudimos leer el envío. Recarga la página y vuelve a intentarlo.', 422)
             if not token or not expected or not compare_digest(token.encode(), expected.encode()):
                 return input_error('Recarga la página antes de volver a analizar.', 403)
 
@@ -103,7 +103,7 @@ def create_app(config=None, engine=None):
     def review_link():
         allowed = {'csrf_token', 'direccion', 'confirmado'}
         if request.files or set(request.form) != allowed or any(len(request.form.getlist(key)) != 1 for key in allowed):
-            return input_error('Envía una dirección y su confirmación de envío a Google Safe Browsing, sin archivos ni campos extra.', 422)
+            return input_error('No pudimos leer el enlace enviado. Recarga la página y vuelve a intentarlo.', 422)
         if request.form['confirmado'] != 'si':
             return input_error('Confirma que la dirección coincide con la que quieres revisar.', 422)
         address = request.form['direccion']
@@ -117,14 +117,14 @@ def create_app(config=None, engine=None):
             result = validate_review(link_loader(address), address)
             if result['estado'] == 'no_disponible':
                 messages = {
-                    'sin_configurar': 'La consulta de reportes todavía no está configurada. No se revisó el enlace.',
-                    'acceso_denegado': 'El servicio no autorizó la consulta. No se revisó el enlace; vuelve a intentarlo más tarde.',
+                    'sin_configurar': 'La consulta de enlaces no está disponible por el momento. Inténtalo más tarde.',
+                    'acceso_denegado': 'No pudimos acceder al servicio de reportes. Inténtalo más tarde.',
                     'cuota_agotada': 'Se alcanzó el límite de consultas. No se revisó el enlace; vuelve a intentarlo más tarde.',
                 }
-                return jsonify(estado='no_disponible', mensaje=messages.get(result['motivo'], 'No pudimos consultar los reportes. Vuelve a intentarlo más tarde; no hay una conclusión sobre el enlace.')), 503
+                return jsonify(estado='no_disponible', mensaje=messages.get(result['motivo'], 'No pudimos consultar los reportes. Inténtalo de nuevo más tarde.')), 503
             return jsonify(result)
         except Exception:
-            return jsonify(estado='no_disponible', mensaje='No pudimos completar la revisión por un problema técnico. La dirección se conserva para reintentar; no se comprobó su disponibilidad.'), 503
+            return jsonify(estado='no_disponible', mensaje='No pudimos consultar los reportes. Conservamos el enlace para que vuelvas a intentarlo.'), 503
         finally:
             link_busy.release()
 
@@ -162,22 +162,22 @@ def create_app(config=None, engine=None):
         except InvalidImage:
             return result_error('La captura debe ser PNG o JPEG válida de hasta 12 millones de píxeles.', 422, 'entrada_invalida', origin)
         except OCRUnavailable:
-            return result_error('No pudimos extraer el texto con la IA de visión. Puedes pegar el texto del mensaje.', 503, origin=origin)
+            return result_error('No pudimos leer el texto de la captura. Puedes pegar el mensaje o enviar una imagen más clara.', 503, origin=origin)
         except TechnicalError as error:
             timeout = 'timeout' in str(error.code)
             return result_error('No pudimos completar el análisis: tiempo de espera agotado.' if timeout else
-                                'No pudimos completar el análisis por un problema técnico. Puedes reintentar.',
+                                'No pudimos completar el análisis. Inténtalo de nuevo.',
                                 504 if timeout else 503, origin=origin)
         except Exception:
             # No imprimir excepción: podría contener entrada o credenciales del proveedor.
-            return result_error('No pudimos completar el análisis por un problema técnico.', 503, origin=origin)
+            return result_error('No pudimos completar el análisis. Inténtalo de nuevo.', 503, origin=origin)
         finally:
             busy.release()
 
     @app.errorhandler(RequestEntityTooLarge)
     def too_large(error):
         if request.path == LINK_API_PATH:
-            return input_error('La solicitud de revisión supera el límite de 16 KiB.', 413)
+            return input_error('El envío es demasiado grande. Usa un enlace de hasta 2.048 caracteres.', 413)
         return result_error('La solicitud supera el tamaño permitido (captura de hasta 5 MiB).', 413, 'entrada_invalida')
 
     return app

@@ -186,11 +186,11 @@ class LinkReview {
       const data = await response.json();
       if (sequence !== this.sequence) return;
       if (!response.ok) {
-        this.showError([403, 413, 422, 429, 503].includes(response.status) && typeof data.mensaje === 'string' ? data.mensaje : 'No pudimos completar la revisión. Puedes reintentar; no se comprobó la disponibilidad de la página.');
+        this.showError([403, 413, 422, 429, 503].includes(response.status) && typeof data.mensaje === 'string' ? data.mensaje : 'No pudimos consultar los reportes. Inténtalo de nuevo.');
       } else if (this.validate(data)) this.render(data, address, provenance);
-      else this.showError('No recibimos una revisión válida. La dirección se conserva para que puedas reintentar.');
+      else this.showError('No pudimos mostrar el resultado. Conservamos el enlace para que vuelvas a intentarlo.');
     } catch {
-      if (sequence === this.sequence) this.showError('No pudimos completar la revisión por un problema técnico. Puedes reintentar; esto no significa que la página haya sido eliminada.');
+      if (sequence === this.sequence) this.showError('No pudimos conectar con el servicio de reportes. Inténtalo de nuevo.');
     } finally {
       clearTimeout(timer);
       if (sequence === this.sequence) {
