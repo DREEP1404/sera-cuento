@@ -32,13 +32,17 @@ def extract_candidates(text):
     return result[:8]
 
 
-def _parse_address(address):
+def _validate_address_text(address):
     if type(address) is not str or not 1 <= len(address) <= MAX_URL_LENGTH:
         raise LinkInputError('Introduce una dirección completa de hasta 2.048 caracteres.')
     if any(ord(char) < 33 or ord(char) == 127 or char.isspace() or unicodedata.category(char).startswith('C') for char in address) or '\\' in address:
         raise LinkInputError('La dirección contiene espacios, saltos o barras invertidas. Cópiala completa desde el mensaje original.')
     if any(marker in address for marker in ('...', '…', '[ilegible]')):
         raise LinkInputError('La dirección parece cortada o ilegible. Pega el enlace completo; no completaremos caracteres que faltan.')
+
+
+def _parse_address(address):
+    _validate_address_text(address)
     explicit = bool(re.match(r'^[a-z][a-z0-9+.-]*://', address, re.I))
     if not explicit and re.match(r'^[a-z][a-z0-9+.-]*:', address, re.I):
         prefix, remainder = address.split(':', 1)
@@ -50,35 +54,34 @@ def _parse_address(address):
             raise ValueError('scheme')
         host = parsed.hostname
         port = parsed.port
-        if not explicit and '@' in parsed.netloc:
-            raise LinkInputError('La dirección puede confundirse con un correo. Incluye HTTP o HTTPS para revisar un enlace con información antes de @.')
-        if not host or parsed.netloc.endswith(':') or '%' in host:
-            raise ValueError('host')
-        if not host.isascii():
-            raise LinkInputError('Esta versión requiere el dominio en su representación ASCII. Copia la dirección original; no sustituiremos caracteres internacionales.')
-        if host.endswith('.'):
-            host = host[:-1]
-        try:
-            ipaddress.ip_address(host)
-            is_ip = True
-        except ValueError:
-            is_ip = False
-            labels = host.split('.')
-            if len(host) > 253 or len(labels) < 2 or labels[-1].isdigit() or any(not LABEL.fullmatch(label) for label in labels):
-                raise ValueError('host')
+        host, is_ip = _validate_host(parsed, host, explicit)
         return parsed, host.lower(), port, is_ip, explicit
-    except (ValueError, UnicodeError) as error:
+    except ValueError as error:
         if isinstance(error, LinkInputError):
             raise
         raise LinkInputError('No pudimos interpretar una dirección web completa. Revisa dominio, protocolo y puerto; no adivinaremos el destino.') from None
 
 
-def review_structure(address, entity='otra', version=LINK_VERSION):
-    if type(version) is not str or version != LINK_VERSION:
-        raise LinkInputError('La versión de revisión no está disponible.')
-    if type(entity) is not str or entity not in {*ENTITIES, 'otra'}:
-        raise LinkInputError('Selecciona una entidad de la lista u «Otra / no se menciona».')
-    parsed, host, port, is_ip, explicit = _parse_address(address)
+def _validate_host(parsed, host, explicit):
+    if not explicit and '@' in parsed.netloc:
+        raise LinkInputError('La dirección puede confundirse con un correo. Incluye HTTP o HTTPS para revisar un enlace con información antes de @.')
+    if not host or parsed.netloc.endswith(':') or '%' in host:
+        raise ValueError('host')
+    if not host.isascii():
+        raise LinkInputError('Esta versión requiere el dominio en su representación ASCII. Copia la dirección original; no sustituiremos caracteres internacionales.')
+    if host.endswith('.'):
+        host = host[:-1]
+    try:
+        ipaddress.ip_address(host)
+        return host, True
+    except ValueError:
+        labels = host.split('.')
+        if len(host) > 253 or len(labels) < 2 or labels[-1].isdigit() or any(not LABEL.fullmatch(label) for label in labels):
+            raise ValueError('host') from None
+        return host, False
+
+
+def _structure_observations(parsed, host, port, is_ip, explicit):
     observations = []
 
     def note(code, title, description):
@@ -101,6 +104,10 @@ def review_structure(address, entity='otra', version=LINK_VERSION):
     if any(label.startswith('xn--') for label in host.split('.')):
         note('punycode', 'Dominio con representación internacional', 'El prefijo xn-- representa caracteres internacionales y no demuestra suplantación por sí solo.')
 
+    return observations
+
+
+def _compare_reference(address, entity, host, is_ip, observations):
     reference = None
     subdomain = None
     if entity == 'otra':
@@ -117,7 +124,19 @@ def review_structure(address, entity='otra', version=LINK_VERSION):
         else:
             explanation = 'No coincide con el dominio documentado para la entidad seleccionada. Podría tratarse de otro dominio legítimo o de un proveedor externo; confírmalo por un canal conocido.'
             if domain in address.lower():
-                note('nombre_en_otro_lugar', 'El nombre de referencia aparece en otra parte', 'Que una dirección contenga el nombre de la entidad no significa que su servidor pertenezca a ella.')
+                observations.append({'codigo': 'nombre_en_otro_lugar', 'titulo': 'El nombre de referencia aparece en otra parte', 'explicacion': 'Que una dirección contenga el nombre de la entidad no significa que su servidor pertenezca a ella.'})
+
+    return reference, subdomain, status, explanation
+
+
+def review_structure(address, entity='otra', version=LINK_VERSION):
+    if type(version) is not str or version != LINK_VERSION:
+        raise LinkInputError('La versión de revisión no está disponible.')
+    if type(entity) is not str or entity not in {*ENTITIES, 'otra'}:
+        raise LinkInputError('Selecciona una entidad de la lista u «Otra / no se menciona».')
+    parsed, host, port, is_ip, explicit = _parse_address(address)
+    observations = _structure_observations(parsed, host, port, is_ip, explicit)
+    reference, subdomain, status, explanation = _compare_reference(address, entity, host, is_ip, observations)
 
     return {
         'estado': 'revisado', 'version': LINK_VERSION,

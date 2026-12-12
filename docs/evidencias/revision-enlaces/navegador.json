@@ -30,6 +30,6 @@
   "foreign": [],
   "errors": [],
   "failures": [],
-  "fixture": "Message analysis intercepted; link checks use real local MCP except the identified 503 simulation; no Gemini or personal captures",
+  "fixture": "Message analysis intercepted; link checks use real local MCP except identified 503 and delayed-response simulations; no Gemini or personal captures.",
   "registrado_en": "2026-12-12T13:11:38-05:00"
 }

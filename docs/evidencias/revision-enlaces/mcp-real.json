@@ -1,5 +1,5 @@
 {
-  "registrado_en": "2026-12-12T13:01:03-05:00",
+  "registrado_en": "2026-12-12T13:17:57-05:00",
   "stdio": {
     "tools": [
       "obtener_criterios",
@@ -12,5 +12,6 @@
   },
   "client_match": "coincide",
   "network_to_targets": 0,
-  "gemini_calls": 0
+  "gemini_calls": 0,
+  "measurement_scope": "Zero target/Gemini calls are by design and checked in pure-function tests/browser audit; not a process-wide packet capture."
 }

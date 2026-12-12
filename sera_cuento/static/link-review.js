@@ -79,20 +79,26 @@ class LinkReview {
     this.root.querySelector('#link-candidate-field').hidden = !this.items.length;
     this.root.querySelector('#link-enlarge').hidden = !canEnlarge;
     this.address.value = this.items[0] || '';
-    this.root.querySelector('#link-introduction').textContent = this.items.length
-      ? 'Encontramos direcciones en el contenido. Elige una y comprueba que esté completa antes de revisarla.'
-      : data.estado_analisis === 'fallo_tecnico'
-        ? 'El análisis no se completó. Puedes pegar el enlace original para revisar su estructura por separado; no recuperamos destinos ocultos de una captura.'
-        : 'No se detectó una dirección completa. Puedes pegar el enlace original si lo tienes. Una captura no revela el destino de botones o enlaces ocultos.';
+    let introduction = 'No se detectó una dirección completa. Puedes pegar el enlace original si lo tienes. Una captura no revela el destino de botones o enlaces ocultos.';
+    if (this.items.length) {
+      introduction = 'Encontramos direcciones en el contenido. Elige una y comprueba que esté completa antes de revisarla.';
+    } else if (data.estado_analisis === 'fallo_tecnico') {
+      introduction = 'El análisis no se completó. Puedes pegar el enlace original para revisar su estructura por separado; no recuperamos destinos ocultos de una captura.';
+    }
+    this.root.querySelector('#link-introduction').textContent = introduction;
     this.updateProvenance();
     this.root.open = this.items.length > 0;
   }
 
   updateProvenance() {
     const fromContent = this.items.includes(this.address.value);
-    this.provenance.textContent = fromContent && this.isImage
-      ? 'Dirección leída de la captura: puede contener errores. Amplía la imagen o pega el enlace original; no completamos caracteres ilegibles.'
-      : fromContent ? 'Dirección encontrada en el texto. Contrástala con el mensaje original.' : 'Dirección introducida o corregida por ti. Revisaremos esta dirección, sin afirmar que coincide con el contenido analizado.';
+    let provenance = 'Dirección introducida o corregida por ti. Revisaremos esta dirección, sin afirmar que coincide con el contenido analizado.';
+    if (fromContent && this.isImage) {
+      provenance = 'Dirección leída de la captura: puede contener errores. Amplía la imagen o pega el enlace original; no completamos caracteres ilegibles.';
+    } else if (fromContent) {
+      provenance = 'Dirección encontrada en el texto. Contrástala con el mensaje original.';
+    }
+    this.provenance.textContent = provenance;
   }
 
   text(tag, value, className) {
