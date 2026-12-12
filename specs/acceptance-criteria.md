@@ -15,7 +15,7 @@ Estado al 10 de diciembre de 2026. Los nombres de tests son funciones reales de 
 | CA-09 | Dos pasadas sobre la misma entrada protegida; revisión validada de nuevo. | test_engine: test_two_passes_review_same_protected_input, test_review_is_validated_again, test_invalid_first_pass_stops_before_review |
 | CA-10 | Minimización del texto y consejos públicos de catálogo. | test_engine: test_known_sensitive_data_is_not_sent_to_provider, test_url_query_values_are_protected_without_visiting_destination, test_public_recommendation_comes_from_controlled_catalogue, test_all_indicators_keep_quotes_and_do_not_publish_model_prose |
 | CA-11 | Estado no expone la clave y resultados no se cachean. | test_app: test_status_does_not_expose_key, test_api_result_not_cached |
-| CA-12 | Inicio, guía y privacidad adaptables; cinco imágenes de casos y flujo entrada/carga/resultado. Ayuda trasladada a docs/guia-de-uso.md. | Evidencias visuales históricas AI-031/AI-032 y primera-version.md; sin cambios de interfaz en H-063. |
+| CA-12 | Inicio, guía y privacidad adaptables; cinco imágenes de casos y flujo entrada/carga/resultado. Ayuda trasladada a docs/guia-de-uso.md. Footer gris compartido con navegación y límites del análisis, sin añadir pautas de privacidad. Evidencia: docs/evidencias/footer-gris/checks.json. | Evidencias visuales históricas AI-031/AI-032 y primera-version.md; sin cambios de interfaz en H-063. |
 | CA-13 | Integración real de Gemini/MCP documentada con fallos conservados. | evaluacion-2026-12-06.json; evidencia histórica de MCP en primera-version.md. No se ejecuta Gemini en este cierre documental. |
 | CA-14 | Modelo de datos, arquitectura final, specs, cambios, trazabilidad y PR revisado disponibles. | Matriz académica y evidencia de cierre de entregables. |
 
@@ -42,3 +42,17 @@ La ayuda de tres pasos y sus capturas se conserva en docs/guia-de-uso.md, enlaza
 La captura seleccionada y su archivo sustituyen el contenido de la misma zona de subida; no aparece un segundo recuadro ni «Vista previa local». Se puede cambiar/quitar la selección y ampliar antes del envío y desde «Captura revisada». El visor oscurece y desenfoca el fondo, mantiene una X accesible, cierra con Escape y devuelve el foco al botón de origen mediante dialog nativo. No carga ni envía archivos por abrirlo. Reemplazo/quitar liberan la vista local anterior; una imagen no decodificable permite seleccionar otra.
 
 Inicio, Guía y Privacidad comparten separación superior en escritorio/móvil. Se conserva el carrusel de seis tarjetas y el flujo entrada/carga/resultado. Evidencias: [comprobaciones de navegador](../docs/evidencias/visor-capturas/checks.json). El recorte aún es propuesta PF-04.
+
+## CA-19 — Aviso de captura descartable (H-077)
+
+El aviso celeste tiene X accesible. Cerrarlo lo oculta durante la preparación de la misma revisión; no reaparece por seleccionar/cambiar/quitar/ampliar la imagen, alternar modalidades o mostrar un error de validación. Se muestra de nuevo al regresar del resultado, iniciar otro análisis, Limpiar o volver a Inicio desde otra página/recargar. En modalidad texto permanece fuera de la vista. No hay repetición por temporizador ni almacenamiento de la decisión de cierre.
+
+Cerrar mueve el foco a un control de captura disponible y retira su descripción oculta del selector; mostrar de nuevo restaura la descripción. Se conserva la advertencia de que Gemini recibe el contenido visible y las tres pautas de Privacidad. [Evidencias](../docs/evidencias/aviso-captura/checks.json), con comprobación sintética de la rama bfcache identificada.
+
+## CA-20 — Recorte local antes del envío (H-078)
+
+Desde una captura seleccionada, Recortar permite mover el área desde el centro y ajustar sus cuatro esquinas con ratón/dedo; también con flechas/Mayús o campos numéricos. El movimiento conserva dimensiones y cada esquina mantiene fija la opuesta, sin salir de la imagen ni invertir el marco. Un clic sin arrastre no sustituye el área; cancelar el gesto restaura el estado previo. Evidencias adicionales H-079: docs/evidencias/recorte/esquinas.json. Aplicar genera una imagen real de esa área y actualiza nombre, preview y ampliación; X/Escape/Cancelar mantienen el archivo activo anterior. Restaurar original recupera sus bytes, y quitar/reemplazar/Limpiar/nuevo análisis eliminan el recorte anterior. No se envía nada durante la edición.
+
+Analizar adjunta solo el File activo; el resultado muestra esa misma captura. Se rechazan coordenadas negativas/fraccionarias, área vacía/fuera de imagen, fuente>12MP y salida>5MiB, sin aplicar un recorte fallido. Una exportación cancelada no puede aplicarse después ni cerrar otro editor. Editar un resultado exige otro análisis; recortar no anonimiza los datos conservados.
+
+Evidencias de multipart real, dimensiones/píxeles, restauración exacta, JPEG orientado, gesto táctil y fallos simulados: [comprobaciones](../docs/evidencias/recorte/checks.json). El receptor de pruebas es local y sustituye el motor solo en esa ejecución; ninguna consulta Gemini.

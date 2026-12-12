@@ -15,9 +15,12 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='capture-viewer.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='capture-crop.css') }}">
+  <script src="{{ url_for('static', filename='capture-crop.js') }}" defer></script>
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='page-shell.css') }}">
 <script src="{{ url_for('static', filename='page-shell.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -52,13 +55,13 @@
             </div>
             <div id="image-panel" class="entry-panel" hidden>
               <label for="imagen" class="field-label">Captura que quieres revisar</label>
-              <div id="capture-privacy" class="capture-notice"><strong>Antes de compartir tu captura</strong><p>Revisa que no muestre datos personales tuyos ni de otras personas. Tapa o recorta nombres, correos, contraseñas, códigos y datos bancarios. Al pulsar «Analizar mensaje», se enviará a Gemini todo lo visible en la imagen para leer el texto y buscar señales de una posible estafa. No ocultamos esos datos automáticamente. Comparte solo el contexto necesario y retira la información personal o confidencial.</p></div>
+              <div id="capture-privacy" class="capture-notice"><div class="capture-notice-heading"><strong>Antes de compartir tu captura</strong><button id="capture-privacy-dismiss" class="capture-close" type="button">{{ icon("close") }}<span class="sr-only">Cerrar aviso de privacidad</span></button></div><p id="capture-privacy-description">Revisa que no muestre datos personales tuyos ni de otras personas. Tapa o recorta nombres, correos, contraseñas, códigos y datos bancarios. Al pulsar «Analizar mensaje», se enviará a Gemini todo lo visible en la imagen para leer el texto y buscar señales de una posible estafa. No ocultamos esos datos automáticamente. Comparte solo el contexto necesario y retira la información personal o confidencial.</p></div>
               <div id="capture-zone" class="file-zone">
                 <div id="capture-empty"><span class="file-symbol">{{ icon("upload") }}</span><h3>Selecciona una captura de pantalla</h3><p>Procura que el mensaje completo se vea con claridad.</p></div>
-                <input type="file" id="imagen" name="imagen" accept="image/png,image/jpeg" aria-describedby="capture-privacy image-help file-description" disabled>
+                <input type="file" id="imagen" name="imagen" accept="image/png,image/jpeg" aria-describedby="capture-privacy-description image-help file-description" disabled>
                 <div id="image-preview" class="capture-uploaded" hidden>
                   <div class="capture-frame"><img id="image-preview-img" alt="Captura seleccionada"><button type="button" class="capture-expand" data-capture-viewer aria-haspopup="dialog" aria-controls="capture-viewer">{{ icon("expand") }}<span>Ampliar</span></button></div>
-                  <div class="capture-actions"><button id="image-change" type="button" class="text-button">Cambiar captura</button><button id="image-remove" type="button" class="text-button">Quitar captura</button></div>
+                  <div class="capture-actions"><button id="image-crop" type="button" class="text-button" aria-haspopup="dialog" aria-controls="capture-crop">{{ icon("crop") }}Recortar</button><button id="image-change" type="button" class="text-button">Cambiar captura</button><button id="image-remove" type="button" class="text-button">Quitar captura</button><button id="image-restore" type="button" class="text-button" hidden>Restaurar original</button></div><p id="capture-edit-status" class="field-note"></p>
                 </div>
                 <p id="file-description"></p><p id="image-help">PNG o JPG · máximo 5 MiB · una imagen</p>
               </div>
@@ -110,6 +113,23 @@
     <p id="capture-viewer-filename" class="capture-viewer-filename"></p>
     <div class="capture-viewer-stage"><img id="capture-viewer-image" alt="Captura seleccionada en tamaño ampliado"></div>
   </dialog>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>¿Será Cuento?</span><span>Revisa con calma. Verifica por una vía conocida.</span></div></footer>
+  <dialog id="capture-crop" class="capture-viewer crop-dialog" aria-labelledby="crop-title" aria-describedby="crop-instructions">
+    <div class="capture-viewer-header"><h1 id="crop-title">Recortar captura</h1><form method="dialog"><button class="capture-close" autofocus>{{ icon("close") }}<span class="sr-only">Cancelar recorte y cerrar</span></button></form></div>
+    <div class="crop-body">
+      <p id="crop-instructions">Ajusta el área arrastrando sus esquinas y muévela desde el centro, con el ratón o el dedo. También puedes usar las flechas del teclado o el ajuste preciso.</p>
+      <div class="crop-workspace"><div id="crop-stage" class="crop-stage"><img id="crop-source" alt="Captura sobre la que puedes seleccionar un área para recortar" draggable="false"><div id="crop-selection" class="crop-selection" hidden><button type="button" class="crop-move" data-crop-action="move" aria-describedby="crop-keyboard-help"><span class="sr-only">Mover área de recorte</span></button><button type="button" class="crop-handle crop-handle-nw" data-crop-action="nw" aria-describedby="crop-keyboard-help"><span class="sr-only">Ajustar esquina superior izquierda</span></button><button type="button" class="crop-handle crop-handle-ne" data-crop-action="ne" aria-describedby="crop-keyboard-help"><span class="sr-only">Ajustar esquina superior derecha</span></button><button type="button" class="crop-handle crop-handle-sw" data-crop-action="sw" aria-describedby="crop-keyboard-help"><span class="sr-only">Ajustar esquina inferior izquierda</span></button><button type="button" class="crop-handle crop-handle-se" data-crop-action="se" aria-describedby="crop-keyboard-help"><span class="sr-only">Ajustar esquina inferior derecha</span></button></div></div></div>
+      <p id="crop-size" class="field-note"></p><p id="crop-keyboard-help" class="sr-only">Usa las flechas para mover o ajustar el área. Mantén Mayús para avanzar de diez en diez píxeles.</p><p id="crop-gesture-status" class="sr-only" aria-live="polite"></p>
+      <details class="crop-precise"><summary>Ajuste preciso con teclado</summary><fieldset><legend>Área que conservarás, en píxeles</legend><div class="crop-fields">
+        <label for="crop-x">Izquierda<input id="crop-x" type="number" min="0" step="1" inputmode="numeric"></label>
+        <label for="crop-y">Arriba<input id="crop-y" type="number" min="0" step="1" inputmode="numeric"></label>
+        <label for="crop-width">Ancho<input id="crop-width" type="number" min="1" step="1" inputmode="numeric"></label>
+        <label for="crop-height">Alto<input id="crop-height" type="number" min="1" step="1" inputmode="numeric"></label>
+      </div></fieldset></details>
+      <p class="crop-privacy-note">Solo se conservará el área que apliques. Los datos que queden dentro seguirán visibles: revísalos antes de enviar.</p>
+      <p id="crop-error" class="form-error" role="alert" hidden></p>
+    </div>
+    <div class="crop-actions"><button id="crop-reset" class="text-button" type="button">Seleccionar toda la imagen</button><form method="dialog"><button class="text-button">Cancelar</button></form><button id="crop-apply" class="primary-button" type="button" disabled>Aplicar recorte</button></div>
+  </dialog>
+  {% include "_footer.html" %}
 </body>
 </html>

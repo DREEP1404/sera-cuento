@@ -536,10 +536,41 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se adopta «No guardamos tus mensajes ni imágenes como historial». Motivo expresado: el título anterior suena extraño y se prefiere algo más resumido. Se conserva el alcance de historial propio y el párrafo explicativo de temporales técnicos/condiciones de Google; no se añade una promesa absoluta de retención cero.
 - Cambio de texto, sin modificar procesamiento ni estilos. Rama ui/titulo-privacidad desde main tras comprobar integrados #23 y #26; PR separado sin merge. Autor material: Codex. Revisión humana del registro: pendiente.
 
+## H-075 — Conservar tres pautas y añadir footer gris
+
+- registrado_en: 2026-12-11T00:43:23-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Decisión y solicitud (paráfrasis): mantener únicamente las tres pautas actuales de Privacidad y añadir un footer gris con información adicional necesaria. Rechaza incorporar la cuarta pauta sugerida sobre cuándo se comparte una captura; no rechaza las tres existentes. Motivo del footer: información adicional útil; no expresa otro motivo.
+- Se implementa un pie común en Inicio/Guía/Privacidad con enlaces a esas páginas, mención de Gemini por internet y límites del análisis. Se mantiene el gris oscuro de la familia de la navegación y el contenido de privacidad sin modificaciones. La redacción adicional es propuesta del asistente dentro del alcance solicitado; revisión humana pendiente.
+- Rama ui/footer-gris desde ui/titulo-privacidad (#27 abierto), con PR separado y sin merge. Sin funcionalidades de análisis, servicios, leyes ni datos de contacto nuevos. Autor material: Codex. Relaciona H-074. Revisión humana del registro: pendiente.
+
+## H-076 — Logo en el footer
+
+- registrado_en: 2026-12-11T00:52:28-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): añadir el logo al footer recién creado. Motivo: no expresado.
+- Se reutiliza logo.png en lugar del nombre escrito, manteniendo enlace al inicio y texto alternativo. Ajuste adaptable en el mismo PR #28 abierto; sin recrear el logo, cambios de funcionalidad ni merge. Relaciona H-075. Revisión humana del registro: pendiente.
+
+## H-077 — Aviso de captura descartable sin repetición durante la misma revisión
+
+- registrado_en: 2026-12-11T01:09:20-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): añadir X al aviso celeste antes de compartir capturas, permitir cerrarlo y volver a mostrarlo al regresar del análisis o desde Privacidad/Guía, con una repetición lógica que no se sienta como spam. Motivo expresado: recordar retirar información sensible sin molestar constantemente.
+- Regla concretada: visible al entrar en la modalidad de captura de una visita nueva; X lo oculta para el borrador actual. Seleccionar, cambiar, quitar, ampliar, alternar texto/imagen o corregir una entrada inválida no lo repiten. Volver del resultado con Editar, Analizar otro mensaje, Limpiar, recargar o regresar de otra página inicia otra oportunidad de mostrarlo. No aparece encima de la modalidad texto.
+- Estado: implementación autorizada; los detalles del ciclo son concreción del asistente dentro del comportamiento solicitado, pendientes de revisión de Eric. Cerrar el aviso no se registra como consentimiento ni como garantía de anonimización; no se cambia el envío a Gemini ni se guarda la decisión de cierre en cookies/storage.
+- Rama ui/aviso-captura-descartable sobre ui/footer-gris (#28 abierto); PR separado, sin merge. Relaciona H-073/H-075/H-076. Autor material: Codex. Revisión humana del registro: pendiente.
+
+## H-078 — Recorte local antes de enviar capturas
+
+- registrado_en: 2026-12-11T01:55:44-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): implementar la opción de recortar capturas antes de enviarlas para retirar datos personales sin salir de la aplicación, en un PR nuevo. Motivo expresado: facilitar esa preparación dentro del aplicativo.
+- Estado: autorizado; PF-04 deja de ser solo propuesta. Implementación: selección por ratón/dedo y ajuste numérico con teclado, aplicar/cancelar, restaurar original y vista previa del archivo activo. El recorte se genera localmente; no se envía nada hasta Analizar. Solo se retiran las zonas excluidas: los datos conservados siguen visibles. Después de un resultado, editar requiere un análisis nuevo; no se modifica retroactivamente la captura evaluada.
+- Se conservan límites5MiB/12MP, validación del servidor, API, proveedor y clasificador. Sin nuevas dependencias, publicación ni compras. Original y recorte permanecen temporalmente en memoria del navegador para restaurar, no como historial de consultas.
+- Rama ui/recortar-capturas desde origin/ui/footer-gris, que contiene el merge #29. Comprobación remota: #28 se integró en ui/titulo-privacidad después de la integración de #27 a main, y #29 en ui/footer-gris; esos cambios todavía no están en main. El nuevo PR apunta a main para proponer su integración junto al recorte, preservando commits y revisiones existentes, sin merge automático ni reescritura. Relaciona H-073/PF-04/H-075/H-077. Autor material: Codex. Revisión humana del registro: pendiente.
+
+## H-079 — Mover el recorte y ajustar sus esquinas
+
+- registrado_en: 2026-12-11T02:13:12-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): mover el área seleccionada y ajustarla arrastrando las esquinas, como en una aplicación de fotos. Motivo expresado: esa forma de interacción resulta la esperada para recortar.
+- Estado: implementación autorizada como refinamiento del recorte H-078, en el mismo PR #30 abierto. Cuatro controles visibles, movimiento desde el centro, selección dentro de límites sin cruce de esquinas y sin cambio de tamaño al mover. Flechas y Mayús permiten ajustar con teclado; los campos numéricos se conservan. Un clic/toque sin arrastre no sustituye el recorte; cancelar el gesto recupera la selección previa.
+- Sin cambios de API, archivo activo, proveedor, límites ni envío. No se integra a main en esta unidad. Autor material: Codex. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-075 (siguiente correlativo)
+ID: H-080 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

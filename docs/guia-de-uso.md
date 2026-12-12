@@ -8,7 +8,13 @@ Abre la aplicación local en http://127.0.0.1:8080. Pega el texto o selecciona u
 
 ![Formulario de entrada de la aplicación](imagenes/guia-de-uso/paso-1.png)
 
-Se admite una modalidad por análisis: texto de hasta 6.000 caracteres o una imagen de hasta 5 MiB y 12 millones de píxeles. Seleccionar una imagen la muestra en el mismo recuadro junto con su archivo; se envía al pulsar «Analizar mensaje». Puedes ampliar, cambiar o quitar la captura antes de enviarla. «Ampliar» abre un visor con fondo oscuro: ciérralo con la X o con Escape. El visor permite revisar la imagen, no recortarla ni ocultar datos.
+Se admite una modalidad por análisis: texto de hasta 6.000 caracteres o una imagen de hasta 5 MiB y 12 millones de píxeles. Seleccionar una imagen la muestra en el mismo recuadro junto con su archivo; se envía al pulsar «Analizar mensaje». Puedes ampliar, recortar, cambiar o quitar la captura antes de enviarla. «Ampliar» abre un visor con fondo oscuro: ciérralo con la X o con Escape. El visor amplía la imagen; el botón «Recortar» abre el editor local.
+
+Puedes cerrar con la X el aviso celeste después de leerlo. Seguirá oculto mientras preparas esa revisión, incluso si cambias o amplías la captura. Volverá al regresar del resultado, iniciar otro análisis, pulsar «Limpiar» o regresar a Inicio desde otra página. Cerrar el aviso no oculta los datos que sigan visibles en la imagen.
+
+Para recortar, ajusta las cuatro esquinas del marco con el ratón o el dedo y arrastra su interior para moverlo. Los controles también aceptan flechas del teclado (1 píxel) y Mayús + flechas (10 píxeles). Puedes abrir «Ajuste preciso con teclado» para introducir medidas exactas, especialmente en áreas muy pequeñas. Pulsa «Aplicar recorte» y revisa la nueva vista previa. La X, Escape o «Cancelar» descartan el recorte pendiente. «Restaurar original» recupera el archivo inicial; después de un análisis debes usar «Editar contenido» y analizar de nuevo si lo modificas. Nada se envía por abrir o aplicar el editor: «Analizar mensaje» envía únicamente el archivo activo que ves en la vista previa.
+
+Recortar elimina zonas fuera del área seleccionada; no oculta información que permanezca dentro. Se conserva el original temporalmente en el navegador para poder restaurarlo. La imagen debe tener como máximo12MP y el PNG generado no puede superar5MiB; si el recorte falla o excede ese límite, el archivo activo no cambia.
 
 ## 2. Revisa las señales
 

@@ -8,6 +8,8 @@ La aplicación orienta sobre señales de posibles estafas; no garantiza legitimi
 
 Actualización H-063: Eric autoriza completar los entregables pendientes, actualizar documentación y trabajar en una rama con pull request y revisión registrada antes de integrar a main. Permite commits, push de esa rama y merge revisado, sin funcionalidades nuevas, despliegue, compras ni reescritura de historial.
 
+Actualización H-078: Eric autoriza recorte local de capturas antes del envío, con PR nuevo. Permite implementación, comprobaciones locales y commit/push del cambio, conservando API, proveedor, límites y ausencia de historial. No autoriza publicación, compras ni anonimización garantizada.
+
 ## Roles
 
 - Guía: arquitectura, investigación, especificaciones y organización de documentación, carpetas, skills y MCP.

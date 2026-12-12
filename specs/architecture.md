@@ -6,7 +6,7 @@ Contrastada con el código el 10 de diciembre de 2026. [Diagrama PNG](../docs/di
 
 ## Componentes y flujo
 
-1. Navegador: Flask/Jinja sirve Inicio, Guía y Privacidad, CSS, JavaScript y Poppins locales. El formulario alterna texto/captura; entrada, carga y resultado se muestran como estados excluyentes.
+1. Navegador: Flask/Jinja sirve Inicio, Guía y Privacidad, CSS, JavaScript y Poppins locales. El formulario alterna texto/captura; entrada, carga y resultado se muestran como estados excluyentes. H-078 añade recorte local opcional mediante Canvas: el usuario aplica/cancela/restaura y el File activo se usa para vista previa, envío y captura revisada. El original se conserva temporalmente solo para restaurar; no se envía junto al recorte ni se crea historial.
 2. Waitress escucha en 127.0.0.1:8080 con dos hilos. Flask valida Host local, Origin cuando existe, token CSRF y una sola modalidad. Un semáforo permite un análisis simultáneo por instancia.
 3. Texto: se limita a 6.000 caracteres. Captura: se comprueba PNG/JPEG, tamaño y píxeles; Pillow normaliza orientación/RGB y elimina EXIF al generar JPEG en memoria. `ocr.py` conserva un nombre histórico: usa Gemini Vision, no Tesseract.
 4. La captura normalizada completa se envía a Gemini Vision para obtener `{texto, legible}`. Un resultado ilegible se trata como evidencia insuficiente; un error de servicio se trata como fallo técnico. Una transcripción que exceda 6.000 caracteres se rechaza sin truncarla.

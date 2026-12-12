@@ -1,5 +1,29 @@
 # Historial de cambios
 
+## 2026-12-11 — Marco de recorte móvil y ajustable (H-079)
+
+- Arrastre desde el centro y desde las cuatro esquinas; ajuste por flechas/Mayús y campos numéricos, con límites y cancelación del gesto.
+- Clics/toques sin arrastre conservan el área. Seis pruebas geométricas nuevas y comprobación de exportación real por gesto. [Evidencias](docs/evidencias/recorte/esquinas.json).
+
+
+## 2026-12-11 — Recorte local de capturas (H-078)
+
+- Editor con ratón/dedo y ajuste numérico, aplicar/cancelar/restaurar original. Vista previa, envío y resultado utilizan el mismo archivo activo; solo se envía al pulsar Analizar.
+- Límites y fallos de exportación controlados; el recorte no oculta datos que permanezcan dentro. API, proveedor y dependencias conservados. [Evidencias](docs/evidencias/recorte/checks.json).
+
+
+## 2026-12-11 — Aviso de captura descartable (H-077)
+
+- X en el aviso celeste, sin repetirlo durante el mismo borrador. Se restablece al regresar del resultado, empezar otra revisión o volver desde otra página.
+- Cierre con teclado, foco y descripción accesible ajustados; sin persistir la decisión ni cambiar el envío a Gemini. [Comprobaciones](docs/evidencias/aviso-captura/checks.json).
+
+
+## 2026-12-11 — Footer gris compartido (H-075)
+
+- Pie adaptable con enlaces a Inicio, Guía y Privacidad, mención de Gemini y límites del análisis. Las tres pautas de Privacidad permanecen intactas.
+- 61 pruebas aprobadas y verificación en navegador a cinco anchos. [Evidencias](docs/evidencias/footer-gris/checks.json).
+
+
 ## 2026-12-11 — Capturas ampliables y títulos alineados (H-073)
 
 - Imagen y archivo en el propio recuadro de subida, con Cambiar/Quitar/Ampliar. Visor con X y Escape antes del envío y desde el resultado; fondo oscuro y borroso.
