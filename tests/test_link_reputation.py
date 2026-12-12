@@ -105,7 +105,7 @@ class ReputationTests(unittest.TestCase):
         lookup.assert_not_called()
 
     def test_mcp_preserves_criteria_and_uses_reputation(self):
-        self.assertEqual(obtener_criterios()['version'], '2026-12-04.1')
+        self.assertEqual(obtener_criterios()['version'], '2026-12-12.2')
         with patch.object(reputation, 'api_key', return_value=''):
             self.assertEqual(revisar_reputacion_enlace(ADDRESS)['motivo'], 'sin_configurar')
 

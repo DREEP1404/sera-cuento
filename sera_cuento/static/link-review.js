@@ -2,6 +2,7 @@
 class LinkReview {
   constructor(root, csrfToken) {
     this.root = root;
+    this.section = root.closest('#link-review-section');
     this.csrfToken = csrfToken;
     this.form = root.querySelector('form');
     this.address = root.querySelector('#link-address');
@@ -47,6 +48,7 @@ class LinkReview {
   reset() {
     this.invalidate();
     this.root.open = false;
+    this.section.hidden = true;
     this.form.reset();
     this.items = [];
     this.candidates.replaceChildren();
@@ -57,7 +59,9 @@ class LinkReview {
     this.reset();
     this.isImage = data.origen === 'imagen';
     this.items = Array.isArray(data.enlaces_detectados)
-      ? [...new Set(data.enlaces_detectados.filter(value => typeof value === 'string' && value.length <= 2048))].slice(0, 8) : [];
+      ? [...new Set(data.enlaces_detectados.filter(value => typeof value === 'string' && /^(?:https?:\/\/|www\.)\S+/i.test(value) && value.length <= 2048))].slice(0, 8) : [];
+    if (!this.items.length) return;
+    this.section.hidden = false;
     for (const [index, address] of this.items.entries()) {
       const option = document.createElement('option');
       option.value = String(index);
@@ -71,17 +75,10 @@ class LinkReview {
     this.root.querySelector('#link-candidate-field').hidden = !this.items.length;
     this.root.querySelector('#link-enlarge').hidden = !canEnlarge;
     this.address.value = this.items[0] || '';
-    let title = '¿Quieres revisar un enlace?';
-    let introduction = 'Pega el enlace que quieres consultar.';
-    if (this.items.length) {
-      title = 'Encontramos un enlace';
-      if (this.items.length > 1) title = 'Encontramos enlaces';
-      introduction = 'Comprueba que la dirección esté completa y bien escrita antes de continuar.';
-    } else if (data.estado_analisis === 'fallo_tecnico') {
-      introduction = 'Aunque el análisis no se completó, puedes pegar el enlace original para revisarlo.';
-    }
-    this.root.querySelector('#link-review-title').textContent = title;
-    this.root.querySelector('#link-introduction').textContent = introduction;
+    this.root.querySelector('#link-review-title').textContent = this.items.length > 1
+      ? 'Encontramos enlaces' : 'Encontramos un enlace';
+    this.root.querySelector('#link-introduction').textContent =
+      'Comprueba que la dirección esté completa y bien escrita antes de continuar.';
     this.updateProvenance();
     this.root.open = this.items.length > 0;
   }

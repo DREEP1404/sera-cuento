@@ -218,7 +218,12 @@
     F12: ['Banistmo: actualización de datos', 'https://www.banistmo.com/personas/actualizacion-de-datos'],
     F13: ['RFC 3986: sintaxis de direcciones', 'https://www.rfc-editor.org/rfc/rfc3986.html'],
     F14: ['Python: interpretación de direcciones', 'https://docs.python.org/3.12/library/urllib.parse.html'],
-    F15: ['tldextract: sufijos de dominios', 'https://github.com/john-kurkowski/tldextract']
+    F15: ['tldextract: sufijos de dominios', 'https://github.com/john-kurkowski/tldextract'],
+    F29: ['Banco General: prevención del fraude', 'https://www.bgeneral.com/personas/seguridad/'],
+    F30: ['Policía Nacional: phishing bancario', 'https://policia.gob.pa/19816-alerta-de-estafa-phishing.html'],
+    F31: ['Policía Nacional: falsos préstamos', 'https://policia.gob.pa/22465-sepa-como-identificar-una-estafa-financiera-en-lnea-cmo-saber-si-no-es-un-fraude.html'],
+    F32: ['Ministerio de Seguridad: falsas ofertas de empleo', 'https://www.minseg.gob.pa/2025/08/cuidado-con-falsas-ofertas-de-empleo-del-ministerio-de-seguridad/'],
+    F33: ['Policía Nacional: no prestar cuentas bancarias', 'https://www.policia.gob.pa/19990-no-preste-sus-cuentas-bancarias-evite-el-delito-de-estafa.html']
   };
   const findingLabels = {
     'I-01': 'Solicitud de contraseñas o códigos', 'I-02': 'Pago previo para recibir un premio',
