@@ -63,3 +63,5 @@
     body:has(:focus-visible) .result-panel .finding::details-content{transition:none}
   }
 }
+
+.result-panel .result-input-text{white-space:pre-wrap}

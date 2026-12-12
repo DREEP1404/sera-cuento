@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "level": "bajo",
+      "state": "evaluado",
+      "noteVisible": true
+    },
+    {
+      "level": "alto",
+      "state": "evaluado",
+      "noteVisible": false
+    },
+    {
+      "level": "medio",
+      "state": "evaluado",
+      "noteVisible": false
+    },
+    {
+      "level": "indeterminado",
+      "state": "evidencia_insuficiente",
+      "noteVisible": false
+    },
+    {
+      "level": "indeterminado",
+      "state": "fallo_tecnico",
+      "noteVisible": false
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "foreign": [],
+  "widths": [
+    1440,
+    390,
+    320
+  ],
+  "scope": "Synthetic intercepted analysis only; no Google/Gemini or personal image. Closed disclosure checked before keyboard opening; screenshots show intentionally opened content. Original multiline text rendered literally, reset and active image viewer verified. Threat/empty findings combination in image screenshot is synthetic UI fixture, not an actual classification."
+}

@@ -114,6 +114,9 @@
     setView('entry');
     document.querySelectorAll('.processing-details').forEach(detail => { detail.open = false; });
     document.getElementById('risk-label').textContent = '';
+    document.getElementById('low-risk-note').hidden = true;
+    document.getElementById('result-text').textContent = '';
+    document.getElementById('result-text-preview').hidden = true;
     delete document.getElementById('risk-banner').dataset.risk;
     delete document.querySelector('.result-overview').dataset.risk;
     document.getElementById('findings').replaceChildren();
@@ -276,7 +279,7 @@
     return article;
   }
 
-  function renderResult(data) {
+  function renderResult(data, submittedText) {
     const banner = document.getElementById('risk-banner');
     banner.dataset.risk = data.nivel_riesgo;
     document.querySelector('.result-overview').dataset.risk = data.nivel_riesgo;
@@ -291,10 +294,10 @@
       paragraph.textContent = typeof value === 'string' ? value : '';
       paragraph.hidden = !paragraph.textContent.trim();
     }
-    document.getElementById('result-protection').textContent = data.origen === 'imagen' ? (data.estado_analisis === 'fallo_tecnico' ? 'El procesamiento de la captura no se completó. La imagen puede haberse enviado a Gemini antes del fallo; no se garantiza ocultar datos visibles.' : 'La captura se envió a Gemini antes de proteger el texto. Revisa la evidencia: la transcripción visual puede contener errores.') : data.datos_protegidos
-      ? 'La evidencia mostrada corresponde al texto preparado: se enmascararon algunos datos. Esta protección no garantiza anonimización completa.'
-      : 'La evidencia corresponde al texto preparado. Revisa que no hayas incluido datos personales: la protección automática puede omitirlos.';
-    document.getElementById('result-origin').textContent = data.origen === 'imagen' ? 'Entrada: texto extraído por IA de una captura; puede contener errores de transcripción.' : 'Entrada: texto pegado o escrito.';
+    document.getElementById('reviewed-content').open = false;
+    document.getElementById('result-text-preview').hidden = data.origen !== 'texto';
+    document.getElementById('result-text').textContent = data.origen === 'texto' ? submittedText : '';
+    document.getElementById('low-risk-note').hidden = data.estado_analisis !== 'evaluado' || data.nivel_riesgo !== 'bajo';
     if (data.origen === 'imagen' && previewUrl) {
       document.getElementById('result-image').src = previewUrl;
       document.getElementById('result-image-preview').hidden = false;
@@ -319,7 +322,6 @@
       recommendations.append(li);
     }
     document.getElementById('recommendations-section').hidden = data.recomendaciones.length === 0;
-    document.getElementById('result-warning').textContent = data.advertencia + (data.nivel_riesgo === 'bajo' && !data.advertencia.toLowerCase().includes('bajo no significa') ? ' Un riesgo bajo no significa que el mensaje sea seguro.' : '');
     linkReview.prepare(data, data.origen === 'imagen' && Boolean(previewUrl));
     content.hidden = false;
     setView('result');
@@ -387,7 +389,7 @@
       clearTimeout(timeout);
       setBusy(false);
     }
-    if (nextResult) renderResult(nextResult);
+    if (nextResult) renderResult(nextResult, useImage ? '' : body.get('texto'));
     else { setView('entry'); showError(nextError); }
   });
   document.getElementById('reset-button').addEventListener('click', () => {

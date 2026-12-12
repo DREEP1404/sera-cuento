@@ -88,6 +88,7 @@
                 <div id="risk-banner" class="risk-banner"><h3 id="risk-caption">Nivel de riesgo</h3><p id="risk-label"></p></div>
                 <h3 id="result-reason-title" class="subheading">Qué significa este resultado</h3>
                 <p id="result-cause" class="result-cause" hidden></p><p id="result-explanation" class="result-explanation" hidden></p>
+                <p id="low-risk-note" class="result-warning" hidden>Riesgo bajo no significa que el mensaje sea seguro.</p>
               </section>
               <section id="recommendations-section" class="recommendations-section result-block" aria-labelledby="recommendations-title"><h3 id="recommendations-title" class="subheading">Qué puedes hacer ahora</h3><ul id="recommendations" class="recommendations"></ul></section>
               <section id="findings-section" class="result-block result-wide" aria-labelledby="findings-title"><h3 id="findings-title" class="subheading">Señales encontradas</h3><div id="findings"></div></section>
@@ -109,9 +110,9 @@
                 </details>
               </section>
               <section class="result-block result-wide" aria-labelledby="input-limits-title">
-                <h3 id="input-limits-title" class="subheading">Mensaje revisado y límites</h3>
-                <p id="result-warning" class="result-warning"></p>
-                <details class="processing-details"><summary>Entrada y límites del análisis</summary><p id="result-origin" class="muted"></p><p id="result-protection" class="protection-note"></p><div id="result-image-preview" class="result-image-preview" hidden><h4 class="subheading">Captura revisada</h4><div class="capture-frame"><img id="result-image" alt="Captura seleccionada para este análisis"><button type="button" class="capture-expand" data-capture-viewer aria-haspopup="dialog" aria-controls="capture-viewer">{{ icon("expand") }}<span>Ampliar</span></button></div><p>No se señalan posiciones dentro de la imagen; contrasta los fragmentos con la captura original.</p></div></details>
+                <h3 id="input-limits-title" class="subheading">Contenido revisado</h3>
+                <p class="result-warning">El análisis identifica señales en el mensaje; no confirma quién lo envió.</p>
+                <details id="reviewed-content" class="processing-details"><summary>Ver el mensaje analizado</summary><div id="result-text-preview" hidden><p id="result-text" class="result-input-text"></p></div><div id="result-image-preview" class="result-image-preview" hidden><h4 class="subheading">Captura revisada</h4><div class="capture-frame"><img id="result-image" alt="Captura seleccionada para este análisis"><button type="button" class="capture-expand" data-capture-viewer aria-haspopup="dialog" aria-controls="capture-viewer">{{ icon("expand") }}<span>Ampliar</span></button></div></div></details>
               </section>
             </div>
           </div>

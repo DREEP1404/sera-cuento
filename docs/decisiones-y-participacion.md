@@ -632,10 +632,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se concreta redacción breve: encabezado singular/plural según candidatos, pregunta si no hay ninguno; instrucción para comprobar dirección. Resultado prioriza reporte/acción; ausencia de reportes mantiene una sola aclaración de que no confirma seguridad. Detalles técnicos/cache se reducen y alcance queda desplegable. Transferencia/privacidad y precisión/atribución del proveedor se conservan sin repetición extensa. No se cambia funcionalidad, API, clasificación o proveedor.
 - Mismo PR #33 abierto; autorización previa de edición/commit/push aplicable, sin merge o compras. Autor: Codex principal. Revisión humana del registro pendiente.
 
+## H-093 — Contenido revisado y aclaración contextual de riesgo bajo
+
+- registrado_en: 2026-12-12T15:14:54-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: aceptación y solicitud. Acepta propuesta previa: sección «Contenido revisado», desplegable cerrado «Ver el mensaje analizado», texto/captura enviados y aclaración breve sobre identidad; retirar recuadro de protección automática y trasladar aclaración bajo/no seguro solo a resultado bajo. Pide mismo PR.
+- Se implementa presentación, no procesamiento: texto original enviado se toma del FormData local para mostrarlo de forma literal (no se afirma que sea la versión enmascarada del modelo), imagen activa conserva vista/visor. Estado del desplegable cerrado en cada render/nuevo análisis. Nota de riesgo bajo solo para estado evaluado y nivel bajo; no se renderiza la advertencia API genérica en esa sección. API/clasificador/privacidad antes del envío permanecen iguales.
+- Mismo PR #33 abierto, commit/push/revisión, sin merge o funciones ajenas. Actor material Codex principal. Motivo de Eric: aceptación de simplificación previa; revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-093 (siguiente correlativo)
+ID: H-094 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
