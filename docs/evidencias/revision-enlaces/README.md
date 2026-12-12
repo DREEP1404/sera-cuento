@@ -21,3 +21,7 @@
 -89 pruebas Python (28 nuevas), seis Node existentes del recorte y sintaxis JS correctos. Se detectó que un stream sin Content-Length podía parsearse truncado; se corrige antes del formulario con cuerpo cacheado y cota estricta menor de 16 KiB. Advertencia previa de pydantic_settings/lifespan permanece sin fallos de pruebas o MCP.
 
 Capturas inspeccionadas. Detector estático ejecutado una vez: conserva limitaciones de Jinja y preview dinámico oculto; no se silencian. No se probaron Safari/Firefox, todas las URLs posibles, eficacia o comprensión con usuarios. Es autorrevisión de Codex principal; Sonar/revisión del SHA publicado se documentan en el PR al terminar.
+
+## H-092 — Textos breves para usuario
+
+reputacion/textos.json y textos-390.png: comprobación sintética de títulos contextuales, aviso conservado y resultados más breves, detalles desplegables. Chromium1440/390/320 sin desbordamiento/errores/peticiones externas. No nuevas consultas al proveedor o Gemini. La comprobación inicial vio aviso anterior por caché de plantilla; reinicio/repetición correctos, sin modificar prueba para ocultarlo. Sin cambios de motor/API/CSS.

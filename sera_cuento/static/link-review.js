@@ -71,12 +71,16 @@ class LinkReview {
     this.root.querySelector('#link-candidate-field').hidden = !this.items.length;
     this.root.querySelector('#link-enlarge').hidden = !canEnlarge;
     this.address.value = this.items[0] || '';
-    let introduction = 'No se detectó una dirección completa. Puedes pegar el enlace original si lo tienes. Una captura no revela el destino de botones o enlaces ocultos.';
+    let title = '¿Quieres revisar un enlace?';
+    let introduction = 'Pega el enlace que quieres consultar.';
     if (this.items.length) {
-      introduction = 'Encontramos direcciones en el contenido. Elige una y comprueba que esté completa antes de revisarla.';
+      title = 'Encontramos un enlace';
+      if (this.items.length > 1) title = 'Encontramos enlaces';
+      introduction = 'Comprueba que la dirección esté completa y bien escrita antes de continuar.';
     } else if (data.estado_analisis === 'fallo_tecnico') {
-      introduction = 'El análisis no se completó. Puedes pegar el enlace original para consultar sus reportes por separado; no recuperamos destinos ocultos de una captura.';
+      introduction = 'Aunque el análisis no se completó, puedes pegar el enlace original para revisarlo.';
     }
+    this.root.querySelector('#link-review-title').textContent = title;
     this.root.querySelector('#link-introduction').textContent = introduction;
     this.updateProvenance();
     this.root.open = this.items.length > 0;
@@ -84,9 +88,9 @@ class LinkReview {
 
   updateProvenance() {
     const fromContent = this.items.includes(this.address.value);
-    let provenance = 'Dirección introducida o corregida por ti. Consulta de reportes para la dirección que has introducido.';
+    let provenance = 'Dirección que has introducido.';
     if (fromContent && this.isImage) {
-      provenance = 'Dirección leída de la captura: puede contener errores. Amplía la imagen o pega el enlace original; no completamos caracteres ilegibles.';
+      provenance = 'Leída de la captura. Amplíala para comprobar la dirección.';
     } else if (fromContent) {
       provenance = 'Dirección extraída del mensaje.';
     }
@@ -122,13 +126,12 @@ class LinkReview {
     this.result.dataset.status = data.estado;
     const heading = this.text('h4', reported ? 'Este enlace tiene una amenaza reportada' : 'No se encontraron reportes de amenazas');
     heading.tabIndex = -1;
-    const explanation = reported
-      ? 'Google Safe Browsing identifica posibles amenazas asociadas a esta dirección.'
-      : 'Google Safe Browsing no devolvió alertas para esta dirección en la consulta. Un enlace nuevo o aún no detectado también puede ser peligroso.';
+    const explanation = 'La dirección no aparece en los reportes consultados. Esto no confirma que sea segura.';
     const action = reported
       ? 'No abras el enlace ni introduzcas datos o hagas pagos. Accede al servicio desde su aplicación o escribiendo su dirección conocida.'
-      : 'No uses este resultado como autorización para entrar. Si el mensaje pide claves, códigos o dinero, verifica la petición desde la aplicación del servicio o con un contacto que ya conozcas.';
-    this.result.append(heading, this.text('p', explanation));
+      : 'Si el mensaje pide contraseñas, códigos o dinero, confirma la solicitud directamente con la persona o entidad antes de continuar.';
+    this.result.append(heading);
+    if (!reported) this.result.append(this.text('p', explanation));
     if (reported) {
       const labels = {MALWARE: 'Posible software malicioso', SOCIAL_ENGINEERING: 'Posible phishing o engaño', UNWANTED_SOFTWARE: 'Posible software no deseado', POTENTIALLY_HARMFUL_APPLICATION: 'Posible aplicación dañina', OTRA_AMENAZA: 'Otra amenaza reportada'};
       const list = document.createElement('ul');
@@ -138,19 +141,19 @@ class LinkReview {
     this.result.append(this.text('h5', 'Qué hacer ahora'), this.text('p', action));
     const details = document.createElement('details');
     details.className = 'link-technical';
-    details.append(this.text('summary', 'Dirección consultada y alcance'));
+    details.append(this.text('summary', 'Ver detalles de la revisión'));
     details.append(this.text('p', address, 'link-confirmed-address'), this.text('p', provenance, 'link-provenance'));
     const time = new Intl.DateTimeFormat('es-PA', {dateStyle: 'medium', timeStyle: 'short'}).format(new Date(data.consultado_en));
-    details.append(this.text('p', `Consulta a Google Safe Browsing: ${time}. Puede reutilizarse temporalmente una respuesta vigente para evitar consultas repetidas.`));
-    details.append(this.text('p', 'No abrimos la página ni comprobamos su contenido, disponibilidad, redirecciones o destinos ocultos. El servicio puede omitir amenazas o señalar páginas por error.'));
+    details.append(this.text('p', `Fecha de consulta: ${time}.`));
+    details.append(this.text('p', 'La revisión consulta reportes asociados al enlace; no visita la página ni verifica el contenido al que pueda redirigir.'));
     details.append(this.sourceLink('Qué significan phishing y engaño', 'https://developers.google.com/search/docs/monitor-debug/security/social-engineering'));
     details.append(this.text('p', ' '));
     details.append(this.sourceLink('Qué significa software malicioso', 'https://developers.google.com/search/docs/monitor-debug/security/malware'));
     this.result.append(details);
     if (reported) {
-      this.result.append(this.sourceLink('Advisory provided by Google', 'https://safebrowsing.google.com/'));
+      this.result.append(this.text('p', 'Un reporte puede contener errores.', 'link-provenance'), this.sourceLink('Advisory provided by Google', 'https://safebrowsing.google.com/'));
     } else {
-      this.result.append(this.text('p', 'Fuente consultada: Google Safe Browsing.', 'link-provenance'));
+      this.result.append(this.text('p', 'Reportes: Google Safe Browsing.', 'link-provenance'));
     }
     this.result.hidden = false;
     heading.focus({ preventScroll: true });

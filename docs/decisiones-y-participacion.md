@@ -626,10 +626,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Comprobación del asistente: credencial detectada como booleano y consultas reales HTTP200 a Safe Browsing mediante MCP. Dirección pública oficial de ensayo de phishing: amenaza_reportada/SOCIAL_ENGINEERING; example.com: sin_reportes. No se abren esos destinos ni se llama Gemini. Se comprueba además POST local real con CSRF, sin simulaciones de proveedor. No acredita eficacia exhaustiva, seguridad de example.com o configuración de cuota/facturación.
 - Primer intento real falló de forma cerrada: el adaptador esperaba JSON y el proveedor devolvió protobuf. Se corrige lectura binaria acotada y se añaden fixtures de regresión, sin dependencias. Se conserva fallo inicial en evidencia, no se atribuye a la configuración de Eric. PR #33 continúa abierto, con commit/push/revisión; sin merge, compras o publicación. Revisión humana del registro pendiente.
 
+## H-092 — Textos de enlace orientados al usuario
+
+- registrado_en: 2026-12-12T14:41:05-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: corrección de interfaz; paráfrasis fiel: funcionalidad aceptada, pero los textos parecen de testing/equipo y repiten límites disminuyendo confianza. Solicita encabezado que anuncie enlace encontrado, comprobación de escritura sin «elige una», retirar explicación operativa redundante y mejorar textos posteriores. Acepta conservar aviso de envío y advertencias de privacidad.
+- Se concreta redacción breve: encabezado singular/plural según candidatos, pregunta si no hay ninguno; instrucción para comprobar dirección. Resultado prioriza reporte/acción; ausencia de reportes mantiene una sola aclaración de que no confirma seguridad. Detalles técnicos/cache se reducen y alcance queda desplegable. Transferencia/privacidad y precisión/atribución del proveedor se conservan sin repetición extensa. No se cambia funcionalidad, API, clasificación o proveedor.
+- Mismo PR #33 abierto; autorización previa de edición/commit/push aplicable, sin merge o compras. Autor: Codex principal. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-092 (siguiente correlativo)
+ID: H-093 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
