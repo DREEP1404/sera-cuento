@@ -4,7 +4,7 @@
 
 - Mensaje de carga breve sin rótulo en mayúsculas ni advertencia repetida.
 - Resultado dividido en nivel/explicación, acciones, señales y entrada/límites; citas y explicaciones visibles, límites/fuentes desplegables.
-- Presentación adaptable y referencias conocidas del catálogo; sin modificar clasificador, APIs ni dependencias. Revisión de enlaces continúa en planificación.
+- Ajuste H-084: un único cuadro exterior sin divisores internos; presentación adaptable y referencias conocidas del catálogo; sin modificar clasificador, APIs ni dependencias. Revisión de enlaces continúa en planificación.
 
 
 ## 2026-12-11 — Marco de recorte móvil y ajustable (H-079)

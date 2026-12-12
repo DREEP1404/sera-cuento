@@ -9,3 +9,5 @@
 - 61 pruebas Python aprobadas; seis pruebas Node de geometría existentes aprobadas. Una aserción textual se actualiza para comprobar el aviso de ausencia de garantía en vez del título anterior. Sintaxis JS/diff correctos.
 
 La explicación del nivel y los hallazgos siguen siendo los devueltos por el backend. No se modifica la decisión ni se inventa un criterio para justificarla. No se prueban Safari/Firefox ni eficacia con usuarios. Los avisos del detector por Jinja/imágenes ocultas se distinguen de recursos rotos visibles; no se silencian.
+
+H-084 / AI-053: se repitió el recorrido sobre un único cuadro sin líneas internas. Capturas y JSON actualizados; versiones anteriores conservadas por Git. Seis anchos sin overflow ni errores, citas visibles, desplegables/teclado/visor y ocho respuestas interceptadas sin Gemini. Solo CSS y documentación cambiaron en este refinamiento.

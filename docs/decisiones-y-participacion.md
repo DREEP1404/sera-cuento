@@ -578,10 +578,15 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se concretan cuatro bloques con nivel/explicación, acciones, señales y entrada/límites; dos columnas superiores y orden único en móvil. Se reutilizan explicación, citas, recomendaciones y referencias de la respuesta; no se cambian reglas, niveles ni APIs. Fuentes fijas documentadas, nunca enlaces arbitrarios del mensaje. Se preservan edición, nuevo análisis y visor/recorte. Autor material: asistente principal Codex; sin delegación en esta unidad ni aprobación humana atribuida.
 - Rama ui/resultado-claro desde origin/main; PR #31 seguía abierto y no se incorpora a este cambio independiente. H-080/H-081 y AI-051 se conservan en su rama/PR, sin renumerarlos. Revisión humana del registro pendiente.
 
+## H-084 — Un solo cuadro sin rayas internas
+
+- registrado_en: 2026-12-12T04:31:53-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Corrección de diseño (paráfrasis): dejar todo el resultado del análisis en un solo cuadro y quitar las rayas. Motivo: prefiere esa presentación; no expresa otro motivo.
+- Sustituye la separación en cuatro tarjetas de H-083: un contenedor exterior, sin bordes de secciones ni separadores horizontales. Se conservan columnas adaptables, espacios, citas/explicaciones visibles y límites/fuentes desplegables. Ajuste en el mismo PR #32 abierto; sin modificar clasificador ni implementar enlaces. Autor material: Codex principal, sin delegación. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-084 (siguiente correlativo)
+ID: H-085 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
