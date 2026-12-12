@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 2026-12-12 — Reportes de phishing/malware (H-090)
+
+- Sustituye comparación/cuatro entidades por Google Safe Browsing v5 mediante MCP revisar_reputacion_enlace; sin abrir destinos. Confirmación del envío de URL completa y Privacidad actualizada, sin nueva pantalla o dependencias.
+- Tres estados claros, amenaza y acción/ausencia de reportes/fallo, atribución/fecha y caché técnica; sin etiqueta seguro ni modificar riesgo. Clave propia y prueba real pendientes de configuración humana.
+
 ## 2026-12-12 — Estructura y comparación de enlaces (H-089)
 
 - Confirmación/corrección o enlace original, selección de entidad y revisión en el mismo resultado. Candidatos de la entrada/transcripción existente, sin otra llamada Gemini.

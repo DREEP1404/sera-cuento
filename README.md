@@ -4,9 +4,11 @@ Primera versión local de una aplicación universitaria de orientación sobre po
 
 ## Revisión opcional de enlaces
 
-Desde el resultado del análisis se puede confirmar/corregir una dirección o pegar el original y elegir Banco General, Banistmo, Caja de Ahorros, UTP u Otra. La herramienta MCP revisar_estructura_enlace separa estructura y compara con referencias locales; no abre destinos ni consulta reputación, DNS, certificados o disponibilidad. No añade llamadas Gemini ni cambia el riesgo del mensaje.
+Desde el resultado puedes confirmar/corregir una URL o pegar el original para consultar reportes de phishing/malware mediante MCP y Google Safe Browsing v5, sin abrir la página. Se retira la comparación de cuatro dominios. Resultados: amenaza reportada, sin reportes o consulta no completada. Sin reportes no es seguro. No cambia el clasificador ni añade llamadas Gemini.
 
-Hasta8candidatos HTTP/HTTPS/www y 2.048 caracteres por dirección. Unicode en host requiere representación ASCII; para dominios ajenos al catálogo se muestra host completo, sin adivinar dominio registrable. Pegar manualmente sigue disponible si no se detecta el enlace. [Uso](docs/guia-de-uso.md), [API](specs/api.md), [fundamento](docs/investigacion/revision-estructura-enlaces.md) y [evidencia](docs/evidencias/revision-enlaces/README.md).
+Requiere habilitar Safe Browsing API en Google Cloud y una clave autorizada para ese servicio en SAFE_BROWSING_API_KEY (variable de usuario Windows o del proceso; no archivo .env). No mostrarla ni subirla a GitHub. La clave Gemini no habilita el servicio. Uso no comercial gratuito según la documentación del proveedor, sujeto a cuota; no se autoriza facturación. No se ha comprobado una consulta real hasta que el director configure la clave.
+
+La dirección completa se envía a Google después de confirmar, con aviso de no enviar URLs privadas/con datos personales. No se envía captura/mensaje completo a Safe Browsing. Caché temporal acotada en memoria, sin historial/disco. [API](specs/api.md), [fundamento](docs/investigacion/revision-estructura-enlaces.md) y [evidencia](docs/evidencias/revision-enlaces/README.md).
 
 ## Estado actual
 

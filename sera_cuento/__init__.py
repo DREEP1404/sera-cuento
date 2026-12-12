@@ -7,7 +7,8 @@ from flask import Flask, jsonify, redirect, render_template, request, session, u
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from .engine import Engine, TechnicalError
-from .link_structure import LinkInputError, extract_candidates, review_structure
+from .link_structure import LinkInputError, extract_candidates
+from .link_reputation import validate_address
 from .link_client import load_link_review, validate_review
 from .ocr import InvalidImage, OCRUnavailable, extract_text, ocr_available
 
@@ -100,20 +101,28 @@ def create_app(config=None, engine=None):
 
     @app.post(LINK_API_PATH)
     def review_link():
-        allowed = {'csrf_token', 'direccion', 'entidad', 'confirmado'}
+        allowed = {'csrf_token', 'direccion', 'confirmado'}
         if request.files or set(request.form) != allowed or any(len(request.form.getlist(key)) != 1 for key in allowed):
-            return input_error('Envía una dirección, una entidad y su confirmación, sin archivos ni campos extra.', 422)
+            return input_error('Envía una dirección y su confirmación de envío a Google Safe Browsing, sin archivos ni campos extra.', 422)
         if request.form['confirmado'] != 'si':
             return input_error('Confirma que la dirección coincide con la que quieres revisar.', 422)
-        address, entity = request.form['direccion'], request.form['entidad']
+        address = request.form['direccion']
         try:
-            review_structure(address, entity)
+            validate_address(address)
         except LinkInputError as error:
             return input_error(str(error), 422)
         if not link_busy.acquire(blocking=False):
             return jsonify(estado='no_disponible', mensaje='Ya se está revisando una dirección. Espera y vuelve a intentarlo.'), 429
         try:
-            return jsonify(validate_review(link_loader(address, entity), address, entity))
+            result = validate_review(link_loader(address), address)
+            if result['estado'] == 'no_disponible':
+                messages = {
+                    'sin_configurar': 'La consulta de reportes todavía no está configurada. No se revisó el enlace.',
+                    'acceso_denegado': 'El servicio no autorizó la consulta. No se revisó el enlace; vuelve a intentarlo más tarde.',
+                    'cuota_agotada': 'Se alcanzó el límite de consultas. No se revisó el enlace; vuelve a intentarlo más tarde.',
+                }
+                return jsonify(estado='no_disponible', mensaje=messages.get(result['motivo'], 'No pudimos consultar los reportes. Vuelve a intentarlo más tarde; no hay una conclusión sobre el enlace.')), 503
+            return jsonify(result)
         except Exception:
             return jsonify(estado='no_disponible', mensaje='No pudimos completar la revisión por un problema técnico. La dirección se conserva para reintentar; no se comprobó su disponibilidad.'), 503
         finally:

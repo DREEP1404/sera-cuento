@@ -1,3 +1,20 @@
+# Consulta de reportes de enlaces — estado vigente H-090
+
+Eric descarta la comparación de dominios; las referencias anteriores se conservan debajo como investigación histórica. La integración actual consulta Google Safe Browsing v5 sin abrir destinos.
+
+Fuentes originales consultadas el 12 de diciembre de 2026:
+- https://developers.google.com/safe-browsing/reference/rest/v5/urls/search : GET endpoint fijo, hasta50URLs (la app envía una),200 vacío significa sin coincidencias, no404; cacheDuration debe respetarse con y sin amenazas. Las coincidencias pueden ser expresiones de host/ruta, no idénticas a la URL enviada.
+- https://developers.google.com/safe-browsing/reference : urls.search envía dirección en claro al proveedor; hashes.search requiere canonización/expresiones/caché más complejos y no se implementa.
+- https://developers.google.com/safe-browsing/reference/Appropriate.Usage : APIs gratuitas/no comerciales con cuotas, advertencias calificadas, atribución y explicación de falsos positivos/negativos.
+- https://developers.google.com/safe-browsing/terms : avisar antes de uso, no mostrar como inseguro un reporte sin actualización dentro de30min; Google puede usar/compartir URLs y datos asociados. No se promete confidencialidad o retención cero del proveedor.
+- https://developers.google.com/safe-browsing/reference/rpc/google.security.safebrowsing.v5 : enums de amenaza; phishing dentro de SOCIAL_ENGINEERING.
+
+Reglas propias: tres estados y acciones breves; no etiqueta seguro, porcentaje o cambio de riesgo. HTTP/HTTPS explícito, sin credenciales/ambigüedad y longitud2.048. Fuente fija y versión .2, caché128 en memoria por hash sin URL en claro; no alertas mayores30min aunque TTL proveedor siga vigente. Confirmación previa de envío, no consultas automáticas desde la captura, no mensaje/captura al servicio.
+
+Pendientes: clave/activación y prueba real de API; eficacia/cobertura con usuarios/datos representativos. Pruebas simuladas verifican contratos, no reputación real ni exhaustividad. No abrir páginas, seguir redirecciones o comprobar existencia. El servicio puede no conocer un fraude nuevo y puede marcar erróneamente una página legítima.
+
+## Historial de la propuesta de comparación (sustituida)
+
 # Fundamento de la revisión estructural
 
 H-088/H-089; referencias verificadas el 12 de diciembre de 2026. Catálogo/algoritmo 2026-12-12.1. Herramienta local determinista; no verifica reputación o estado remoto de la página.

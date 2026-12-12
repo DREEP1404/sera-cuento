@@ -60,3 +60,7 @@ Actualización H-078: Eric autoriza su implementación en un PR nuevo. Recorte l
 ### PF-02 — Actualización H-089, 12 de diciembre de 2026
 
 La etapa estática deja de ser solo propuesta: estructura y comparación local con cuatro referencias, integrada en el resultado mediante MCP y confirmación del usuario. Reputación externa, DNS/registro/certificados, disponibilidad, redirecciones y visita aislada continúan sin implementar ni autorizar. PF-03 de orientación posterior sigue en su PR #31 abierto al iniciar esta unidad; no se borra su historia.
+
+## Actualización H-090 — Reportes en lugar de comparación
+
+La comparación de dominios/cuatro entidades descrita previamente queda sustituida. Dentro del análisis, confirmar/corregir/pegar URL con HTTP/HTTPS y pulsar «Confirmar y consultar reportes» envía la dirección completa a Google Safe Browsing por MCP, sin abrirla. Captura ampliable y sin reparación de transcripción. Amenaza reportada/sin reportes/fallo separados, fecha, acción y atribución; no garantía de seguridad. SAFE_BROWSING_API_KEY y activación del servicio por Eric pendientes; ver README/specs/api.md. La visita/contenido/redirecciones siguen futuras, no implementadas. RF-09/CA-23/AI-058; tests/test_link_reputation.py y evidencia actual.

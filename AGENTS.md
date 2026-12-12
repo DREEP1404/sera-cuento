@@ -53,3 +53,5 @@ Para trabajo de HTML/CSS/JavaScript de la aplicación, consultar las skills inst
 - `.agents/skills/impeccable/SKILL.md`: refinamiento visual y comprobación en navegador.
 
 Mantener los recursos de cada skill junto a su SKILL.md. Procedencias, commits y hashes en `.agents/skills/sources.json`. Son herramientas del desarrollo, no dependencias de ejecución de la aplicación. Respetar siempre las decisiones de Eric y el alcance autorizado; no activar hooks, publicar, añadir analítica ni contratar servicios por una recomendación de estas skills.
+
+Actualización H-090: Eric sustituye la comparación local de dominios por consulta opcional de reportes de phishing/malware sin abrir destinos. Integración Google Safe Browsing v5/MCP en el mismo PR #33, con confirmación del envío de dirección completa, privacidad, pruebas y documentación; sin compras, navegación o merge automático.

@@ -54,3 +54,7 @@ En el resultado, abre «Revisar un enlace». Si se detectaron direcciones, elige
 Selecciona la entidad que dice representar el mensaje y pulsa «Confirmar y revisar». Verás el host, referencia cuando existe y el resultado de comparación. «Ver estructura y observaciones» muestra protocolo, puerto, ruta y límites/fuentes. Puedes editar para repetir; el resultado anterior deja de ser válido. Al analizar otro mensaje se limpia esta revisión.
 
 Coincidir no garantiza seguridad; diferir no confirma fraude. Para otra entidad, solo se muestra estructura. No se abre la página ni se comprueba reputación o si fue eliminada; no hay otra llamada a Gemini. No pegues enlaces privados con códigos o contraseñas.
+
+## Actualización H-090 — Reportes en lugar de comparación
+
+La comparación de dominios/cuatro entidades descrita previamente queda sustituida. Dentro del análisis, confirmar/corregir/pegar URL con HTTP/HTTPS y pulsar «Confirmar y consultar reportes» envía la dirección completa a Google Safe Browsing por MCP, sin abrirla. Captura ampliable y sin reparación de transcripción. Amenaza reportada/sin reportes/fallo separados, fecha, acción y atribución; no garantía de seguridad. SAFE_BROWSING_API_KEY y activación del servicio por Eric pendientes; ver README/specs/api.md. La visita/contenido/redirecciones siguen futuras, no implementadas. RF-09/CA-23/AI-058; tests/test_link_reputation.py y evidencia actual.

@@ -613,10 +613,17 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Nueva herramienta MCP real revisar_estructura_enlace; sin otra llamada Gemini. URL/entidad se envían al backend y subproceso locales únicamente después de confirmar; no se hacen enlaces clicables con la dirección inspeccionada. Fuente/correspondencia no acredita legitimidad. Rama feat/revision-estructura-enlaces desde origin/main después de comprobar #32 integrado. #31 seguía abierto: no se elimina su contenido ni se incorpora a esta rama; el servidor actual conserva obtener_criterios y añade la herramienta nueva. Su futura integración requiere resolver los cambios comunes sin borrar herramientas.
 - Autor material/revisor: Codex principal, sin delegación en esta unidad; no aprobación humana atribuida. Revisión humana del registro pendiente.
 
+## H-090 — Sustituir comparación por reportes de amenazas
+
+- registrado_en: 2026-12-12T13:45:37-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: rechazo y corrección de alcance; paráfrasis: la comparación limitada y la posibilidad de un proveedor legítimo complican la decisión. Solicita mejorarla y después precisa literalmente «que ya no compare dominios que revise el link».
+- El asistente ofrece consulta de reportes sin abrir destino o consulta más visita aislada. Eric elige explícitamente «Consultar reportes de phishing y malware sin abrir la página (recomendado para empezar)». Se sustituye H-088/H-089 en cuanto al motor/comparación, no la confirmación de captura ni la integración en el analizador. No se autoriza navegación, compras o publicación.
+- El asistente concreta Google Safe Browsing v5 para el proyecto no comercial; Eric informa que no tiene habilitada la API y pide instrucciones mientras se prepara la integración. Clave nueva SAFE_BROWSING_API_KEY, fuera del repositorio. No se atribuye configuración, aceptación de términos o respuesta real del proveedor aún no comprobada. Consulta envía dirección completa a Google, con aviso previo y actualización de Privacidad; no captura ni mensaje completo.
+- Resultado: amenaza_reportada, sin_reportes o no_disponible. Sin reportes no es seguridad; errores no se presentan como ausencia de amenazas. No se cambia nivel del analizador. Comparación/cuatro entidades retiradas del código y pantalla; su historial se conserva en commits y registros. Continúa PR #33 abierto, con título/cuerpo actualizados, sin merge automático. Autor material: Codex principal; revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-090 (siguiente correlativo)
+ID: H-091 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

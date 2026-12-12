@@ -48,8 +48,8 @@ La aplicación no escribe mensajes/capturas como historial ni registra respuesta
 
 Véanse [API](../specs/api.md), [arquitectura](../specs/architecture.md) y [pruebas](../tests/test_engine.py). No se ha añadido almacenamiento ni se ha cambiado el contrato al documentarlo.
 
-## Dirección confirmada y revisión estática (H-089)
+## Enlace confirmado y reportes (H-090)
 
-enlaces_detectados contiene hasta8cadenas literales temporales; no tabla nueva. La dirección y entidad se guardan solo en el estado del formulario/petición/subproceso local. No se añaden historial, archivos de usuarios, base de datos o analítica. La sesión firmada sigue conteniendo token CSRF, no enlaces. No se registran cuerpos/errores de transporte; no se promete retención cero de bibliotecas o de la memoria de proceso.
+Entrada HTTP: csrf_token/direccion/confirmado. No entidad, archivos o mensajes adicionales. MCP direccion/version, respuesta estado/version/proveedor/direccion_sha256/tipos/consultado_en/cache_segundos/motivo. Esquema completo en specs/api.md. Dirección literal permanece en UI/memoria del procesamiento; hash de caché no es anonimización garantizada.
 
-El catálogo de cuatro referencias es código versionado con fecha/fuente, no una whitelist de seguridad. La respuesta distingue estructura, correspondencia, observaciones y límites; no crea un nuevo dictamen del clasificador. La dirección completa y ruta pueden contener datos personales; el desglose omite valores de query/fragmento, sin llamarlo anonimización.
+No base de datos o historial. Caché transitoria acotada de hash y respuesta sin URL en claro hasta TTL proveedor, desaparece al cerrar. Google recibe dirección completa y tiene sus propias condiciones. Las evidencias de comparación previa son historia, no salida actual.

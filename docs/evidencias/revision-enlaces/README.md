@@ -1,3 +1,12 @@
+# Evidencia vigente — reportes H-090
+
+- reputacion/mcp.json: stdio real con proveedor deshabilitado identifica obtener_criterios/revisar_reputacion_enlace y ausencia de herramienta vieja; sin clave produce no_disponible, entrada inválida rechazada. No acredita respuesta Google real.
+- reputacion/navegador.json: Chromium cinco anchos sin overflow/errores/solicitudes externas del navegador. Consulta local real sin clave devuelve503, no sin_reportes. Amenaza/no reportes/cuota/respuesta tardía simulados expresamente; sin Gemini/capturas personales. Capturas de estados sintéticos inspeccionadas; aviso previo se acorta después, sin cambio de distribución.
+-90 pruebas Python vigentes (incluyen proveedor httpx simulado, parsers, claves/errores, tamaños, caché/vigencia/hash, confirmación/CSRF/concurrencia), seis Node del recorte. No mide exactitud o cobertura del proveedor. Nueva integración con Google pendiente hasta activar servicio y clave.
+- Detector una vez: limitaciones conocidas Jinja/stylesheet y previews ocultos dinámicos, jerarquía aparente sin CSS; cadencia del aviso acortada sin eliminar información. Sin suprimir reglas. No Safari/Firefox/usuarios.
+
+## Evidencias históricas de comparación (sustituidas, no describen la versión actual)
+
 # Evidencia de revisión local de enlaces
 
 - mcp-real.json: stdio real lista obtener_criterios y revisar_estructura_enlace; preserva versión del catálogo, comprueba mismatch, input inválido y cliente de coincidencia. #31 seguía abierto; no se afirma que su herramienta de orientación estuviera en main.

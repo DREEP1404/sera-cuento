@@ -32,3 +32,7 @@ El [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) registra el flujo.
 | Confirmar/corregir/original, entidad y captura ampliable | link-review.js/css, index.html y app.js | navegador.json y capturas |
 
 RF-09, CA-23 y AI-057; no se modifica RF-03 ni se añade un porcentaje de seguridad.
+
+## Actualización H-090 — Reportes en lugar de comparación
+
+La comparación de dominios/cuatro entidades descrita previamente queda sustituida. Dentro del análisis, confirmar/corregir/pegar URL con HTTP/HTTPS y pulsar «Confirmar y consultar reportes» envía la dirección completa a Google Safe Browsing por MCP, sin abrirla. Captura ampliable y sin reparación de transcripción. Amenaza reportada/sin reportes/fallo separados, fecha, acción y atribución; no garantía de seguridad. SAFE_BROWSING_API_KEY y activación del servicio por Eric pendientes; ver README/specs/api.md. La visita/contenido/redirecciones siguen futuras, no implementadas. RF-09/CA-23/AI-058; tests/test_link_reputation.py y evidencia actual.
