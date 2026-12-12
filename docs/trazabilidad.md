@@ -38,3 +38,13 @@ RF-09, CA-23 y AI-057; no se modifica RF-03 ni se añade un porcentaje de seguri
 La comparación de dominios/cuatro entidades descrita previamente queda sustituida. Dentro del análisis, confirmar/corregir/pegar URL con HTTP/HTTPS y pulsar «Confirmar y consultar reportes» envía la dirección completa a Google Safe Browsing por MCP, sin abrirla. Captura ampliable y sin reparación de transcripción. Amenaza reportada/sin reportes/fallo separados, fecha, acción y atribución; no garantía de seguridad. SAFE_BROWSING_API_KEY y activación del servicio por Eric pendientes; ver README/specs/api.md. La visita/contenido/redirecciones siguen futuras, no implementadas. RF-09/CA-23/AI-058; tests/test_link_reputation.py y evidencia actual.
 
 H-091: después de la configuración de Eric se comprueban respuestas reales en dos direcciones públicas de prueba, por MCP y HTTP local, sin visitarlas. El pendiente anterior de activación/prueba inicial queda resuelto; no acredita exhaustividad/eficacia o seguridad de otros enlaces. Evidencias en reputacion/consulta-real-mcp.json y consulta-real-http.json.
+
+## H-095/H-096 — Issues vinculadas y cierre pendiente
+
+| Issue | Cambio | Estado comprobado |
+| --- | --- | --- |
+| #35 | PR #33: reportes de enlaces y presentación asociada | Cerrada/completada, PR integrado por Eric |
+| #36 | PR #34: textos globales | Abierta, PR con base main sin conflictos; integración pendiente |
+| #37 | PR #31: orientación Ya respondí | Abierta, implementación existente con conflictos de integración |
+
+Registro retrospectivo, sin fingir que las issues precedían al trabajo. No se reabren tareas previas cerradas ni se afirma gestión de Projects. Prioridad de cierre: integrar limpieza, actualizar/verificar orientación existente y comprobar demo completa; sin funciones nuevas o aprobación académica atribuida.
