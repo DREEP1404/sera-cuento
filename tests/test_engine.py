@@ -111,7 +111,7 @@ class CoordinatorTests(unittest.TestCase):
         self.assertNotIn(invented, repr(result))
         self.assertEqual(result['hallazgos'][0]['evidencia'], 'https://acceso-campus.example/')
         self.assertEqual(result['nivel_riesgo'], 'medio')
-        self.assertIn('No verificamos', result['hallazgos'][0]['limitaciones'])
+        self.assertIn('terminación de un enlace', result['hallazgos'][0]['limitaciones'])
         self.assertTrue(result['hallazgos'][0]['fuentes'])
         self.assertNotIn('Inconsistencia visible', result['explicacion'])
         self.assertIn('no demuestra una inconsistencia', result['hallazgos'][0]['explicacion'])

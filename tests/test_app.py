@@ -57,7 +57,7 @@ class AppContractTests(unittest.TestCase):
         response = self.client.get('/')
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'csrf_token', response.data)
-        self.assertIn('Una orientación, no una garantía.', response.get_data(as_text=True))
+        self.assertIn('no certifica que un mensaje sea auténtico', response.get_data(as_text=True))
 
     def test_legacy_help_redirects_to_home_without_analysis(self):
         response = self.client.get('/como-funciona')

@@ -252,11 +252,11 @@ class CaptureCropper {
       canvas.width = width;
       canvas.height = height;
       const context = canvas.getContext('2d');
-      if (!context) throw new Error('No se pudo preparar el recorte.');
+      if (!context) throw new Error('No pudimos recortar la imagen. Inténtalo de nuevo.');
       context.drawImage(this.image, x, y, width, height, 0, 0, width, height);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       if (!this.isCurrent(generation)) return;
-      if (!blob) throw new Error('No se pudo generar el recorte. Puedes intentarlo de nuevo.');
+      if (!blob) throw new Error('No pudimos crear la imagen recortada. Inténtalo de nuevo.');
       if (blob.size > 5 * 1024 * 1024) throw new Error('El recorte supera los 5 MiB. Elige un área más pequeña o cancela para cambiar la captura.');
       const stem = this.file.name.replace(/\.[^.]+$/, '').slice(0, 150);
       const file = new File([blob], `${stem}-recorte.png`, { type: 'image/png' });

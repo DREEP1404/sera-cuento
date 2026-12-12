@@ -100,6 +100,34 @@ def validate_output(payload, text):
     except (ValidationError, ValueError, TypeError):
         raise TechnicalError("respuesta_invalida") from None
 
+PUBLIC_LABELS = {
+    'I-01': 'solicitud de contraseñas o códigos', 'I-02': 'pago previo para recibir un premio',
+    'I-03': 'presión para actuar con urgencia', 'I-04': 'identidad que conviene verificar',
+    'I-05': 'enlace que conviene revisar junto con la solicitud', 'I-06': 'condiciones de pago preocupantes',
+    'I-07': 'beneficio extraordinario condicionado', 'I-08': 'contradicciones en el mensaje',
+}
+PUBLIC_EXPLANATIONS = {
+    'I-01': 'Se pide entregar a otra persona contraseñas o códigos que permiten acceder a una cuenta.',
+    'I-02': 'Se condiciona la entrega de un premio a que pagues primero.',
+    'I-03': 'La presión para responder deprisa puede dificultar que compruebes lo que te piden.',
+    'I-04': 'El mensaje se apoya en una identidad que conviene confirmar por otra vía.',
+    'I-05': 'La presencia de un enlace no demuestra una inconsistencia ni confirma que sea peligroso. Revisa también qué te pide hacer el mensaje.',
+    'I-06': 'Las condiciones de pago merecen una comprobación antes de transferir dinero.',
+    'I-07': 'Se promete un beneficio extraordinario a cambio de una acción o de información.',
+    'I-08': 'Hay afirmaciones que no encajan entre sí y conviene aclarar antes de actuar.',
+}
+PUBLIC_NOTES = {
+    'I-01': 'Una recomendación de no compartir claves o el uso de tu propia cuenta no equivalen a pedir que entregues tus claves a otra persona.',
+    'I-02': 'Una compra con un precio acordado es distinta de un premio que exige un pago previo.',
+    'I-03': 'Una fecha de entrega o un recordatorio cotidiano no bastan para considerar peligrosa una solicitud.',
+    'I-04': 'El nombre, la foto o el logo del remitente no confirman su identidad.',
+    'I-05': 'El aspecto o la terminación de un enlace no bastan para identificar un engaño; importa también qué te piden hacer.',
+    'I-06': 'Una transferencia por un motivo conocido no demuestra una estafa.',
+    'I-07': 'Un descuento o el entusiasmo de un anuncio no bastan para identificar un engaño.',
+    'I-08': 'La ortografía o la apariencia no bastan para evaluar la intención del mensaje.',
+}
+
+
 class Engine:
     def __init__(self, provider=None, criteria_loader=None):
         self.provider = provider if provider is not None else GeminiProvider()
@@ -132,31 +160,20 @@ class Engine:
         # Publish controlled descriptions with the original validated quotes instead.
         # This does not establish that the model selected the right indicator/level.
         if final['estado_analisis'] == 'evidencia_insuficiente':
-            final['causa'] = 'Falta contexto esencial para interpretar la petición del mensaje.'
-            final['explicacion'] = 'No hay información suficiente para ofrecer una evaluación concluyente.'
+            final['causa'] = 'Necesitamos más contexto para entender lo que pide el mensaje.'
+            final['explicacion'] = 'Puedes añadir de qué conversación viene o qué ocurrió antes.'
         elif final['nivel_riesgo'] == 'bajo':
             final['causa'] = ''
-            final['explicacion'] = ('El análisis no identificó señales preocupantes en el contenido recibido. '
-                                    'Esto no confirma que el mensaje o sus enlaces sean seguros.')
+            final['explicacion'] = 'No encontramos solicitudes o señales preocupantes en el mensaje.'
         else:
             final['causa'] = ''
-            names = list(dict.fromkeys(('dirección citada que conviene verificar junto con la petición'
-                                       if f['indicador'] == 'I-05' else catalogue_by_id[f['indicador']]['nombre'])
-                                       for f in final['hallazgos']))
-            final['explicacion'] = ('El análisis señala posibles alertas: ' + '; '.join(names) +
-                                    '. Revisa las citas y verifica la petición por otra vía.')
+            names = list(dict.fromkeys(PUBLIC_LABELS[f['indicador']] for f in final['hallazgos']))
+            final['explicacion'] = ('Señales a revisar: ' + '; '.join(names) +
+                                    '.')
         # Public advice and limitations are controlled, not generated instructions.
         for finding in final["hallazgos"]:
-            finding['explicacion'] = ('Posible señal identificada en la cita: ' +
-                                      catalogue_by_id[finding['indicador']]['nombre'] + '.')
-            if finding['indicador'] == 'I-05':
-                finding['explicacion'] = ('La dirección citada debe interpretarse junto con la petición del mensaje. '
-                                          'Su presencia no demuestra una inconsistencia ni una mala reputación. '
-                                          'Compárala con una dirección que ya conozcas.')
-            finding['limitaciones'] = ('Interpretación del contenido recibido, susceptible de error. '
-                                       'No verificamos identidad, propiedad o reputación de dominios, '
-                                       'ni visitamos enlaces o comprobamos destinos ocultos. ' +
-                                       catalogue_by_id[finding['indicador']]['exclusion'])
+            finding['explicacion'] = PUBLIC_EXPLANATIONS[finding['indicador']]
+            finding['limitaciones'] = PUBLIC_NOTES[finding['indicador']]
             finding["recomendacion"] = catalogue_by_id[finding["indicador"]]["recomendacion"]
             finding["fuentes"] = catalogue_by_id[finding["indicador"]]["fuentes"]
         final.update(recomendaciones=recommendations, advertencia=WARNING, origen=origin,

@@ -1,0 +1,57 @@
+{
+  "baseline": "740e72e66682040d55f58bc08e146cf8c8ff1aee",
+  "cases": [
+    {
+      "case": "I-01",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "I-02",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "I-03",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "I-04",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "I-05",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "I-06",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "I-07",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "I-08",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "bajo",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    },
+    {
+      "case": "insuficiente",
+      "same_model_calls_and_inputs": true,
+      "same_non_prose_fields": true
+    }
+  ],
+  "network_calls": 0,
+  "scope": "Mock providers; compare both passes, protected input/catalogue/draft, and every output field except cause/explanation/per-finding explanation/limits."
+}

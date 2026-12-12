@@ -638,10 +638,36 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se implementa presentación, no procesamiento: texto original enviado se toma del FormData local para mostrarlo de forma literal (no se afirma que sea la versión enmascarada del modelo), imagen activa conserva vista/visor. Estado del desplegable cerrado en cada render/nuevo análisis. Nota de riesgo bajo solo para estado evaluado y nivel bajo; no se renderiza la advertencia API genérica en esa sección. API/clasificador/privacidad antes del envío permanecen iguales.
 - Mismo PR #33 abierto, commit/push/revisión, sin merge o funciones ajenas. Actor material Codex principal. Motivo de Eric: aceptación de simplificación previa; revisión humana del registro pendiente.
 
+## H-094 — Revisión global de textos en PR separado
+
+- registrado_en: 2026-12-12T15:39:25-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: solicitud. Paráfrasis: revisar globalmente textos de resultado y resto del sistema para quitar repeticiones, mensajes técnicos innecesarios y texto de versiones de prueba; sin cambiar funcionalidad y en otro PR.
+- Se crea rama fix/textos-claros-aplicacion sobre H-093/PR #33 aún abierto. PR nuevo usa esa rama anterior como base para mostrar solo esta limpieza; depende de integrar primero #33. No se integra nada automáticamente. Revisión de inicio, carga/resultados, enlaces, errores, recorte, seis tarjetas, privacidad y footer. Plantilla info.html sin referencias/ruta retirada del árbol activo, conservada en Git como historia.
+- Se simplifican textos e información repetida; advertencias de transferencia/datos, límites relevantes, origen real de capturas, precisión/atribución Google y distinción de fallo/evidencia/ausencia de reportes siguen presentes. Prosa final de señales se presenta en lenguaje común después de validación; catálogo, prompts, evidencia, nivel, estados, recomendaciones, campos/API, controles y cuotas no cambian. No se modifica investigación/documentación histórica para ocultar etapas anteriores. No nuevas funcionalidades, dependencias, compras o publicación.
+- Autor/revisor Codex principal, sin delegación o aprobación humana atribuida. Revisión humana del registro pendiente.
+
+## H-095 — Actualizar base y vincular issues de los cambios
+
+- registrado_en: 2026-12-12T17:30:42-05:00; zona America/Panama. ocurrido_en del mensaje: no informado. Actor: Eric. Reporta merge #33 y solicita base main de #34, comprobación de conflictos/Sonar y asociación de issues, autorizando crearlas si hacen falta. GitHub confirma #33 MERGED a las2026-12-12T15:57:28-05:00, commit eedcc30544d540c97cfb0adcc1c5fb4ea9da31a7. Ese dato es de GitHub, no una fecha inferida del mensaje.
+- PR #34 base main verificada CLEAN/MERGEABLE. El análisis Sonar existente del SHA0fbbef5 informó SUCCESS,0nuevas incidencias/aceptadas/hotspots/anotaciones. Se conserva el alcance de textos y no se integra automáticamente. Primer intento de continuar verificaciones se detuvo por límite de uso del revisor automático, no por decisión de riesgo; Eric pidió continuar y el mismo mecanismo autorizado volvió a permitir las operaciones.
+- Issues anteriores #1–#18 ya cerradas pertenecen a etapas previas; no se reabren ni se les atribuyen cambios posteriores. Se crean retrospectivamente #35 para enlaces/#33 y #36 para limpieza/#34, con problema/cambio/comprobación. #35 cerrada completada por merge acreditado, #36 sigue abierta hasta integrar. PRs asociados con referencias explícitas de cierre; no se afirma gestión de tarjetas Projects ni asignación de implementación a Eric.
+
+## H-096 — Consulta sobre finalización y orientación posterior
+
+- registrado_en: 2026-12-12T17:30:42-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Pregunta si basta y aclara que se refiere a si hemos terminado; también pregunta por «Ya contesté, ¿qué hago?». No solicita funciones nuevas ni autoriza merge automático.
+- Se explica que falta cierre de integración, no ampliar alcance. PR #31 contiene implementación de «Ya respondí, ¿qué hago?» con catálogo/MCP y acceso navbar/footer; sigue OPEN y GitHub informa CONFLICTING/DIRTY con main. No está en la rama actual. Su Sonar anterior aprobado no certifica una integración nueva. Se crea retrospectivamente #37 para resolver/verificar esa integración existente, vinculada al PR #31; no se modifica su código ni se afirma integrada.
+- Recomendación del asistente: cerrar #34 y resolver/revisar #31 antes de una comprobación completa de la demo; no añadir más funcionalidades. No se acredita cumplimiento académico exhaustivo o aprobación del profesor. Actor material/revisor de este trabajo: Codex principal, sin delegación. Revisión humana del registro pendiente.
+
+## H-097 — Completar vínculos de las issues antiguas
+
+- registrado_en: 2026-12-12T18:00:06-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud literal: «la demas isues siguen sin prs asigandos.» Se interpreta como asociación de las issues iniciales, no asignación de responsables humanos ni permiso para falsificar historia.
+- Se revisan todas las issues/PRs, archivos cambiados y commits de consolidación. Quince issues completadas tienen ahora commit inicial y PR relacionado: #19 para documentación/verificación de #1/#2/#3/#4/#7/#10/#14/#15/#16; #23→#8, #30→#9, #32→#13, #33→#5/#11 y #34→#12. La implementación inicial fue en commits directos a main; se explicita que estos son PRs de documentación/seguimiento, no PRs originales de implementación.
+- Verificado en closingIssuesReferences: los15vínculos aparecen en GitHub. Dos primeras referencias a PRs de ramas intermedias (#26/#29) no se reflejaban en Desarrollo y se sustituyen como principales por #23/#33, manteniendo las referencias secundarias. Issues ya cerradas no cambian fechas o estados. #6/#17/#18 conservan descarte y nota explícita de ausencia de PR de implementación; no se crea cobertura ficticia.
+- Solo metadatos GitHub y documentación/trazabilidad. No modificaciones de aplicación, nuevas funcionalidades, merges, asignaciones de implementación a Eric o movimientos Projects afirmados. Actor material/revisor Codex principal, sin delegación. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-094 (siguiente correlativo)
+ID: H-098 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado
