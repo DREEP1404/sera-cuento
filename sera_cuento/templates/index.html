@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='fonts/poppins.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='ui.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='analysis-result.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='capture-viewer.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='capture-crop.css') }}">
   <script src="{{ url_for('static', filename='capture-crop.js') }}" defer></script>
@@ -74,26 +75,26 @@
         </section>
         <section id="loading-region" class="loading-panel card" aria-labelledby="loading-heading" hidden>
           <div class="loading-spinner" aria-hidden="true"></div>
-          <p class="eyebrow">Análisis en curso</p>
-          <h2 id="loading-heading" tabindex="-1">Tu texto se está analizando</h2>
-          <p id="progress" role="status" aria-live="polite">Estamos revisando posibles señales de estafa. Esto puede tardar unos segundos.</p>
-          <p class="muted">El análisis orienta sobre el contenido; no confirma la identidad del remitente ni visita enlaces.</p>
+          <h2 id="loading-heading" tabindex="-1">Estamos analizando tu mensaje</h2>
+          <output id="progress" aria-live="polite">Revisamos el texto y las posibles señales de estafa. Esto puede tardar unos segundos.</output>
         </section>
-        <section id="result-region" class="result-panel card" aria-labelledby="result-heading" hidden>
-          <div class="result-toolbar"><h2 id="result-heading" tabindex="-1">Resultado orientativo</h2><div class="result-actions"><button id="reset-button" class="primary-button" type="button"><span aria-hidden="true">↻</span>Analizar otro mensaje</button><button id="edit-button" class="text-button" type="button">Editar contenido</button></div></div>
+        <section id="result-region" class="result-panel" aria-labelledby="result-heading" hidden>
+          <div class="result-toolbar"><h2 id="result-heading" tabindex="-1">Resultado del análisis</h2><div class="result-actions"><button id="reset-button" class="primary-button" type="button"><span aria-hidden="true">↻</span>Analizar otro mensaje</button><button id="edit-button" class="text-button" type="button">Editar contenido</button></div></div>
           <div id="result-content" hidden>
             <div class="result-grid">
-              <div class="result-overview">
-                <p id="result-state" class="eyebrow"></p>
-                <div id="risk-banner" class="risk-banner"><span id="risk-caption">Riesgo orientativo</span><h3 id="risk-label"></h3></div>
-                <p id="result-cause" class="result-cause"></p><p id="result-explanation" class="result-explanation"></p>
+              <section class="result-overview result-block" aria-labelledby="risk-caption">
+                <div id="risk-banner" class="risk-banner"><h3 id="risk-caption">Nivel de riesgo</h3><p id="risk-label"></p></div>
+                <p id="result-state" class="result-state" hidden></p>
+                <h3 id="result-reason-title" class="subheading">Qué significa este resultado</h3>
+                <p id="result-cause" class="result-cause" hidden></p><p id="result-explanation" class="result-explanation" hidden></p>
+              </section>
+              <section id="recommendations-section" class="recommendations-section result-block" aria-labelledby="recommendations-title"><h3 id="recommendations-title" class="subheading">Qué puedes hacer ahora</h3><ul id="recommendations" class="recommendations"></ul></section>
+              <section id="findings-section" class="result-block result-wide" aria-labelledby="findings-title"><h3 id="findings-title" class="subheading">Señales encontradas</h3><div id="findings"></div></section>
+              <section class="result-block result-wide" aria-labelledby="input-limits-title">
+                <h3 id="input-limits-title" class="subheading">Mensaje revisado y límites</h3>
                 <p id="result-warning" class="result-warning"></p>
-                <details class="processing-details"><summary>Entrada y límites del análisis</summary><p id="result-origin" class="muted"></p><p id="result-protection" class="protection-note"></p><div id="result-image-preview" class="result-image-preview" hidden><h3 class="subheading">Captura revisada</h3><div class="capture-frame"><img id="result-image" alt="Captura seleccionada para este análisis"><button type="button" class="capture-expand" data-capture-viewer aria-haspopup="dialog" aria-controls="capture-viewer">{{ icon("expand") }}<span>Ampliar</span></button></div><p>No se señalan posiciones dentro de la imagen; contrasta los fragmentos con la captura original.</p></div></details>
-              </div>
-              <div class="result-details">
-                <div id="recommendations-section" class="recommendations-section"><h3 class="subheading">Qué puedes hacer ahora</h3><ul id="recommendations" class="recommendations"></ul></div>
-                <div id="findings-section"><h3 class="subheading">Señales detectadas</h3><p class="muted">Abre cada señal para ver la evidencia, la explicación, sus límites y la recomendación.</p><div id="findings"></div></div>
-              </div>
+                <details class="processing-details"><summary>Entrada y límites del análisis</summary><p id="result-origin" class="muted"></p><p id="result-protection" class="protection-note"></p><div id="result-image-preview" class="result-image-preview" hidden><h4 class="subheading">Captura revisada</h4><div class="capture-frame"><img id="result-image" alt="Captura seleccionada para este análisis"><button type="button" class="capture-expand" data-capture-viewer aria-haspopup="dialog" aria-controls="capture-viewer">{{ icon("expand") }}<span>Ampliar</span></button></div><p>No se señalan posiciones dentro de la imagen; contrasta los fragmentos con la captura original.</p></div></details>
+              </section>
             </div>
           </div>
         </section>
