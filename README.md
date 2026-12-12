@@ -2,6 +2,12 @@
 
 Primera versión local de una aplicación universitaria de orientación sobre posibles estafas digitales en Panamá. Acepta texto o captura PNG/JPEG; presenta riesgo orientativo, evidencia, explicación, límites y recomendaciones en español. Bajo no significa seguro.
 
+## Revisión opcional de enlaces
+
+Desde el resultado del análisis se puede confirmar/corregir una dirección o pegar el original y elegir Banco General, Banistmo, Caja de Ahorros, UTP u Otra. La herramienta MCP revisar_estructura_enlace separa estructura y compara con referencias locales; no abre destinos ni consulta reputación, DNS, certificados o disponibilidad. No añade llamadas Gemini ni cambia el riesgo del mensaje.
+
+Hasta8candidatos HTTP/HTTPS/www y 2.048 caracteres por dirección. Unicode en host requiere representación ASCII; para dominios ajenos al catálogo se muestra host completo, sin adivinar dominio registrable. Pegar manualmente sigue disponible si no se detecta el enlace. [Uso](docs/guia-de-uso.md), [API](specs/api.md), [fundamento](docs/investigacion/revision-estructura-enlaces.md) y [evidencia](docs/evidencias/revision-enlaces/README.md).
+
 ## Estado actual
 
 Web Flask/Jinja con CSS/JavaScript propios; extracción de capturas mediante Gemini con visión; Gemini por internet; consulta real de ocho criterios versionados mediante MCP por stdio. La interfaz está adaptada al boceto de Stitch y utiliza el logo aportado por Eric, con cabecera gris oscuro y páginas informativas locales. El trabajo previo se consolidó por áreas y se publicó en main con autorización de Eric. Los entregables finales se gestionan en la rama docs/entregables-finales mediante [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) y revisión registrada. La aplicación continúa siendo local; no se ha desplegado en un servicio público.
@@ -25,7 +31,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 
-El lock corresponde al entorno Windows/Python3.12 verificado; requirements.txt describe dependencias directas. Revisa compatibilidad para otro sistema. La versión actual no necesita Tesseract: Gemini recibe imágenes normalizadas en memoria, sin metadatos EXIF, para transcribir el texto. El motor instalado anteriormente no se desinstaló.
+El lock corresponde al entorno Windows/Python 3.12 verificado; requirements.txt describe dependencias directas. Revisa compatibilidad para otro sistema. La versión actual no necesita Tesseract: Gemini recibe imágenes normalizadas en memoria, sin metadatos EXIF, para transcribir el texto. El motor instalado anteriormente no se desinstaló.
 
 Configura GEMINI_API_KEY como variable de usuario de Windows o entorno del proceso. El adaptador lee la variable y, en Windows, consulta el registro del usuario si la sesión todavía no la heredó. Nunca pegues claves en código, issues, capturas o registros. No se necesita .env para esta versión. Modelo por defecto: gemini-3.1-flash-lite.
 

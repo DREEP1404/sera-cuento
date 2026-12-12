@@ -22,3 +22,13 @@ No se alteran autores ni fechas pasadas. Los commits de esta rama añaden `Reque
 5. Integrar mediante merge normal con comprobación del SHA revisado; conservar rama y PR como evidencia. No hacer squash/force-push ni simular un flujo anterior.
 
 El [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) registra el flujo. El detalle de comprobación se mantiene en [cierre de entregables](evidencias/cierre-entregables.md). GitHub conserva fecha, commit revisado y resultado real de integración. Este documento describe el procedimiento; el registro remoto acredita su ejecución.
+
+## H-088/H-089 — Revisión estructural confirmada
+
+| Comportamiento | Código | Comprobación |
+|---|---|---|
+| Estructura/comparación sin navegación | link_structure.py y catálogo de entidades | tests/test_link_review.py StructureTests |
+| MCP real, validación y límites HTTP | link_client.py, mcp_server.py, __init__.py | ClientTests, LinkHttpTests y mcp-real.json |
+| Confirmar/corregir/original, entidad y captura ampliable | link-review.js/css, index.html y app.js | navegador.json y capturas |
+
+RF-09, CA-23 y AI-057; no se modifica RF-03 ni se añade un porcentaje de seguridad.

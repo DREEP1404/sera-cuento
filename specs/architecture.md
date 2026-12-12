@@ -47,3 +47,22 @@ La coordinación del producto está implementada en Python. Los agentes de desar
 Se conserva [el diagrama inicial aportado](../docs/diagramas/arquitectura-inicial-propuesta.png) como propuesta histórica, con su título original «Alerta Digital Panamá». No representa el nombre ni el funcionamiento actuales, ni acredita aprobación docente. Los archivos Excalidraw enviados por Eric no constan como fuentes editables en este repositorio.
 
 La ayuda «Cómo funciona» se conserva en [el manual de uso](../docs/guia-de-uso.md), con las capturas originales. La ruta antigua redirige al inicio; no se ha implementado una pantalla sustituta.
+
+## Revisión estática integrada (H-089)
+
+El diagrama anterior describe el analizador de mensajes. Este recorrido adicional es local y no pasa por Gemini ni contacta el host recibido:
+
+```mermaid
+flowchart LR
+  A[Resultado del mensaje y candidatos literales] --> B[Confirmar dirección y entidad]
+  B --> C[POST local con CSRF y validación]
+  C --> D[Cliente MCP stdio]
+  D --> E[revisar_estructura_enlace]
+  E --> F[urlsplit y validación conservadora]
+  F --> G[Comparación con catálogo local versionado]
+  G --> H[Validación íntegra y resultado en la misma pantalla]
+```
+
+link_structure.py no importa cliente de red ni DNS: interpreta host, protocolo, puerto y ruta; devuelve recuento de parámetros, presencia de fragmento y observaciones contextuales. Coincidencia requiere host exacto o sufijo con punto frente al dominio documentado. No calcula eTLD/registrable de hosts arbitrarios; no instala PSL ni adivina sufijos. Subdominio solo respecto de una referencia conocida. link_client.py ejecuta MCP real, valida íntegramente y falla cerrado, sin fallback de éxito.
+
+link-review.js controla confirmación y estado independiente, renderiza texto y solo crea anchors de fuentes fijas. Editar dirección/entidad cancela y descarta resultados pendientes mediante secuencia; editar/nuevo análisis limpia el recorrido. No se incorpora una pantalla al navbar. El catálogo criterios y el motor de clasificación permanecen iguales. #31 aún pendiente no se presenta como herramienta existente en main; al integrar ambos PR deberán preservarse todas las herramientas.

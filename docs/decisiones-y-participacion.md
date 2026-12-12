@@ -601,10 +601,22 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se usa un único encabezado de estado para indeterminado, se elimina la repetición «Qué impide completar la evaluación» y la causa pasa a peso normal. El cuadro entero se tiñe por nivel: alto rojo, medio ámbar, bajo verde e indeterminado gris; siempre con etiqueta textual. Fallo técnico y falta de información se mantienen distintos, sin reinterpretar los niveles ni cambiar motor/API.
 - Mismo PR #32 abierto. Autor material: Codex principal, sin delegación. El primer intento de aplicar el cambio no se ejecutó por fallo de revisión automática al agotarse uso; tras «continua» se reintentó mediante el mismo control, que permitió ejecutarlo, sin eludirlo. Revisión humana del registro pendiente.
 
+## H-088 — Alcance aprobado para revisar direcciones
+
+- registrado_en: 2026-12-12T13:11:38-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Decisiones de planificación (paráfrasis): permite confirmar visualmente una dirección extraída de captura o pegar/corregir el original; empezar con estructura y comparación, dentro del analizador. Acepta confirmar la entidad y una lista inicial de Banco General, Banistmo, Caja de Ahorros y UTP. Después expresa acuerdo con el plan completo.
+- Sin abrir páginas, reputación externa, porcentajes ni garantía de seguridad. Comprobar disponibilidad, redirecciones o si una página fue eliminada/cambió queda para una mejora posterior. Fallo técnico no equivale a falta de registros; no se atribuye una eliminación no comprobada. Relaciona H-082 y PF-02. Revisión humana del registro pendiente.
+
+## H-089 — Implementar revisión estructural en PR nuevo
+
+- registrado_en: 2026-12-12T13:11:38-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud literal: «implementa». Autoriza ejecutar el plan H-088, su código, pruebas, documentación y PR separado; no compras, visitas de enlaces o despliegue.
+- Concreciones técnicas del asistente: regex conserva hasta8candidatos HTTP/HTTPS/www literales, sin reparar transcripción; se permite pegar una dirección no detectada. Longitud2.048caracteres y cuerpo menor16KiB. Comparación por host completo y límite de etiqueta frente a los cuatro dominios; subdominio se separa únicamente cuando está bajo una referencia conocida. Sin PSL ni supuestos sobre el dominio registrable de otros hosts. Unicode en host se rechaza con explicación, sin convertirlo a una coincidencia; ASCII/prefijo xn-- se trata sin reputación automática.
+- Nueva herramienta MCP real revisar_estructura_enlace; sin otra llamada Gemini. URL/entidad se envían al backend y subproceso locales únicamente después de confirmar; no se hacen enlaces clicables con la dirección inspeccionada. Fuente/correspondencia no acredita legitimidad. Rama feat/revision-estructura-enlaces desde origin/main después de comprobar #32 integrado. #31 seguía abierto: no se elimina su contenido ni se incorpora a esta rama; el servidor actual conserva obtener_criterios y añade la herramienta nueva. Su futura integración requiere resolver los cambios comunes sin borrar herramientas.
+- Autor material/revisor: Codex principal, sin delegación en esta unidad; no aprobación humana atribuida. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-088 (siguiente correlativo)
+ID: H-090 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

@@ -45,4 +45,12 @@ La dirección antigua `/como-funciona` redirige al inicio. La plantilla y estilo
 
 ### Lectura del resultado (H-083)
 
-«Resultado del análisis» muestra primero el nivel y su explicación, junto a los pasos recomendados. Las señales son desplegables: al abrir una se cierra la anterior. La primera aparece abierta; dentro se muestran la cita, explicación y recomendación. Abre «Límites y fuentes» de una señal para conocer sus precauciones y referencias; estas fundamentan el criterio, no verifican el mensaje particular. «Mensaje revisado y límites» conserva la entrada y la captura ampliable. Editar y analizar otro mensaje mantienen su comportamiento. No se ha habilitado revisión de enlaces.
+«Resultado del análisis» muestra primero el nivel y su explicación, junto a los pasos recomendados. Las señales son desplegables: al abrir una se cierra la anterior. La primera aparece abierta; dentro se muestran la cita, explicación y recomendación. Abre «Límites y fuentes» de una señal para conocer sus precauciones y referencias; estas fundamentan el criterio, no verifican el mensaje particular. «Mensaje revisado y límites» conserva la entrada y la captura ampliable. Editar y analizar otro mensaje mantienen su comportamiento. La revisión opcional de direcciones se explica a continuación.
+
+## Revisar una dirección sin abrirla
+
+En el resultado, abre «Revisar un enlace». Si se detectaron direcciones, elige una; también puedes pegar la original. Contrasta lo leído de una captura con la imagen ampliada y corrige lo necesario. Una captura no revela el destino de un botón y la aplicación no completa caracteres que falten.
+
+Selecciona la entidad que dice representar el mensaje y pulsa «Confirmar y revisar». Verás el host, referencia cuando existe y el resultado de comparación. «Ver estructura y observaciones» muestra protocolo, puerto, ruta y límites/fuentes. Puedes editar para repetir; el resultado anterior deja de ser válido. Al analizar otro mensaje se limpia esta revisión.
+
+Coincidir no garantiza seguridad; diferir no confirma fraude. Para otra entidad, solo se muestra estructura. No se abre la página ni se comprueba reputación o si fue eliminada; no hay otra llamada a Gemini. No pegues enlaces privados con códigos o contraseñas.

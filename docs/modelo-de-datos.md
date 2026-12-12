@@ -47,3 +47,9 @@ El frontend recibe hallazgos con prosa controlada y referencias añadidas por ba
 La aplicación no escribe mensajes/capturas como historial ni registra respuestas crudas del proveedor. Esto no garantiza borrado inmediato de memoria, ausencia de temporales del servidor o ausencia de retención por Gemini. La imagen se envía normalizada por inlineData, no mediante Files API. Los ejemplos/evidencias del repositorio son archivos seleccionados previamente, no un sistema que guarde cada consulta. El registro documental evita nuevas copias de información sensible.
 
 Véanse [API](../specs/api.md), [arquitectura](../specs/architecture.md) y [pruebas](../tests/test_engine.py). No se ha añadido almacenamiento ni se ha cambiado el contrato al documentarlo.
+
+## Dirección confirmada y revisión estática (H-089)
+
+enlaces_detectados contiene hasta8cadenas literales temporales; no tabla nueva. La dirección y entidad se guardan solo en el estado del formulario/petición/subproceso local. No se añaden historial, archivos de usuarios, base de datos o analítica. La sesión firmada sigue conteniendo token CSRF, no enlaces. No se registran cuerpos/errores de transporte; no se promete retención cero de bibliotecas o de la memoria de proceso.
+
+El catálogo de cuatro referencias es código versionado con fecha/fuente, no una whitelist de seguridad. La respuesta distingue estructura, correspondencia, observaciones y límites; no crea un nuevo dictamen del clasificador. La dirección completa y ruta pueden contener datos personales; el desglose omite valores de query/fragmento, sin llamarlo anonimización.

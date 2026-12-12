@@ -44,3 +44,11 @@ Estas etiquetas son decisiones del proyecto pendientes de validación amplia; no
 La [muestra sintética del 6 de diciembre](../docs/evidencias/evaluacion-2026-12-06.json) conserva respuestas y fallos. Casos propuestos legítimos, sospechosos y ambiguos en [casos de evaluación](../docs/investigacion/casos-evaluacion.md): son expectativas de diseño, no fraudes confirmados.
 
 Queda por evaluar con un conjunto representativo la selección contextual de indicadores/niveles, la negación y persuasión indirecta, y la fidelidad visual. No se añade esa evaluación ni se cambia el clasificador en H-063. Identidad real, destino oculto y autenticidad no son deducibles de una captura. Un texto acabado en `index.html`, un país o prefijo telefónico, una mala redacción o un certificado gratuito no prueban una estafa por sí mismos.
+
+## Correspondencia de direcciones (H-088/H-089)
+
+Son observaciones de estructura, no clasificación de fraude. El usuario confirma dirección y entidad. La transcripción visual nunca se trata como enlace original acreditado; no se completan truncamientos, caracteres ilegibles o destinos ocultos. Los candidatos preservan incluso puntuación adyacente: puede requerir corrección manual. Solo se detectan automáticamente prefijos HTTP/HTTPS/www; un dominio suelto puede pegarse manualmente.
+
+Coincide significa host exacto o bajo el dominio documentado, sin comprobar identidad, integridad de un subdominio o legitimidad del mensaje. No coincide permite que sea proveedor externo u otro dominio legítimo. Sin referencia corresponde a «Otra/no se menciona», no a consulta remota fallida. No usar coincidencia para rebajar automáticamente el riesgo del mensaje.
+
+Se muestran HTTP/HTTPS/@/IP/puerto/prefijo xn-- como hechos con límites; ninguno es una prueba aislada de fraude. Normalizar mayúsculas o un único punto DNS final no modifica la dirección original mostrada; el punto final genera una observación explícita. No se decodifican nombres Unicode hacia una referencia que podría ser distinta. Sin consultas de disponibilidad, no se afirma que una página fue retirada, cambió o es accesible.

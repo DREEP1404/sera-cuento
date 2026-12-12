@@ -33,3 +33,9 @@ No se incluyen cuentas, historial, SQLite, PWA, publicación, lectura de correo/
 ## Validación pendiente de alcance científico
 
 No hay conjunto representativo ni medición de precisión general. La muestra sintética real y sus fallos están en [evaluación del 6 de diciembre](../docs/evidencias/evaluacion-2026-12-06.json). Las pruebas unitarias comprueban contratos y errores; no certifican que Gemini interprete correctamente cualquier mensaje. La entrega y aprobación del profesor son acciones externas aún no acreditadas.
+
+## RF-09 — Revisión opcional de direcciones (H-088/H-089)
+
+Después del análisis, el usuario puede confirmar/corregir un candidato literal o pegar el original, elegir entidad y consultar estructura/comparación por MCP local. La lectura de captura usa la transcripción existente; no hay llamada IA adicional. Fuente, fecha y tres estados de correspondencia sin nivel de fraude nuevo. RF-08 permanece reservado al PR #31 de orientación posterior aún pendiente al iniciar esta unidad.
+
+No se abre el destino ni se comprueba existencia, redirección, certificados, propietario o reputación. No se deduce seguridad de una coincidencia ni fraude de una diferencia. Evidencia: tests/test_link_review.py y docs/evidencias/revision-enlaces.

@@ -54,3 +54,15 @@ Servidor `sera-cuento-criterios`, subproceso `python -m sera_cuento.mcp_server`,
 ## Preparación local de imagen (H-078)
 
 El recorte no añade rutas ni campos: el navegador prepara un File PNG y lo utiliza como único campo `imagen` del mismo POST. No se adjunta el original junto al recorte. Se conservan CSRF, límite5MiB/12MP, validación y formato de respuesta; el servidor vuelve a validar y normalizar la imagen recibida. Restaurar original cambia el File activo antes de enviar, no un resultado ya obtenido.
+
+## Revisión estructural de dirección (H-089)
+
+- POST /api/revisar-enlace: FormData con exactamente csrf_token, direccion, entidad y confirmado=si, cada uno una sola vez. Sin archivos ni campos extra. Dirección de 1 a 2.048 caracteres; solicitud menor de 16 KiB, también sin Content-Length. Espacios/controles/barras invertidas, esquemas ajenos a HTTP/HTTPS, puertos inválidos y marcas de truncamiento se rechazan. Un dominio sin protocolo puede separarse sin inventar HTTPS; correo ambiguo requiere dirección web completa. Host noASCII se rechaza sin corregirlo.
+- entidad: banco_general, banistmo, caja_ahorros, utp u otra. Se confirma por el usuario, no se infiere de un logo o del modelo.
+- HTTP 200: {estado:revisado,version:2026-12-12.1,estructura:{host,protocolo,puerto,ruta,cantidad_parametros,tiene_fragmento,es_ip,subdominio_de_referencia},comparacion:{estado,entidad_id,referencia,explicacion},observaciones:[{codigo,titulo,explicacion}],advertencia}. Comparación: coincide, no_coincide o sin_referencia. Referencia, cuando existe: entidad, dominio, fuente y revisado_en. Sin puntuación, probabilidad o nivel de riesgo nuevo.
+- HTTP 422 selección/dirección/confirmación inválida;403 Host/Origin/CSRF;413 cuerpo excesivo: {estado:entrada_invalida,mensaje}.429 concurrencia o503 transporte/timeout/respuesta MCP inválida: {estado:no_disponible,mensaje}. El error no se presenta como falta de información sobre el destino y no afirma que fue eliminado. Semáforo independiente del analizador.
+- MCP revisar_estructura_enlace(direccion:str,entidad:str="otra",version:str="2026-12-12.1")->dict; versión inválida produce error de herramienta. Se valida contra el resultado determinista esperado; nunca se sustituye un fallo MCP por un éxito local. Entorno del subproceso limitado y sin claves; timeout20s/lectura10s, navegador25s.
+
+/api/analizar añade únicamente enlaces_detectados:list[str] a una respuesta normal: hasta 8candidatos HTTP/HTTPS/www de la entrada o transcripción, sin deduplicados repetidos ni reparación de caracteres. No se consulta el nuevo MCP para detectarlos. Errores pueden omitir esa lista; pegar la dirección original sigue disponible. La transcripción y clasificación mantienen sus llamadas actuales.
+
+La ruta/revisión se procesa en memoria. La dirección escrita permanece visible en el formulario/resultado local; puede contener datos personales y no se promete anonimización. Valores de query/fragmento no se repiten en el desglose, pero eso no modifica el original confirmado. Fuentes clicables solo de catálogo fijo; dirección inspeccionada siempre texto. No-store/CSP/CSRF y acceso loopback se conservan.

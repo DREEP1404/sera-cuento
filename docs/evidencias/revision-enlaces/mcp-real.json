@@ -1,0 +1,16 @@
+{
+  "registrado_en": "2026-12-12T13:01:03-05:00",
+  "stdio": {
+    "tools": [
+      "obtener_criterios",
+      "revisar_estructura_enlace"
+    ],
+    "criteria_version": "2026-12-04.1",
+    "comparison": "no_coincide",
+    "host": "utp.ac.pa.evil.example",
+    "invalid_rejected": true
+  },
+  "client_match": "coincide",
+  "network_to_targets": 0,
+  "gemini_calls": 0
+}

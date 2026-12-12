@@ -66,3 +66,11 @@ H-085 refina la presentación: nivel/explicación y acciones se agrupan en cuadr
 H-086: las señales abren por altura en220ms y cierran en180ms donde exista soporte CSS. No escalan ni desvanecen el texto; conservan exclusividad durante interacciones repetidas. Movimiento reducido y teclado no animan. Sin soporte, el desplegable sigue funcional de forma inmediata. Evidencias en docs/evidencias/resultado-claro/movimiento.
 
 H-087: todo el cuadro de riesgo lleva su color (alto rojo, medio ámbar, bajo verde, indeterminado gris), con nivel textual siempre presente. En indeterminado no se acumulan encabezados duplicados ni se presenta la causa como otro título; se distingue falta de información de fallo técnico. Etiqueta y texto caben desde320px, con contraste suficiente; el color se limpia al comenzar otro análisis.
+
+## CA-23 — Revisar enlace dentro del análisis (H-089)
+
+Se pueden elegir candidatos, corregirlos o pegar el original y confirmar entidad. Ninguna consulta ocurre antes de Confirmar y revisar. Captura muestra advertencia de transcripción y botón Ampliar usando el archivo activo; botones/texto con destino oculto no generan un enlace inventado. Entidad vacía y dirección cortada/ambigua no pasan a MCP. Formulario nativo, teclado y errores recuperables sin borrar entrada.
+
+Los cuatro dominios iniciales se comparan con límite de etiqueta; un nombre en userinfo, ruta o subdominio de otro dominio no acredita coincidencia. Tres resultados, explicación y fuente/fecha, sin nuevo nivel ni garantía. Detalles secundarios desplegables. Ninguna dirección inspeccionada se vuelve anchor ni provoca HTTP/DNS. Unicode noASCII se rechaza de forma explícita. Para hosts fuera de catálogo se muestra host completo, sin inventar dominio registrable.
+
+Editar dirección/entidad invalida resultado y cancela peticiones tardías; editar mensaje/nuevo análisis limpia el estado. Se distingue fallo503 de ausencia de referencia. Mantiene CSRF/Host/Origin, tipos, límites/campos únicos y concurrencia independiente; respuesta MCP alterada no produce éxito. Evidencias de MCP real, navegador y pruebas unitarias en docs/evidencias/revision-enlaces.
