@@ -112,8 +112,8 @@
     setView('entry');
     document.querySelectorAll('.processing-details').forEach(detail => { detail.open = false; });
     document.getElementById('risk-label').textContent = '';
-    document.getElementById('risk-banner').removeAttribute('data-risk');
-    document.querySelector('.result-overview').removeAttribute('data-risk');
+    delete document.getElementById('risk-banner').dataset.risk;
+    delete document.querySelector('.result-overview').dataset.risk;
     document.getElementById('findings').replaceChildren();
     document.getElementById('recommendations').replaceChildren();
     document.getElementById('result-image-preview').hidden = true;
