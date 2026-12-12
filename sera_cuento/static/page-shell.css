@@ -1,7 +1,7 @@
 /* Page preparation paints the real layout as a skeleton; no full-screen fade or spinner. */
 :root{font-size-adjust:.548}
 html{scrollbar-gutter:stable}
-.main-nav{position:relative}
+.main-nav{position:relative;min-inline-size:0;flex-wrap:wrap;justify-content:flex-end}
 .main-nav a{white-space:nowrap;position:relative}
 .main-nav a[aria-current=page],.main-nav a:hover{background:transparent}
 .main-nav a[aria-current=page]{text-decoration:none}

@@ -1,0 +1,53 @@
+{% extends "info_base.html" %}
+{% set title = "Ya respondí, ¿qué hago?" %}
+{% set active_page = "recovery" %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='recovery.css') }}">{% endblock %}
+{% block page_content %}
+<div class="recovery-page">
+  <header class="recovery-intro">
+    <h1>Ya respondí, ¿qué hago?</h1>
+    <p>Si respondiste a un mensaje que ahora te genera dudas, haz una pausa. Elige qué ocurrió para consultar los pasos que puedes tomar.</p>
+  </header>
+  <div class="recovery-layout">
+    <section class="recovery-workspace" aria-label="Orientación según lo ocurrido">
+      <form id="recovery-form" action="/api/orientacion-posterior" method="post" aria-labelledby="recovery-question">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <fieldset id="recovery-options" aria-describedby="recovery-help">
+          <legend id="recovery-question">¿Qué ocurrió?</legend>
+          <p id="recovery-help">Marca una o varias opciones. No necesitas compartir detalles personales.</p>
+          <div class="recovery-choices">
+            <label><input type="checkbox" name="situaciones" value="abri_enlace"><span>Abrí un enlace</span></label>
+            <label><input type="checkbox" name="situaciones" value="comparti_acceso"><span>Compartí una contraseña o un código</span></label>
+            <label><input type="checkbox" name="situaciones" value="comparti_datos"><span>Compartí datos personales o bancarios</span></label>
+            <label><input type="checkbox" name="situaciones" value="envie_dinero"><span>Envié dinero</span></label>
+            <label><input type="checkbox" name="situaciones" value="descargue_archivo"><span>Descargué un archivo</span></label>
+            <label><input type="checkbox" name="situaciones" value="instale_aplicacion"><span>Instalé una aplicación</span></label>
+          </div>
+        </fieldset>
+        <p id="recovery-error" class="recovery-error" role="alert" tabindex="-1" hidden></p>
+        <button class="primary-button" type="submit" id="recovery-submit">Ver mis próximos pasos</button>
+        <noscript><p>Activa JavaScript para consultar y ver los pasos en esta pantalla.</p></noscript>
+      </form>
+      <div id="recovery-loading" class="recovery-loading" hidden>
+        <p role="status" aria-live="polite">Preparando tus próximos pasos…</p>
+        <p>Estamos consultando la orientación para las situaciones que elegiste.</p>
+      </div>
+      <section id="recovery-result" aria-labelledby="recovery-result-title" hidden>
+        <div class="recovery-result-header"><h2 id="recovery-result-title" tabindex="-1">Tus próximos pasos</h2><button type="button" class="text-button" id="recovery-back">Volver a elegir</button></div>
+        <p id="recovery-selected" class="recovery-selected"></p>
+        <ol id="recovery-steps" class="recovery-steps"></ol>
+        <p id="recovery-warning" class="recovery-warning"></p>
+        <details class="recovery-sources"><summary>Fuentes y fecha de revisión</summary><ul id="recovery-sources"></ul></details>
+      </section>
+    </section>
+    <aside class="recovery-aside" aria-labelledby="recovery-privacy-title">
+      <h2 id="recovery-privacy-title">Sin compartir más datos</h2>
+      <p>No te pediremos contraseñas, números de cuenta ni capturas. Tus selecciones se procesan localmente y no se envían a Gemini.</p>
+      <h2>Un paso a la vez</h2>
+      <p>La orientación organiza acciones según lo que indiques. No confirma una estafa ni garantiza recuperar dinero o una cuenta.</p>
+      <p>Si también quieres revisar el mensaje, puedes hacerlo en <a href="/">Inicio</a>.</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='recovery.js') }}" defer></script>{% endblock %}

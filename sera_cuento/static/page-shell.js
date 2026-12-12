@@ -2,7 +2,7 @@
   'use strict';
   const root = document.documentElement;
   const storageKey = 'sera-cuento-nav-origin';
-  const paths = new Set(['/', '/guia', '/privacidad']);
+  const paths = new Set(['/', '/guia', '/ya-respondi', '/privacidad']);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let main, status, observer, fontWork, finished = false, navigationInitialized = false;
   function criticalFonts() {
