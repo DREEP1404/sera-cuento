@@ -10,6 +10,8 @@ Actualización H-063: Eric autoriza completar los entregables pendientes, actual
 
 Actualización H-078: Eric autoriza recorte local de capturas antes del envío, con PR nuevo. Permite implementación, comprobaciones locales y commit/push del cambio, conservando API, proveedor, límites y ausencia de historial. No autoriza publicación, compras ni anonimización garantizada.
 
+Actualización H-080/H-081: Eric autoriza implementar «Ya respondí, ¿qué hago?» con segunda herramienta MCP, catálogo fundamentado, selección por categorías y plan de acciones, en PR nuevo. Autoriza delegar entre agentes/subagentes de desarrollo e incluir la pantalla en navbar. Sin IA remota adicional, recopilación de datos sensibles, publicación, compras ni cambios de clasificador.
+
 ## Roles
 
 - Guía: arquitectura, investigación, especificaciones y organización de documentación, carpetas, skills y MCP.

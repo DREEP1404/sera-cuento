@@ -86,3 +86,9 @@ La interfaz actual utiliza Poppins alojada localmente y estilos adaptables. El i
 - [Comprobación y PR de cierre](docs/evidencias/cierre-entregables.md). Las versiones anteriores están en [historial documental](docs/historial/README.md).
 
 Los errores técnicos, límites de transcripción y ausencia de validación representativa siguen documentados. La aprobación del profesor y el envío de la entrega no se infieren del cierre de issues o de este índice.
+
+## Orientación si ya respondiste
+
+«Ya respondí» (/ya-respondi) permite combinar seis situaciones y consultar pasos con fuentes oficiales. Se utiliza la segunda herramienta MCP obtener_orientacion_posterior, con catálogo 2026-12-12.1; obtener_criterios conserva 2026-12-04.1. Esta consulta funciona sin Gemini ni datos personales: no analiza mensajes, no visita enlaces y no garantiza recuperación. [Uso](docs/guia-de-uso.md), [fundamento y reglas](docs/investigacion/orientacion-posterior.md), [API](specs/api.md).
+
+Validación de esta ampliación:86 pruebas Python (25 nuevas, incluidas las63 combinaciones) y6 pruebas geométricas Node del recorte. [Evidencias de MCP real y navegador](docs/evidencias/orientacion-posterior/README.md). No equivalen a una evaluación de eficacia con usuarios.

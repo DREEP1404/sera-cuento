@@ -56,3 +56,7 @@ Estado inicial (H-073): propuesta consultada por Eric; no implementada ni aproba
 Si se aprueba, el recorte debe realizarse localmente antes del envío, permitir cancelar/restaurar y mostrar exactamente qué archivo se enviará. Habrá que comprobar orientación, calidad de lectura, límites de tamaño y uso accesible con teclado/táctil. Editar después del análisis debe requerir un análisis nuevo y conservar la distinción entre captura evaluada y nueva entrada. Recortar elimina lo que queda fuera del área elegida; no anonimiza datos que permanezcan dentro. No se propone envío adicional ni edición mediante una API de IA.
 
 Actualización H-078: Eric autoriza su implementación en un PR nuevo. Recorte local con ratón/dedo o campos numéricos, aplicar/cancelar/restaurar original y vista previa del archivo activo implementados. El original se mantiene temporalmente en el navegador para restaurar; si hay un recorte aplicado, solo ese archivo se envía al analizar. No hay enmascaramiento automático de datos dentro del área conservada ni historial propio. Evidencias: [recorte](evidencias/recorte/checks.json). La propuesta inicial anterior se conserva como historia.
+
+### Actualización PF-03 — H-080/H-081, 12 de diciembre de 2026
+
+La propuesta histórica anterior fue autorizada después: se implementa orientación posterior por seis categorías, segunda herramienta MCP y acceso desde navbar/footer. Ver specs/outcome.md (RF-08), API y CA-21. La revisión de enlaces PF-02 y la evolución PWA PF-01 siguen sin implementarse. No se borran las condiciones ni decisiones anteriores.

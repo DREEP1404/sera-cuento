@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-12 — Orientación posterior por situaciones (H-080/H-081)
+
+- «Ya respondí» en navbar/footer: selección múltiple, carga, plan de acciones y fuentes, sin pedir datos personales ni consultar Gemini.
+- Segunda herramienta MCP real, catálogo versionado, validación estricta y errores recuperables; sin cambios de clasificador o dependencias.
+-25 pruebas nuevas, fuentes documentadas y revisión independiente. [Evidencias](docs/evidencias/orientacion-posterior/README.md).
+
 ## 2026-12-11 — Marco de recorte móvil y ajustable (H-079)
 
 - Arrastre desde el centro y desde las cuatro esquinas; ajuste por flechas/Mayús y campos numéricos, con límites y cancelación del gesto.

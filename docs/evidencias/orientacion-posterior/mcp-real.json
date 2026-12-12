@@ -1,0 +1,51 @@
+{
+  "registrado_en": "2026-12-12T03:13:30-05:00",
+  "transport": "MCP stdio real y cliente HTTP Flask real; sin Gemini",
+  "mcp": {
+    "tools": [
+      "obtener_criterios",
+      "obtener_orientacion_posterior"
+    ],
+    "criteria_version": "2026-12-04.1",
+    "orientation_version": "2026-12-12.1",
+    "situaciones": [
+      "comparti_acceso",
+      "envie_dinero",
+      "instale_aplicacion"
+    ],
+    "step_ids": [
+      "detener_contacto",
+      "proteger_dispositivo",
+      "contactar_pago",
+      "proteger_acceso",
+      "revisar_sesiones",
+      "conservar_evidencia"
+    ],
+    "sources": [
+      "bg_seguridad",
+      "ftc_estafa",
+      "ftc_malware",
+      "google_cuenta",
+      "ftc_phishing"
+    ],
+    "invalid_category_rejected": true,
+    "wrong_version_rejected": true,
+    "elapsed_seconds": 5.567
+  },
+  "http": {
+    "status": 200,
+    "version": "2026-12-12.1",
+    "situaciones": [
+      "abri_enlace",
+      "descargue_archivo"
+    ],
+    "step_ids": [
+      "detener_contacto",
+      "revisar_descarga",
+      "revisar_enlace_abierto",
+      "conservar_evidencia"
+    ],
+    "cache_control": "no-store"
+  },
+  "gemini_calls": 0
+}

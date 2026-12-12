@@ -1,0 +1,314 @@
+{
+  "rows": [
+    {
+      "width": 1440,
+      "route": "/",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Inicio"
+    },
+    {
+      "width": 1440,
+      "route": "/guia",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Guía contra estafas"
+    },
+    {
+      "width": 1440,
+      "route": "/ya-respondi",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Ya respondí"
+    },
+    {
+      "width": 1440,
+      "route": "/privacidad",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Privacidad"
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Inicio"
+    },
+    {
+      "width": 1024,
+      "route": "/guia",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Guía contra estafas"
+    },
+    {
+      "width": 1024,
+      "route": "/ya-respondi",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Ya respondí"
+    },
+    {
+      "width": 1024,
+      "route": "/privacidad",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Privacidad"
+    },
+    {
+      "width": 900,
+      "route": "/",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Inicio"
+    },
+    {
+      "width": 900,
+      "route": "/guia",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Guía contra estafas"
+    },
+    {
+      "width": 900,
+      "route": "/ya-respondi",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Ya respondí"
+    },
+    {
+      "width": 900,
+      "route": "/privacidad",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Privacidad"
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Inicio"
+    },
+    {
+      "width": 768,
+      "route": "/guia",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Guía contra estafas"
+    },
+    {
+      "width": 768,
+      "route": "/ya-respondi",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Ya respondí"
+    },
+    {
+      "width": 768,
+      "route": "/privacidad",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Privacidad"
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Inicio"
+    },
+    {
+      "width": 390,
+      "route": "/guia",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Guía contra estafas"
+    },
+    {
+      "width": 390,
+      "route": "/ya-respondi",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Ya respondí"
+    },
+    {
+      "width": 390,
+      "route": "/privacidad",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Privacidad"
+    },
+    {
+      "width": 320,
+      "route": "/",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Inicio"
+    },
+    {
+      "width": 320,
+      "route": "/guia",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Guía contra estafas"
+    },
+    {
+      "width": 320,
+      "route": "/ya-respondi",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Ya respondí"
+    },
+    {
+      "width": 320,
+      "route": "/privacidad",
+      "overflow": false,
+      "nav": [
+        "Inicio",
+        "Guía contra estafas",
+        "Ya respondí",
+        "Privacidad"
+      ],
+      "active": "Privacidad"
+    }
+  ],
+  "actualMcpHttp": {
+    "status": 200,
+    "version": "2026-12-12.1",
+    "selected": [
+      "comparti_acceso",
+      "envie_dinero",
+      "instale_aplicacion"
+    ],
+    "stepIds": [
+      "detener_contacto",
+      "proteger_dispositivo",
+      "contactar_pago",
+      "proteger_acceso",
+      "revisar_sesiones",
+      "conservar_evidencia"
+    ]
+  },
+  "simulatedFailure": "503 intercepted only for retry check",
+  "analyzeCalls": 0,
+  "errors": [],
+  "failures": [],
+  "registrado_en": "2026-12-12T03:18:14-05:00"
+}

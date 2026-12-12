@@ -56,3 +56,9 @@ Desde una captura seleccionada, Recortar permite mover el área desde el centro 
 Analizar adjunta solo el File activo; el resultado muestra esa misma captura. Se rechazan coordenadas negativas/fraccionarias, área vacía/fuera de imagen, fuente>12MP y salida>5MiB, sin aplicar un recorte fallido. Una exportación cancelada no puede aplicarse después ni cerrar otro editor. Editar un resultado exige otro análisis; recortar no anonimiza los datos conservados.
 
 Evidencias de multipart real, dimensiones/píxeles, restauración exacta, JPEG orientado, gesto táctil y fallos simulados: [comprobaciones](../docs/evidencias/recorte/checks.json). El receptor de pruebas es local y sustituye el motor solo en esa ejecución; ninguna consulta Gemini.
+
+## CA-21 — «Ya respondí, ¿qué hago?» (H-080/H-081)
+
+Navbar y footer incluyen «Ya respondí». Se pueden marcar una o varias de seis situaciones, consultar el plan y volver a elegir conservando la selección. Selección, carga y resultado se reemplazan dentro de la misma pantalla. Vacío o selección inválida no consulta MCP; fallos técnicos preservan opciones y permiten reintentar; 403 indica recargar.
+
+Las63 combinaciones producen pasos deterministas sin IDs repetidos y con fuentes/fecha. Se distingue abrir, descargar e instalar, y se expresan los límites de recuperación. La consulta atraviesa MCP real; no usa Gemini ni se presenta éxito si falla la herramienta o difiere su respuesta. Campos extra, archivos, duplicados, CSRF/Host/Origin inválidos y cuerpos>4 KiB se rechazan. Se conserva /api/analizar y sus pruebas. Evidencias: docs/evidencias/orientacion-posterior.

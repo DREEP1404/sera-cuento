@@ -567,10 +567,23 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Estado: implementación autorizada como refinamiento del recorte H-078, en el mismo PR #30 abierto. Cuatro controles visibles, movimiento desde el centro, selección dentro de límites sin cruce de esquinas y sin cambio de tamaño al mover. Flechas y Mayús permiten ajustar con teclado; los campos numéricos se conservan. Un clic/toque sin arrastre no sustituye el recorte; cancelar el gesto recupera la selección previa.
 - Sin cambios de API, archivo activo, proveedor, límites ni envío. No se integra a main en esta unidad. Autor material: Codex. Revisión humana del registro: pendiente.
 
+## H-080 — Orientación posterior con segunda herramienta MCP y equipo de agentes
+
+- registrado_en: 2026-12-11T02:35:35-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): implementar «Ya respondí, ¿qué hago?» con la segunda herramienta MCP propuesta, en un PR nuevo, repartiendo la funcionalidad entre agentes y subagentes con trabajo separado.
+- Estado: autorizado. Acepta consulta por categorías y plan determinista basado en fuentes revisadas, sin necesitar Gemini. Se concretan seis categorías: abrir enlace, compartir acceso, compartir datos, enviar dinero, descargar archivo e instalar aplicación. Se separan descarga/instalación para no asumir que descargar equivale a ejecutar. Se admite más de una situación; las reglas de combinación/prioridad son propuestas del proyecto, no mediciones oficiales de riesgo.
+- Fuera del alcance: revisar/visitar enlaces, chatbot, nueva API de IA, pagos/publicación, denuncias automáticas y recopilación de claves o datos de cuentas. La propuesta de tapar datos dentro de la captura fue rechazada por Eric en la conversación previa por preocupación de privacidad y complejidad del envío; no se implementa.
+- Delegación real: /root/mcp_respuesta implementa transporte MCP/backend y pruebas; su subagente /root/mcp_respuesta/catalogo_respuesta verifica fuentes/catálogo; /root/interfaz_respuesta implementa pantalla/navegación. Root coordina contrato, documentación, integración, comprobaciones y PR; no se atribuye su trabajo a Eric. Estos son agentes de desarrollo, no un nuevo sistema multiagente en ejecución.
+- Rama feat/orientacion-posterior desde el trabajo del PR #30 todavía abierto. Se conserva ese trabajo y se abrirá PR separado con base revisada al publicar; sin merge automático. Revisión humana del registro: pendiente.
+
+## H-081 — Acceso de la nueva pantalla desde el navbar
+
+- registrado_en: 2026-12-11T02:35:35-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud de navegación (paráfrasis): incluir la nueva pantalla en el navbar mientras se evalúa la comodidad de uso.
+- Estado: autorizado. Se concreta la etiqueta corta «Ya respondí», con título completo «Ya respondí, ¿qué hago?» en su pantalla y enlace también en el footer compartido. Se conserva el diseño visual y el resto de secciones. Relaciona H-080. Revisión humana del registro: pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-080 (siguiente correlativo)
+ID: H-082 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

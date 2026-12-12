@@ -44,3 +44,9 @@ Estas etiquetas son decisiones del proyecto pendientes de validación amplia; no
 La [muestra sintética del 6 de diciembre](../docs/evidencias/evaluacion-2026-12-06.json) conserva respuestas y fallos. Casos propuestos legítimos, sospechosos y ambiguos en [casos de evaluación](../docs/investigacion/casos-evaluacion.md): son expectativas de diseño, no fraudes confirmados.
 
 Queda por evaluar con un conjunto representativo la selección contextual de indicadores/niveles, la negación y persuasión indirecta, y la fidelidad visual. No se añade esa evaluación ni se cambia el clasificador en H-063. Identidad real, destino oculto y autenticidad no son deducibles de una captura. Un texto acabado en `index.html`, un país o prefijo telefónico, una mala redacción o un certificado gratuito no prueban una estafa por sí mismos.
+
+## Orientación después de responder (H-080)
+
+Seleccionar situaciones no diagnostica fraude. Abrir un enlace, descargar un archivo e instalar una aplicación se tratan como hechos diferentes; abrir por sí solo no demuestra compromiso. Compartir solo nombre/correo/teléfono no implica acceso a una cuenta. Las acciones bancarias se condicionan a haber compartido datos bancarios o pagado; se remite al canal oficial de la entidad del usuario.
+
+El catálogo fija redacción, orden y combinación por IDs, con deduplicación. Instalación sustituye el paso de descarga cuando se marcan ambas; el conjunto completo tiene ocho pasos. Estas son reglas editoriales propias, no prioridades oficiales ni porcentajes. Cada paso referencia fuentes consultables, sin trasladar trámites estadounidenses al contexto panameño. No se piden valores de datos personales, contraseñas, números de cuenta, comprobantes ni mensajes. No se promete recuperar dinero/cuentas ni descartar una infección.

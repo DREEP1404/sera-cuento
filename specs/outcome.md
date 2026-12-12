@@ -33,3 +33,9 @@ No se incluyen cuentas, historial, SQLite, PWA, publicación, lectura de correo/
 ## Validación pendiente de alcance científico
 
 No hay conjunto representativo ni medición de precisión general. La muestra sintética real y sus fallos están en [evaluación del 6 de diciembre](../docs/evidencias/evaluacion-2026-12-06.json). Las pruebas unitarias comprueban contratos y errores; no certifican que Gemini interprete correctamente cualquier mensaje. La entrega y aprobación del profesor son acciones externas aún no acreditadas.
+
+## Ampliación autorizada H-080/H-081 — orientación posterior
+
+RF-08: «Ya respondí, ¿qué hago?» permite elegir una o varias de seis situaciones y consultar un plan de acciones con fuentes y fecha. Se sirve desde una segunda herramienta MCP local, sin Gemini, campos libres, archivos ni historial de selecciones. Evidencia: tests/test_recovery.py, tests/test_recovery_app.py y docs/evidencias/orientacion-posterior.
+
+Esta autorización sustituye la exclusión anterior únicamente para esta función; no habilita visitas de enlaces, diagnósticos de malware, garantías de recuperación ni agentes autónomos en ejecución. La eficacia de las recomendaciones y la comodidad del flujo aún requieren evaluación con usuarios.

@@ -46,4 +46,21 @@ La coordinación del producto está implementada en Python. Los agentes de desar
 
 Se conserva [el diagrama inicial aportado](../docs/diagramas/arquitectura-inicial-propuesta.png) como propuesta histórica, con su título original «Alerta Digital Panamá». No representa el nombre ni el funcionamiento actuales, ni acredita aprobación docente. Los archivos Excalidraw enviados por Eric no constan como fuentes editables en este repositorio.
 
-La ayuda «Cómo funciona» se conserva en [el manual de uso](../docs/guia-de-uso.md), con las capturas originales. La ruta antigua redirige al inicio; no se ha implementado una pantalla sustituta.
+La ayuda «Cómo funciona» se conserva en [el manual de uso](../docs/guia-de-uso.md), con las capturas originales. La ruta antigua redirige al inicio; H-080/H-081 incorpora una pantalla distinta de orientación posterior, descrita a continuación.
+
+## Orientación posterior: segundo recorrido local (H-080/H-081)
+
+El diagrama inicial de esta página describe el analizador; este recorrido adicional no pasa por Gemini. /ya-respondi comparte navbar, footer, Poppins y esqueleto de navegación.
+
+```mermaid
+flowchart LR
+    A[Selección de situaciones] --> B[POST local: CSRF y límite 4 KiB]
+    B --> C[Cliente MCP con timeout]
+    C --> D[Subproceso stdio: obtener_orientacion_posterior]
+    D --> E[Catálogo local versionado]
+    E --> F[Validación íntegra de respuesta]
+    F --> G[Pasos sin repeticiones y fuentes]
+    C --> H[Error recuperable sin plan de respaldo]
+```
+
+recovery_catalogue.py valida categorías y compone acciones deterministas; recovery.py consulta realmente la herramienta y rechaza una respuesta que difiera del catálogo esperado. Esa comparación no se usa como sustituto cuando falla MCP. Se filtra el entorno del subproceso; no recibe claves, texto, imágenes ni URLs del usuario. Un semáforo independiente permite una orientación simultánea. Timeout exterior20 s / lectura 10 s; navegador aborta a 25 s. No hay red externa durante la consulta; solo se abren las fuentes oficiales si el usuario decide seguir esos enlaces.

@@ -47,3 +47,7 @@ El frontend recibe hallazgos con prosa controlada y referencias añadidas por ba
 La aplicación no escribe mensajes/capturas como historial ni registra respuestas crudas del proveedor. Esto no garantiza borrado inmediato de memoria, ausencia de temporales del servidor o ausencia de retención por Gemini. La imagen se envía normalizada por inlineData, no mediante Files API. Los ejemplos/evidencias del repositorio son archivos seleccionados previamente, no un sistema que guarde cada consulta. El registro documental evita nuevas copias de información sensible.
 
 Véanse [API](../specs/api.md), [arquitectura](../specs/architecture.md) y [pruebas](../tests/test_engine.py). No se ha añadido almacenamiento ni se ha cambiado el contrato al documentarlo.
+
+## Selecciones de orientación posterior (H-080)
+
+No añade tablas. Situaciones (seis IDs), pasos y fuentes versionadas son estructuras en memoria. El navegador mantiene casillas y resultado durante esa visita; el POST local contiene solo categorías y token CSRF. La sesión firmada no guarda las selecciones. El subproceso MCP recibe categorías/versión, no datos libres ni archivos, y devuelve el catálogo combinado. No se añade almacenamiento, analítica ni registros de contenido. Las fuentes externas solo reciben una visita si el usuario abre su enlace, con no-referrer.

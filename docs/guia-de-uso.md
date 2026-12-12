@@ -42,3 +42,9 @@ Puedes usar «Editar contenido» para corregir la entrada o «Analizar otro mens
 Las capturas son las mismas de la guía anterior, conservadas sin recrearlas; la tercera ilustra un resultado previo, no una nueva consulta realizada durante este traslado. No reflejan necesariamente cada detalle del diseño más reciente.
 
 La dirección antigua `/como-funciona` redirige al inicio. La plantilla y estilos originales permanecen como [historial](historial/como-funciona/README.md). Instalación, ejecución y pruebas en el [README principal](../README.md); contrato vigente en [API](../specs/api.md).
+
+## Si ya respondiste y tienes dudas
+
+Abre «Ya respondí» en la navegación. Marca lo ocurrido: abrir un enlace, compartir acceso, compartir datos, enviar dinero, descargar un archivo o instalar una aplicación. Puedes elegir varias; no escribas aquí contraseñas ni datos de cuentas.
+
+Pulsa «Ver mis próximos pasos». Aparecen acciones combinadas, sus límites y fuentes con fecha de revisión. «Volver a elegir» permite modificar las opciones. Si la consulta falla, se conservan las casillas para reintentar; si se solicita recargar, vuelve a abrir la página. Esta función se procesa localmente sin Gemini. No confirma una estafa ni garantiza recuperar dinero/cuentas.

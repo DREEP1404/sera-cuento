@@ -22,3 +22,11 @@ No se alteran autores ni fechas pasadas. Los commits de esta rama añaden `Reque
 5. Integrar mediante merge normal con comprobación del SHA revisado; conservar rama y PR como evidencia. No hacer squash/force-push ni simular un flujo anterior.
 
 El [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) registra el flujo. El detalle de comprobación se mantiene en [cierre de entregables](evidencias/cierre-entregables.md). GitHub conserva fecha, commit revisado y resultado real de integración. Este documento describe el procedimiento; el registro remoto acredita su ejecución.
+
+## H-080/H-081 — Orientación posterior
+
+| Solicitud | Implementación | Evidencia |
+|---|---|---|
+| Segunda herramienta MCP, categorías y plan | recovery.py, recovery_catalogue.py, mcp_server.py, __init__.py | RF-08, CA-21, tests/test_recovery*.py y evidencias/orientacion-posterior |
+| Pantalla en navbar/footer | recovery.html/css/js, page-shell, plantillas compartidas | navegador.json y capturas |
+| Agentes y subagente de desarrollo | Autores reales y revisión diferenciada | AI-051; no agentes autónomos nuevos en producción |
