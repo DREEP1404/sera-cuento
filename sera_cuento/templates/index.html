@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='capture-viewer.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='capture-crop.css') }}">
   <script src="{{ url_for('static', filename='capture-crop.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='link-review.css') }}">
+  <script src="{{ url_for('static', filename='link-review.js') }}" defer></script>
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='page-shell.css') }}">
 <script src="{{ url_for('static', filename='page-shell.js') }}"></script>
@@ -89,6 +91,25 @@
               </section>
               <section id="recommendations-section" class="recommendations-section result-block" aria-labelledby="recommendations-title"><h3 id="recommendations-title" class="subheading">Qué puedes hacer ahora</h3><ul id="recommendations" class="recommendations"></ul></section>
               <section id="findings-section" class="result-block result-wide" aria-labelledby="findings-title"><h3 id="findings-title" class="subheading">Señales encontradas</h3><div id="findings"></div></section>
+              <section class="result-block result-wide" aria-labelledby="link-review-title">
+                <details id="link-review" class="link-review">
+                  <summary id="link-review-title">Revisar un enlace</summary>
+                  <div class="link-review-body">
+                    <p id="link-introduction"></p>
+                    <p>Comprobamos la dirección escrita y la comparamos con referencias documentadas. No abrimos la página ni consultamos reputación.</p>
+                    <form class="link-form" action="/api/revisar-enlace" method="post">
+                      <div id="link-candidate-field" class="link-field"><label for="link-candidates">Direcciones encontradas</label><select id="link-candidates"></select></div>
+                      <div class="link-field"><label for="link-address">Dirección que quieres revisar</label><p id="link-provenance" class="link-provenance"></p><textarea id="link-address" name="direccion" rows="2" maxlength="2048" required spellcheck="false" autocapitalize="off" autocomplete="off" aria-invalid="false" aria-describedby="link-provenance link-address-help"></textarea><p id="link-address-help" class="link-hint">Puedes corregirla o pegar el original. No incluyas contraseñas ni enlaces privados con códigos de acceso. No se completan direcciones cortadas.</p></div>
+                      <div class="link-field"><label for="link-entity">¿Qué entidad dice representar el mensaje?</label><select id="link-entity" name="entidad" required aria-invalid="false"><option value="" selected disabled>Selecciona una entidad</option><option value="banco_general">Banco General</option><option value="banistmo">Banistmo</option><option value="caja_ahorros">Caja de Ahorros</option><option value="utp">Universidad Tecnológica de Panamá</option><option value="otra">Otra / no se menciona</option></select></div>
+                      <p class="link-hint">Al pulsar «Confirmar y revisar», confirmas que esta es la dirección que quieres comprobar. La revisión se procesa localmente, sin otra consulta a Gemini.</p>
+                      <div class="link-actions"><button id="link-submit" class="primary-button" type="submit">Confirmar y revisar</button><button id="link-enlarge" class="text-button" type="button" data-capture-viewer aria-haspopup="dialog" aria-controls="capture-viewer" hidden>{{ icon("expand") }}Ampliar captura</button></div>
+                      <output id="link-progress" aria-live="polite" hidden>Revisando la dirección…</output>
+                      <p id="link-error" class="link-error" role="alert" tabindex="-1" hidden></p>
+                    </form>
+                    <section id="link-review-result" class="link-review-result" hidden></section>
+                  </div>
+                </details>
+              </section>
               <section class="result-block result-wide" aria-labelledby="input-limits-title">
                 <h3 id="input-limits-title" class="subheading">Mensaje revisado y límites</h3>
                 <p id="result-warning" class="result-warning"></p>

@@ -91,6 +91,7 @@
     document.getElementById('capture-viewer-filename').textContent = '';
     viewer.returnValue = '';
   });
+  const linkReview = new LinkReview(document.getElementById('link-review'), () => form.elements.csrf_token.value);
   const riskLabels = { bajo: 'Bajo', medio: 'Medio', alto: 'Alto', indeterminado: 'Indeterminado' };
   const stateLabels = { evaluado: 'Análisis del contenido', evidencia_insuficiente: 'Falta información', fallo_tecnico: 'No se pudo completar el análisis' };
   let inFlight = false;
@@ -108,6 +109,7 @@
 
   function clearResult() {
     closeViewer();
+    linkReview.reset();
     content.hidden = true;
     setView('entry');
     document.querySelectorAll('.processing-details').forEach(detail => { detail.open = false; });
@@ -318,6 +320,7 @@
     }
     document.getElementById('recommendations-section').hidden = data.recomendaciones.length === 0;
     document.getElementById('result-warning').textContent = data.advertencia + (data.nivel_riesgo === 'bajo' && !data.advertencia.toLowerCase().includes('bajo no significa') ? ' Un riesgo bajo no significa que el mensaje sea seguro.' : '');
+    linkReview.prepare(data, data.origen === 'imagen' && Boolean(previewUrl));
     content.hidden = false;
     setView('result');
     document.getElementById('result-heading').focus({ preventScroll: true });
