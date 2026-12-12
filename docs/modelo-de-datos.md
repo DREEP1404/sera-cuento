@@ -47,3 +47,9 @@ El frontend recibe hallazgos con prosa controlada y referencias añadidas por ba
 La aplicación no escribe mensajes/capturas como historial ni registra respuestas crudas del proveedor. Esto no garantiza borrado inmediato de memoria, ausencia de temporales del servidor o ausencia de retención por Gemini. La imagen se envía normalizada por inlineData, no mediante Files API. Los ejemplos/evidencias del repositorio son archivos seleccionados previamente, no un sistema que guarde cada consulta. El registro documental evita nuevas copias de información sensible.
 
 Véanse [API](../specs/api.md), [arquitectura](../specs/architecture.md) y [pruebas](../tests/test_engine.py). No se ha añadido almacenamiento ni se ha cambiado el contrato al documentarlo.
+
+## Enlace confirmado y reportes (H-090)
+
+Entrada HTTP: csrf_token/direccion/confirmado. No entidad, archivos o mensajes adicionales. MCP direccion/version, respuesta estado/version/proveedor/direccion_sha256/tipos/consultado_en/cache_segundos/motivo. Esquema completo en specs/api.md. Dirección literal permanece en UI/memoria del procesamiento; hash de caché no es anonimización garantizada.
+
+No base de datos o historial. Caché transitoria acotada de hash y respuesta sin URL en claro hasta TTL proveedor, desaparece al cerrar. Google recibe dirección completa y tiene sus propias condiciones. Las evidencias de comparación previa son historia, no salida actual.

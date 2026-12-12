@@ -1,0 +1,11 @@
+{
+  "tools": [
+    "obtener_criterios",
+    "revisar_reputacion_enlace"
+  ],
+  "state": "no_disponible",
+  "reason": "sin_configurar",
+  "invalidRejected": true,
+  "providerLiveTest": false,
+  "scope": "Real MCP stdio, provider disabled; no Google/target/Gemini request."
+}

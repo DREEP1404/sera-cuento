@@ -1,0 +1,31 @@
+{
+  "views": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "calls": 5,
+  "errors": [],
+  "foreign": [],
+  "failures": [],
+  "realMcpWithoutKey": "no_disponible",
+  "providerLiveTest": false,
+  "scope": "Message analysis and reputation success/quota/race are simulated; only missing-key path uses actual local HTTP/MCP. No Gemini or personal captures. Screenshots precede final shortening of notice text, with same layout/state."
+}

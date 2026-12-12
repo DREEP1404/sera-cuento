@@ -54,3 +54,19 @@ Servidor `sera-cuento-criterios`, subproceso `python -m sera_cuento.mcp_server`,
 ## Preparación local de imagen (H-078)
 
 El recorte no añade rutas ni campos: el navegador prepara un File PNG y lo utiliza como único campo `imagen` del mismo POST. No se adjunta el original junto al recorte. Se conservan CSRF, límite5MiB/12MP, validación y formato de respuesta; el servidor vuelve a validar y normalizar la imagen recibida. Restaurar original cambia el File activo antes de enviar, no un resultado ya obtenido.
+
+## Consulta opcional de reportes de enlace (H-090; sustituye H-089)
+
+POST /api/revisar-enlace recibe exactamente csrf_token, direccion y confirmado=si (una vez cada uno), sin archivos ni entidad. Confirmación significa envío de URL completa a Google Safe Browsing. Hasta2.048caracteres, cuerpo menor16KiB incluso sin Content-Length; HTTP/HTTPS explícito, sin credenciales en autoridad, espacios/controles, Unicode noASCII en host o truncamientos. No se adivina protocolo ni se repara OCR.422 entrada inválida;403 CSRF/Host/Origin;413 tamaño;429 ocupada;503 configuración/acceso/cuota/timeout/respuesta inválida. No son resultados sin reportes. Semáforo separado del analizador.
+
+HTTP200: {estado:amenaza_reportada|sin_reportes,version:"2026-12-12.2",proveedor:"Google Safe Browsing",direccion_sha256,tipos:list[str],consultado_en:ISO8601UTC,cache_segundos:number,motivo:null}. Tipos MALWARE, SOCIAL_ENGINEERING, UNWANTED_SOFTWARE, POTENTIALLY_HARMFUL_APPLICATION u OTRA_AMENAZA para enums futuros. Hash vincula respuesta a entrada, no garantiza anonimización. Sin score, porcentaje o nivel nuevo.
+
+MCP revisar_reputacion_enlace(direccion:str,version:str="2026-12-12.2")->dict sustituye revisar_estructura_enlace; obtener_criterios mantiene contrato. Fallo del proveedor devuelve estado no_disponible con motivo controlado, tipos[], fecha null y caché0; HTTP lo traduce a503 y mensaje fijo. No se simula éxito. Transporte20s/lectura12s, navegador25s; entorno filtrado con solo la credencial necesaria SAFE_BROWSING_API_KEY, no clave Gemini. Se valida esquema, hash, fuente, enums, consistencia y antigüedad menor30min.
+
+Solo se permite GET al endpoint fijo https://safebrowsing.googleapis.com/v5/urls:search, urls con la dirección confirmada y clave en cabecera x-goog-api-key. Timeout8s/connect4s, sin proxy del entorno, redirecciones, reintentos, logging de respuesta ni descarga de destino. Cuerpo proveedor máximo64KiB.200 con threats vacío es sin_reportes;404 del servicio es fallo, no página eliminada.
+
+Caché técnica en memoria, hasta128claves SHA256 y respuestas sin URL en claro, sin disco/historial. Se respeta cacheDuration incluso con cero coincidencias; expiración por reloj monotónico. A partir de30min no se muestran alertas antiguas: si TTL del proveedor todavía no venció se informa no_disponible/datos_caducados. Capacidad llena no expulsa prematuramente entradas vigentes. Reiniciar elimina caché. No hay confirmación de disponibilidad o destinos ocultos; no se cambia el riesgo del mensaje.
+
+/api/analizar conserva candidatos literales hasta8HTTP/HTTPS/www y todas las demás respuestas existentes. La revisión exige protocolo explícito antes de enviar; permite corregir/pegar original y ampliar captura. Se conserva no-store y CSP; dirección inspeccionada siempre texto.
+
+H-091 — Formato real: v5 devuelve application/x-protobuf aunque su referencia muestre representación JSON; alt=json dio400 en diagnóstico y no se incorpora. safe_browsing_wire.py decodifica solo SearchUrlsResponse/ThreatUrl/Duration, con longitudes/varints/tipos/repeticiones/campos acotados, sin recursión o dependencias. Admite también application/json para compatibilidad; MIME ajeno o protobuf incompleto falla cerrado. Se preservan límites64KiB, enums futuros como otra amenaza y cacheDuration. API pública .2 permanece igual. Evidencia real MCP/HTTP200 para ensayo phishing y example.com, sin visitar destinos.

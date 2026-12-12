@@ -1,0 +1,42 @@
+{
+  "registrado_en": "2026-12-12T14:04:39-05:00",
+  "path": "running local HTTP -> MCP -> Google Safe Browsing v5",
+  "cases": [
+    {
+      "address": "http://testsafebrowsing.appspot.com/apiv4/ANY_PLATFORM/SOCIAL_ENGINEERING/URL/",
+      "http_status": 200,
+      "result": {
+        "cache_segundos": 300.0,
+        "consultado_en": "2026-12-12T19:04:44+00:00",
+        "direccion_sha256": "cb8a99a21356f45c32b81a6dd0f9c76b94e6ad5f79c3c3f060a68e0fa7143c29",
+        "estado": "amenaza_reportada",
+        "motivo": null,
+        "proveedor": "Google Safe Browsing",
+        "tipos": [
+          "SOCIAL_ENGINEERING"
+        ],
+        "version": "2026-12-12.2"
+      },
+      "expected": "amenaza_reportada",
+      "matches_expectation": true
+    },
+    {
+      "address": "https://example.com/",
+      "http_status": 200,
+      "result": {
+        "cache_segundos": 300.0,
+        "consultado_en": "2026-12-12T19:04:49+00:00",
+        "direccion_sha256": "0f115db062b7c0dd030b16878c99dea5c354b49dc37b38eb8846179c7783e9d7",
+        "estado": "sin_reportes",
+        "motivo": null,
+        "proveedor": "Google Safe Browsing",
+        "tipos": [],
+        "version": "2026-12-12.2"
+      },
+      "expected": "sin_reportes",
+      "matches_expectation": true
+    }
+  ],
+  "opened_targets": false,
+  "gemini_calls": 0
+}

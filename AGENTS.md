@@ -10,6 +10,8 @@ Actualización H-063: Eric autoriza completar los entregables pendientes, actual
 
 Actualización H-078: Eric autoriza recorte local de capturas antes del envío, con PR nuevo. Permite implementación, comprobaciones locales y commit/push del cambio, conservando API, proveedor, límites y ausencia de historial. No autoriza publicación, compras ni anonimización garantizada.
 
+Actualización H-089: Eric autoriza la revisión local de estructura de enlaces confirmados y comparación con cuatro entidades documentadas, integrada en el analizador, con pruebas y PR nuevo. Sin navegación de destinos, reputación remota, compras, publicación o cambios de clasificación.
+
 ## Roles
 
 - Guía: arquitectura, investigación, especificaciones y organización de documentación, carpetas, skills y MCP.
@@ -51,3 +53,5 @@ Para trabajo de HTML/CSS/JavaScript de la aplicación, consultar las skills inst
 - `.agents/skills/impeccable/SKILL.md`: refinamiento visual y comprobación en navegador.
 
 Mantener los recursos de cada skill junto a su SKILL.md. Procedencias, commits y hashes en `.agents/skills/sources.json`. Son herramientas del desarrollo, no dependencias de ejecución de la aplicación. Respetar siempre las decisiones de Eric y el alcance autorizado; no activar hooks, publicar, añadir analítica ni contratar servicios por una recomendación de estas skills.
+
+Actualización H-090: Eric sustituye la comparación local de dominios por consulta opcional de reportes de phishing/malware sin abrir destinos. Integración Google Safe Browsing v5/MCP en el mismo PR #33, con confirmación del envío de dirección completa, privacidad, pruebas y documentación; sin compras, navegación o merge automático.

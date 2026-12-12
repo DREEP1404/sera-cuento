@@ -56,3 +56,13 @@ Estado inicial (H-073): propuesta consultada por Eric; no implementada ni aproba
 Si se aprueba, el recorte debe realizarse localmente antes del envío, permitir cancelar/restaurar y mostrar exactamente qué archivo se enviará. Habrá que comprobar orientación, calidad de lectura, límites de tamaño y uso accesible con teclado/táctil. Editar después del análisis debe requerir un análisis nuevo y conservar la distinción entre captura evaluada y nueva entrada. Recortar elimina lo que queda fuera del área elegida; no anonimiza datos que permanezcan dentro. No se propone envío adicional ni edición mediante una API de IA.
 
 Actualización H-078: Eric autoriza su implementación en un PR nuevo. Recorte local con ratón/dedo o campos numéricos, aplicar/cancelar/restaurar original y vista previa del archivo activo implementados. El original se mantiene temporalmente en el navegador para restaurar; si hay un recorte aplicado, solo ese archivo se envía al analizar. No hay enmascaramiento automático de datos dentro del área conservada ni historial propio. Evidencias: [recorte](evidencias/recorte/checks.json). La propuesta inicial anterior se conserva como historia.
+
+### PF-02 — Actualización H-089, 12 de diciembre de 2026
+
+La etapa estática deja de ser solo propuesta: estructura y comparación local con cuatro referencias, integrada en el resultado mediante MCP y confirmación del usuario. Reputación externa, DNS/registro/certificados, disponibilidad, redirecciones y visita aislada continúan sin implementar ni autorizar. PF-03 de orientación posterior sigue en su PR #31 abierto al iniciar esta unidad; no se borra su historia.
+
+## Actualización H-090 — Reportes en lugar de comparación
+
+La comparación de dominios/cuatro entidades descrita previamente queda sustituida. Dentro del análisis, confirmar/corregir/pegar URL con HTTP/HTTPS y pulsar «Confirmar y consultar reportes» envía la dirección completa a Google Safe Browsing por MCP, sin abrirla. Captura ampliable y sin reparación de transcripción. Amenaza reportada/sin reportes/fallo separados, fecha, acción y atribución; no garantía de seguridad. SAFE_BROWSING_API_KEY y activación del servicio por Eric pendientes; ver README/specs/api.md. La visita/contenido/redirecciones siguen futuras, no implementadas. RF-09/CA-23/AI-058; tests/test_link_reputation.py y evidencia actual.
+
+H-091: después de la configuración de Eric se comprueban respuestas reales en dos direcciones públicas de prueba, por MCP y HTTP local, sin visitarlas. El pendiente anterior de activación/prueba inicial queda resuelto; no acredita exhaustividad/eficacia o seguridad de otros enlaces. Evidencias en reputacion/consulta-real-mcp.json y consulta-real-http.json.

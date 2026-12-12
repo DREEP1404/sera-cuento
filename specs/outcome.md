@@ -33,3 +33,7 @@ No se incluyen cuentas, historial, SQLite, PWA, publicación, lectura de correo/
 ## Validación pendiente de alcance científico
 
 No hay conjunto representativo ni medición de precisión general. La muestra sintética real y sus fallos están en [evaluación del 6 de diciembre](../docs/evidencias/evaluacion-2026-12-06.json). Las pruebas unitarias comprueban contratos y errores; no certifican que Gemini interprete correctamente cualquier mensaje. La entrega y aprobación del profesor son acciones externas aún no acreditadas.
+
+## RF-09 — Consulta de reportes de enlaces (H-090 sustituye H-088/H-089)
+
+Dentro del resultado, elegir/corregir/pegar URL y confirmar envío a Google Safe Browsing. Sin entidad ni comparación de dominios. MCP devuelve amenaza reportada, sin reportes o consulta no disponible; evidencia del proveedor, fecha y acción clara, sin prometer seguridad. No nueva llamada Gemini ni cambio del riesgo. No abrir destinos, comprobar disponibilidad, redirecciones o contenido. H-091: configuración reportada por Eric, clave detectada y respuestas reales del proveedor comprobadas en dos direcciones públicas mediante MCP y POST local; sin abrirlas ni medir eficacia general.

@@ -37,10 +37,18 @@ Estas etiquetas son decisiones del proyecto pendientes de validación amplia; no
 - Se rechazan campos extra, tipos incorrectos y patrones de porcentajes de certeza en la prosa generada. No se rechazan números legítimos citados como evidencia. Esto no es un detector exhaustivo de toda frase de certeza.
 - Explicación global y textos de cada hallazgo están acotados a 1.600 caracteres por campo en la validación del motor. Causa no tiene ese mismo límite general.
 - El backend publica explicación, límites y consejos controlados, con fuentes del catálogo. Las recomendaciones generales se deduplican.
-- Entradas inválidas no reciben nivel; fallos técnicos nunca se presentan como bajo. No se visitan enlaces ni se calculan reputación, certificados, WHOIS, puntuaciones o porcentajes de fraude.
+- Entradas inválidas no reciben nivel; fallos técnicos nunca se presentan como bajo. El clasificador no visita enlaces ni calcula reputación, certificados, WHOIS, puntuaciones o porcentajes de fraude; la consulta opcional de reportes es un flujo separado H-090.
 
 ## Evaluación y decisiones aún pendientes
 
 La [muestra sintética del 6 de diciembre](../docs/evidencias/evaluacion-2026-12-06.json) conserva respuestas y fallos. Casos propuestos legítimos, sospechosos y ambiguos en [casos de evaluación](../docs/investigacion/casos-evaluacion.md): son expectativas de diseño, no fraudes confirmados.
 
 Queda por evaluar con un conjunto representativo la selección contextual de indicadores/niveles, la negación y persuasión indirecta, y la fidelidad visual. No se añade esa evaluación ni se cambia el clasificador en H-063. Identidad real, destino oculto y autenticidad no son deducibles de una captura. Un texto acabado en `index.html`, un país o prefijo telefónico, una mala redacción o un certificado gratuito no prueban una estafa por sí mismos.
+
+## Consulta de reportes (H-090 sustituye H-088/H-089)
+
+Se retira correspondencia de dominios. Una URL confirmada se consulta en Safe Browsing sin abrirla. Threats devueltos por el proveedor producen amenaza_reportada, con tipo y recomendación de no abrir ni entregar datos/pagar. Se usa lenguaje de posible amenaza, atribución y enlaces informativos requeridos por el proveedor.
+
+Una respuesta válida sin coincidencias produce sin_reportes: no es enlace seguro ni autorización para entrar; verificar solicitudes sensibles por un canal conocido. No hay porcentajes o score ni cambia el riesgo del mensaje. Clave ausente, acceso denegado, cuota, red, respuesta inválida o caducada son no_disponible. No implican enlace inexistente/retirado ni ausencia de amenazas.
+
+Confirmar permite enviar dirección completa a Google, incluidos posibles datos en parámetros; aviso desaconseja enlaces privados/de recuperación/con datos personales. No se envía captura o texto completo a Safe Browsing, ni se ocultan parámetros simulando que se consultó la URL original. Captura sigue requiriendo contraste/confirmación visual y original pegable; no reparar caracteres o destinos ocultos. No se visitan destinos ni redirecciones; contenido, disponibilidad e identidad no se verifican.

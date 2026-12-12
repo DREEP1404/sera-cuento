@@ -1,0 +1,21 @@
+{
+  "views": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "requests": 2,
+  "failures": [],
+  "errors": [],
+  "foreign": [],
+  "scope": "Synthetic intercepted message/reputation responses, no external APIs/Gemini or personal images. Singular/plural/no candidate/failure titles, transfer notice, threat action/provider warning, no reports without safety guarantee, collapsed details."
+}

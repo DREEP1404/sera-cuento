@@ -22,3 +22,19 @@ No se alteran autores ni fechas pasadas. Los commits de esta rama añaden `Reque
 5. Integrar mediante merge normal con comprobación del SHA revisado; conservar rama y PR como evidencia. No hacer squash/force-push ni simular un flujo anterior.
 
 El [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) registra el flujo. El detalle de comprobación se mantiene en [cierre de entregables](evidencias/cierre-entregables.md). GitHub conserva fecha, commit revisado y resultado real de integración. Este documento describe el procedimiento; el registro remoto acredita su ejecución.
+
+## H-088/H-089 — Revisión estructural confirmada
+
+| Comportamiento | Código | Comprobación |
+|---|---|---|
+| Estructura/comparación sin navegación | link_structure.py y catálogo de entidades | tests/test_link_review.py StructureTests |
+| MCP real, validación y límites HTTP | link_client.py, mcp_server.py, __init__.py | ClientTests, LinkHttpTests y mcp-real.json |
+| Confirmar/corregir/original, entidad y captura ampliable | link-review.js/css, index.html y app.js | navegador.json y capturas |
+
+RF-09, CA-23 y AI-057; no se modifica RF-03 ni se añade un porcentaje de seguridad.
+
+## Actualización H-090 — Reportes en lugar de comparación
+
+La comparación de dominios/cuatro entidades descrita previamente queda sustituida. Dentro del análisis, confirmar/corregir/pegar URL con HTTP/HTTPS y pulsar «Confirmar y consultar reportes» envía la dirección completa a Google Safe Browsing por MCP, sin abrirla. Captura ampliable y sin reparación de transcripción. Amenaza reportada/sin reportes/fallo separados, fecha, acción y atribución; no garantía de seguridad. SAFE_BROWSING_API_KEY y activación del servicio por Eric pendientes; ver README/specs/api.md. La visita/contenido/redirecciones siguen futuras, no implementadas. RF-09/CA-23/AI-058; tests/test_link_reputation.py y evidencia actual.
+
+H-091: después de la configuración de Eric se comprueban respuestas reales en dos direcciones públicas de prueba, por MCP y HTTP local, sin visitarlas. El pendiente anterior de activación/prueba inicial queda resuelto; no acredita exhaustividad/eficacia o seguridad de otros enlaces. Evidencias en reputacion/consulta-real-mcp.json y consulta-real-http.json.

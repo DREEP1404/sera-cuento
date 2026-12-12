@@ -1,0 +1,35 @@
+{
+  "views": [
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "linkRequests": 8,
+  "analysisCalls": 3,
+  "realMcpComparisons": [
+    "no_coincide",
+    "coincide"
+  ],
+  "foreign": [],
+  "errors": [],
+  "failures": [],
+  "fixture": "Message analysis intercepted; link checks use real local MCP except identified 503 and delayed-response simulations; no Gemini or personal captures.",
+  "registrado_en": "2026-12-12T13:11:38-05:00"
+}

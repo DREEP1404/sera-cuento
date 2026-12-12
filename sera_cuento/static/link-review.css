@@ -1,0 +1,33 @@
+/* The optional link check stays in the same analysis result. */
+.result-panel .link-review{border:1px solid var(--line);border-radius:12px;background:#f7fafc;padding:0}
+.result-panel .link-review>summary{font-size:19px;font-weight:700;line-height:1.6;cursor:pointer;padding:18px 20px;min-block-size:52px;color:var(--primary)}
+.link-review-body{padding:0 20px 20px;min-inline-size:0}
+.link-review p{font-size:16px;line-height:1.8;margin:12px 0;overflow-wrap:anywhere}
+.link-review .link-form{display:grid;gap:18px;margin-block-start:20px}
+.link-field{display:flex;flex-direction:column;gap:8px;min-inline-size:0}
+.link-field label{font-size:16px;font-weight:600}
+.link-field select,.link-field textarea{inline-size:100%;min-inline-size:0;max-inline-size:100%;border:1px solid #78909f;border-radius:8px;background:white;color:var(--ink);font:inherit;font-size:16px;padding:12px;min-block-size:48px}
+.link-field textarea{block-size:auto;min-block-size:88px;resize:vertical;overflow-wrap:anywhere}
+.link-field :is(select,textarea):user-invalid{border-color:#a43131}
+.link-review .link-provenance,.link-review .link-hint{font-size:14px;color:var(--muted);margin:0;line-height:1.8}
+.link-review .link-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.link-review .link-actions button{min-block-size:48px;white-space:normal}
+.link-review output{display:block;font-size:16px;line-height:1.8}
+.link-review .link-error{padding:14px;background:#fff1ef;border:1px solid #a43131;border-radius:8px;color:#862626}
+.link-review-result{margin-block-start:24px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff;min-inline-size:0}
+.link-review-result h4{font-size:20px;line-height:1.5;margin:0 0 12px}
+.link-review-result h5{font-size:16px;line-height:1.6;margin:20px 0 8px}
+.link-review-result dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 24px;margin-block:24px}
+.link-review-result dt,.link-review-result dd{font-size:15px;line-height:1.8;margin:0;overflow-wrap:anywhere}
+.link-review-result dt{font-weight:600}
+.link-confirmed-address{padding:12px;background:var(--soft);border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.link-review-result a{font-size:15px;line-height:1.8;text-underline-offset:3px}
+.link-review .link-review-limits{margin-block-start:20px;font-size:15px;color:var(--muted)}
+.link-technical{margin-block-start:16px}
+.link-technical summary{font-size:16px;font-weight:600;min-block-size:44px;padding-block:10px;cursor:pointer;color:var(--secondary)}
+@media(max-width:740px){.link-review-result dl{grid-template-columns:minmax(0,1fr);gap:4px}.link-review-result dd{margin-block-end:12px}.link-review-body{padding-inline:16px}.link-review-result{padding:16px}}
+
+.link-review-result[data-status="amenaza_reportada"]{background:#fff1ef;border-color:#b64136;color:#74251e}
+.link-review-result[data-status="sin_reportes"]{background:#f5f8fa;border-color:#78909f}
+.link-review-result li{font-size:16px;line-height:1.8}
+.link-review-result[data-status="amenaza_reportada"] .link-provenance{color:#74251e}

@@ -47,3 +47,24 @@ La coordinación del producto está implementada en Python. Los agentes de desar
 Se conserva [el diagrama inicial aportado](../docs/diagramas/arquitectura-inicial-propuesta.png) como propuesta histórica, con su título original «Alerta Digital Panamá». No representa el nombre ni el funcionamiento actuales, ni acredita aprobación docente. Los archivos Excalidraw enviados por Eric no constan como fuentes editables en este repositorio.
 
 La ayuda «Cómo funciona» se conserva en [el manual de uso](../docs/guia-de-uso.md), con las capturas originales. La ruta antigua redirige al inicio; no se ha implementado una pantalla sustituta.
+
+## Reportes de amenazas integrados (H-090)
+
+El diagrama del analizador permanece válido. Este flujo opcional no llama Gemini ni abre la página sospechosa:
+
+```mermaid
+flowchart LR
+  A[Resultado y enlaces literales] --> B[Confirmar dirección y envío a Google]
+  B --> C[POST local: CSRF y validación]
+  C --> D[Cliente MCP stdio y caché técnica]
+  D --> E[revisar_reputacion_enlace]
+  E --> F[Google Safe Browsing v5: endpoint fijo]
+  F --> G[Validar respuesta y vigencia]
+  G --> H[Reporte, sin reportes o fallo en misma pantalla]
+```
+
+link_structure.py conserva solo extracción/validación de entrada; se eliminan catálogo y comparación. link_reputation.py consulta el endpoint Google fijo, limita respuesta y respeta caché temporal; no recibe instrucciones del mensaje. link_client.py valida respuesta MCP por esquema/hash/vigencia sin volver a consultar el proveedor. Clave específica externa al repositorio. No fallback favorable.
+
+Editar dirección/nuevo análisis cancela la espera del navegador e invalida respuesta tardía; puede que una consulta que ya recibió el backend termine, sin aplicar ese resultado a la entrada nueva. URL inspeccionada no clicable, fuentes informativas fijas. Aviso de transferencia visible antes de confirmar; Privacidad conserva tres pautas e incorpora Safe Browsing. Sin otra pantalla, cambios de Gemini, dependencias o clasificación. Integración futura de #31 debe conservar herramientas de ambos PR.
+
+H-091 — Formato real: v5 devuelve application/x-protobuf aunque su referencia muestre representación JSON; alt=json dio400 en diagnóstico y no se incorpora. safe_browsing_wire.py decodifica solo SearchUrlsResponse/ThreatUrl/Duration, con longitudes/varints/tipos/repeticiones/campos acotados, sin recursión o dependencias. Admite también application/json para compatibilidad; MIME ajeno o protobuf incompleto falla cerrado. Se preservan límites64KiB, enums futuros como otra amenaza y cacheDuration. API pública .2 permanece igual. Evidencia real MCP/HTTP200 para ensayo phishing y example.com, sin visitar destinos.

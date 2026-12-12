@@ -601,10 +601,47 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Se usa un único encabezado de estado para indeterminado, se elimina la repetición «Qué impide completar la evaluación» y la causa pasa a peso normal. El cuadro entero se tiñe por nivel: alto rojo, medio ámbar, bajo verde e indeterminado gris; siempre con etiqueta textual. Fallo técnico y falta de información se mantienen distintos, sin reinterpretar los niveles ni cambiar motor/API.
 - Mismo PR #32 abierto. Autor material: Codex principal, sin delegación. El primer intento de aplicar el cambio no se ejecutó por fallo de revisión automática al agotarse uso; tras «continua» se reintentó mediante el mismo control, que permitió ejecutarlo, sin eludirlo. Revisión humana del registro pendiente.
 
+## H-088 — Alcance aprobado para revisar direcciones
+
+- registrado_en: 2026-12-12T13:11:38-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Decisiones de planificación (paráfrasis): permite confirmar visualmente una dirección extraída de captura o pegar/corregir el original; empezar con estructura y comparación, dentro del analizador. Acepta confirmar la entidad y una lista inicial de Banco General, Banistmo, Caja de Ahorros y UTP. Después expresa acuerdo con el plan completo.
+- Sin abrir páginas, reputación externa, porcentajes ni garantía de seguridad. Comprobar disponibilidad, redirecciones o si una página fue eliminada/cambió queda para una mejora posterior. Fallo técnico no equivale a falta de registros; no se atribuye una eliminación no comprobada. Relaciona H-082 y PF-02. Revisión humana del registro pendiente.
+
+## H-089 — Implementar revisión estructural en PR nuevo
+
+- registrado_en: 2026-12-12T13:11:38-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud literal: «implementa». Autoriza ejecutar el plan H-088, su código, pruebas, documentación y PR separado; no compras, visitas de enlaces o despliegue.
+- Concreciones técnicas del asistente: regex conserva hasta8candidatos HTTP/HTTPS/www literales, sin reparar transcripción; se permite pegar una dirección no detectada. Longitud2.048caracteres y cuerpo menor16KiB. Comparación por host completo y límite de etiqueta frente a los cuatro dominios; subdominio se separa únicamente cuando está bajo una referencia conocida. Sin PSL ni supuestos sobre el dominio registrable de otros hosts. Unicode en host se rechaza con explicación, sin convertirlo a una coincidencia; ASCII/prefijo xn-- se trata sin reputación automática.
+- Nueva herramienta MCP real revisar_estructura_enlace; sin otra llamada Gemini. URL/entidad se envían al backend y subproceso locales únicamente después de confirmar; no se hacen enlaces clicables con la dirección inspeccionada. Fuente/correspondencia no acredita legitimidad. Rama feat/revision-estructura-enlaces desde origin/main después de comprobar #32 integrado. #31 seguía abierto: no se elimina su contenido ni se incorpora a esta rama; el servidor actual conserva obtener_criterios y añade la herramienta nueva. Su futura integración requiere resolver los cambios comunes sin borrar herramientas.
+- Autor material/revisor: Codex principal, sin delegación en esta unidad; no aprobación humana atribuida. Revisión humana del registro pendiente.
+
+## H-090 — Sustituir comparación por reportes de amenazas
+
+- registrado_en: 2026-12-12T13:45:37-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: rechazo y corrección de alcance; paráfrasis: la comparación limitada y la posibilidad de un proveedor legítimo complican la decisión. Solicita mejorarla y después precisa literalmente «que ya no compare dominios que revise el link».
+- El asistente ofrece consulta de reportes sin abrir destino o consulta más visita aislada. Eric elige explícitamente «Consultar reportes de phishing y malware sin abrir la página (recomendado para empezar)». Se sustituye H-088/H-089 en cuanto al motor/comparación, no la confirmación de captura ni la integración en el analizador. No se autoriza navegación, compras o publicación.
+- El asistente concreta Google Safe Browsing v5 para el proyecto no comercial; Eric informa que no tiene habilitada la API y pide instrucciones mientras se prepara la integración. Clave nueva SAFE_BROWSING_API_KEY, fuera del repositorio. No se atribuye configuración, aceptación de términos o respuesta real del proveedor aún no comprobada. Consulta envía dirección completa a Google, con aviso previo y actualización de Privacidad; no captura ni mensaje completo.
+- Resultado: amenaza_reportada, sin_reportes o no_disponible. Sin reportes no es seguridad; errores no se presentan como ausencia de amenazas. No se cambia nivel del analizador. Comparación/cuatro entidades retiradas del código y pantalla; su historial se conserva en commits y registros. Continúa PR #33 abierto, con título/cuerpo actualizados, sin merge automático. Autor material: Codex principal; revisión humana del registro pendiente.
+
+## H-091 — Configuración reportada y prueba real de Safe Browsing
+
+- registrado_en: 2026-12-12T14:05:58-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: acción reportada. Evidencia literal «lIsto ya esta.» tras instrucciones de creación/restricción y variable SAFE_BROWSING_API_KEY. Se interpreta como configuración lista para comprobar; no se registra valor o captura de la clave.
+- Comprobación del asistente: credencial detectada como booleano y consultas reales HTTP200 a Safe Browsing mediante MCP. Dirección pública oficial de ensayo de phishing: amenaza_reportada/SOCIAL_ENGINEERING; example.com: sin_reportes. No se abren esos destinos ni se llama Gemini. Se comprueba además POST local real con CSRF, sin simulaciones de proveedor. No acredita eficacia exhaustiva, seguridad de example.com o configuración de cuota/facturación.
+- Primer intento real falló de forma cerrada: el adaptador esperaba JSON y el proveedor devolvió protobuf. Se corrige lectura binaria acotada y se añaden fixtures de regresión, sin dependencias. Se conserva fallo inicial en evidencia, no se atribuye a la configuración de Eric. PR #33 continúa abierto, con commit/push/revisión; sin merge, compras o publicación. Revisión humana del registro pendiente.
+
+## H-092 — Textos de enlace orientados al usuario
+
+- registrado_en: 2026-12-12T14:41:05-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: corrección de interfaz; paráfrasis fiel: funcionalidad aceptada, pero los textos parecen de testing/equipo y repiten límites disminuyendo confianza. Solicita encabezado que anuncie enlace encontrado, comprobación de escritura sin «elige una», retirar explicación operativa redundante y mejorar textos posteriores. Acepta conservar aviso de envío y advertencias de privacidad.
+- Se concreta redacción breve: encabezado singular/plural según candidatos, pregunta si no hay ninguno; instrucción para comprobar dirección. Resultado prioriza reporte/acción; ausencia de reportes mantiene una sola aclaración de que no confirma seguridad. Detalles técnicos/cache se reducen y alcance queda desplegable. Transferencia/privacidad y precisión/atribución del proveedor se conservan sin repetición extensa. No se cambia funcionalidad, API, clasificación o proveedor.
+- Mismo PR #33 abierto; autorización previa de edición/commit/push aplicable, sin merge o compras. Autor: Codex principal. Revisión humana del registro pendiente.
+
+## H-093 — Contenido revisado y aclaración contextual de riesgo bajo
+
+- registrado_en: 2026-12-12T15:14:54-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Tipo: aceptación y solicitud. Acepta propuesta previa: sección «Contenido revisado», desplegable cerrado «Ver el mensaje analizado», texto/captura enviados y aclaración breve sobre identidad; retirar recuadro de protección automática y trasladar aclaración bajo/no seguro solo a resultado bajo. Pide mismo PR.
+- Se implementa presentación, no procesamiento: texto original enviado se toma del FormData local para mostrarlo de forma literal (no se afirma que sea la versión enmascarada del modelo), imagen activa conserva vista/visor. Estado del desplegable cerrado en cada render/nuevo análisis. Nota de riesgo bajo solo para estado evaluado y nivel bajo; no se renderiza la advertencia API genérica en esa sección. API/clasificador/privacidad antes del envío permanecen iguales.
+- Mismo PR #33 abierto, commit/push/revisión, sin merge o funciones ajenas. Actor material Codex principal. Motivo de Eric: aceptación de simplificación previa; revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-088 (siguiente correlativo)
+ID: H-094 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

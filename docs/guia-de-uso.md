@@ -45,4 +45,18 @@ La dirección antigua `/como-funciona` redirige al inicio. La plantilla y estilo
 
 ### Lectura del resultado (H-083)
 
-«Resultado del análisis» muestra primero el nivel y su explicación, junto a los pasos recomendados. Las señales son desplegables: al abrir una se cierra la anterior. La primera aparece abierta; dentro se muestran la cita, explicación y recomendación. Abre «Límites y fuentes» de una señal para conocer sus precauciones y referencias; estas fundamentan el criterio, no verifican el mensaje particular. «Mensaje revisado y límites» conserva la entrada y la captura ampliable. Editar y analizar otro mensaje mantienen su comportamiento. No se ha habilitado revisión de enlaces.
+«Resultado del análisis» muestra primero el nivel y su explicación, junto a los pasos recomendados. Las señales son desplegables: al abrir una se cierra la anterior. La primera aparece abierta; dentro se muestran la cita, explicación y recomendación. Abre «Límites y fuentes» de una señal para conocer sus precauciones y referencias; estas fundamentan el criterio, no verifican el mensaje particular. «Mensaje revisado y límites» conserva la entrada y la captura ampliable. Editar y analizar otro mensaje mantienen su comportamiento. La revisión opcional de direcciones se explica a continuación.
+
+## Revisar una dirección sin abrirla
+
+En el resultado, abre «Revisar un enlace». Si se detectaron direcciones, elige una; también puedes pegar la original. Contrasta lo leído de una captura con la imagen ampliada y corrige lo necesario. Una captura no revela el destino de un botón y la aplicación no completa caracteres que falten.
+
+Selecciona la entidad que dice representar el mensaje y pulsa «Confirmar y revisar». Verás el host, referencia cuando existe y el resultado de comparación. «Ver estructura y observaciones» muestra protocolo, puerto, ruta y límites/fuentes. Puedes editar para repetir; el resultado anterior deja de ser válido. Al analizar otro mensaje se limpia esta revisión.
+
+Coincidir no garantiza seguridad; diferir no confirma fraude. Para otra entidad, solo se muestra estructura. No se abre la página ni se comprueba reputación o si fue eliminada; no hay otra llamada a Gemini. No pegues enlaces privados con códigos o contraseñas.
+
+## Actualización H-090 — Reportes en lugar de comparación
+
+La comparación de dominios/cuatro entidades descrita previamente queda sustituida. Dentro del análisis, confirmar/corregir/pegar URL con HTTP/HTTPS y pulsar «Confirmar y consultar reportes» envía la dirección completa a Google Safe Browsing por MCP, sin abrirla. Captura ampliable y sin reparación de transcripción. Amenaza reportada/sin reportes/fallo separados, fecha, acción y atribución; no garantía de seguridad. SAFE_BROWSING_API_KEY y activación del servicio por Eric pendientes; ver README/specs/api.md. La visita/contenido/redirecciones siguen futuras, no implementadas. RF-09/CA-23/AI-058; tests/test_link_reputation.py y evidencia actual.
+
+H-091: después de la configuración de Eric se comprueban respuestas reales en dos direcciones públicas de prueba, por MCP y HTTP local, sin visitarlas. El pendiente anterior de activación/prueba inicial queda resuelto; no acredita exhaustividad/eficacia o seguridad de otros enlaces. Evidencias en reputacion/consulta-real-mcp.json y consulta-real-http.json.

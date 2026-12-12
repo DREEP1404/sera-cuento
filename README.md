@@ -2,6 +2,14 @@
 
 Primera versión local de una aplicación universitaria de orientación sobre posibles estafas digitales en Panamá. Acepta texto o captura PNG/JPEG; presenta riesgo orientativo, evidencia, explicación, límites y recomendaciones en español. Bajo no significa seguro.
 
+## Revisión opcional de enlaces
+
+Desde el resultado puedes confirmar/corregir una URL o pegar el original para consultar reportes de phishing/malware mediante MCP y Google Safe Browsing v5, sin abrir la página. Se retira la comparación de cuatro dominios. Resultados: amenaza reportada, sin reportes o consulta no completada. Sin reportes no es seguro. No cambia el clasificador ni añade llamadas Gemini.
+
+Requiere habilitar Safe Browsing API en Google Cloud y una clave autorizada para ese servicio en SAFE_BROWSING_API_KEY (variable de usuario Windows o del proceso; no archivo .env). No mostrarla ni subirla a GitHub. La clave Gemini no habilita el servicio. Uso no comercial gratuito según la documentación del proveedor, sujeto a cuota; no se autoriza facturación. Clave detectada y consulta real comprobada después de la configuración reportada por Eric: prueba oficial de phishing devuelve amenaza_reportada y example.com devuelve sin_reportes. Se conserva el fallo inicial de formato y su corrección en las evidencias; esto no mide eficacia general.
+
+La dirección completa se envía a Google después de confirmar, con aviso de no enviar URLs privadas/con datos personales. No se envía captura/mensaje completo a Safe Browsing. Caché temporal acotada en memoria, sin historial/disco. [API](specs/api.md), [fundamento](docs/investigacion/revision-estructura-enlaces.md) y [evidencia](docs/evidencias/revision-enlaces/README.md).
+
 ## Estado actual
 
 Web Flask/Jinja con CSS/JavaScript propios; extracción de capturas mediante Gemini con visión; Gemini por internet; consulta real de ocho criterios versionados mediante MCP por stdio. La interfaz está adaptada al boceto de Stitch y utiliza el logo aportado por Eric, con cabecera gris oscuro y páginas informativas locales. El trabajo previo se consolidó por áreas y se publicó en main con autorización de Eric. Los entregables finales se gestionan en la rama docs/entregables-finales mediante [PR #19](https://github.com/DREEP1404/sera-cuento/pull/19) y revisión registrada. La aplicación continúa siendo local; no se ha desplegado en un servicio público.
@@ -25,7 +33,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 ```
 
-El lock corresponde al entorno Windows/Python3.12 verificado; requirements.txt describe dependencias directas. Revisa compatibilidad para otro sistema. La versión actual no necesita Tesseract: Gemini recibe imágenes normalizadas en memoria, sin metadatos EXIF, para transcribir el texto. El motor instalado anteriormente no se desinstaló.
+El lock corresponde al entorno Windows/Python 3.12 verificado; requirements.txt describe dependencias directas. Revisa compatibilidad para otro sistema. La versión actual no necesita Tesseract: Gemini recibe imágenes normalizadas en memoria, sin metadatos EXIF, para transcribir el texto. El motor instalado anteriormente no se desinstaló.
 
 Configura GEMINI_API_KEY como variable de usuario de Windows o entorno del proceso. El adaptador lee la variable y, en Windows, consulta el registro del usuario si la sesión todavía no la heredó. Nunca pegues claves en código, issues, capturas o registros. No se necesita .env para esta versión. Modelo por defecto: gemini-3.1-flash-lite.
 
