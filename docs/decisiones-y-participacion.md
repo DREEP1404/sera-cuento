@@ -589,10 +589,16 @@ Las referencias E01…E14 identifican los turnos visibles por contenido, no IDs 
 - Refinamiento de H-084/H-083: se mantiene contenedor principal sin rayas divisorias; nivel/explicación y recomendaciones tienen cuadros suaves. Cada señal pasa a details con el mismo name: solo una abierta a la vez, primera abierta al mostrar un resultado y posibilidad de cerrar todas. Su cita/explicación/recomendación están dentro; límites/fuentes conservan su propio desplegable. Sustituye la condición anterior de todas las citas siempre visibles; las acciones y el nivel siguen visibles.
 - Implementación en el PR #32 abierto, sin modificar análisis o enlaces. Autor material: Codex principal, sin delegación. Revisión humana del registro pendiente.
 
+## H-086 — Animación suave del acordeón
+
+- registrado_en: 2026-12-12T04:57:08-05:00; zona America/Panama. ocurrido_en: no informado. Actor: Eric. Solicitud (paráfrasis): añadir animación suave al abrir y cerrar las señales. Motivo: no expresa otro motivo.
+- Ajuste en el mismo PR #32: transición por altura220ms al abrir/180ms al cerrar, sin escalar ni desvanecer texto, manteniendo exclusividad. Movimiento reducido y teclado conservan cambio inmediato; navegadores sin soporte usan el desplegable funcional sin transición. No se cambia análisis ni planificación de enlaces.
+- Autor material: Codex principal. Revisión visual independiente por /root/motion_review_result solicitada por el procedimiento local de revisión de movimiento; no aprobación humana atribuida. Revisión humana del registro pendiente.
+
 ## Plantilla para nuevas entradas
 
 ```text
-ID: H-086 (siguiente correlativo)
+ID: H-087 (siguiente correlativo)
 registrado_en: AAAA-MM-DDThh:mm:ss-05:00
 zona: America/Panama
 ocurrido_en: fecha/hora del hecho si consta; de lo contrario, no informado

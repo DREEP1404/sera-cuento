@@ -1,0 +1,236 @@
+{
+  "records": [
+    {
+      "reduced": false,
+      "action": "close",
+      "before": {
+        "x": 75.5,
+        "y": 64.078125,
+        "width": 834,
+        "height": 285.578125
+      },
+      "frames": [
+        {
+          "timeMs": 85,
+          "height": 140.109375,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.18s, 0.18s",
+          "image": "tmp/motion-real-normal-close-1.png"
+        },
+        {
+          "timeMs": 243,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.18s, 0.18s",
+          "image": "tmp/motion-real-normal-close-2.png"
+        },
+        {
+          "timeMs": 375,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.18s, 0.18s",
+          "image": "tmp/motion-real-normal-close-3.png"
+        },
+        {
+          "timeMs": 491,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.18s, 0.18s",
+          "image": "tmp/motion-real-normal-close-4.png"
+        },
+        {
+          "timeMs": 623,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.18s, 0.18s",
+          "image": "tmp/motion-real-normal-close-5.png"
+        }
+      ]
+    },
+    {
+      "reduced": false,
+      "action": "open",
+      "before": {
+        "x": 75.5,
+        "y": 197.078125,
+        "width": 834,
+        "height": 61.1875
+      },
+      "frames": [
+        {
+          "timeMs": 55,
+          "height": 61.1875,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.22s",
+          "image": "tmp/motion-real-normal-open-1.png"
+        },
+        {
+          "timeMs": 178,
+          "height": 282.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.22s",
+          "image": "tmp/motion-real-normal-open-2.png"
+        },
+        {
+          "timeMs": 307,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.22s",
+          "image": "tmp/motion-real-normal-open-3.png"
+        },
+        {
+          "timeMs": 425,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.22s",
+          "image": "tmp/motion-real-normal-open-4.png"
+        },
+        {
+          "timeMs": 542,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0.22s",
+          "image": "tmp/motion-real-normal-open-5.png"
+        }
+      ]
+    },
+    {
+      "reduced": true,
+      "action": "close",
+      "before": {
+        "x": 75.5,
+        "y": 64.078125,
+        "width": 834,
+        "height": 285.578125
+      },
+      "frames": [
+        {
+          "timeMs": 74,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-close-1.png"
+        },
+        {
+          "timeMs": 207,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-close-2.png"
+        },
+        {
+          "timeMs": 333,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-close-3.png"
+        },
+        {
+          "timeMs": 469,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-close-4.png"
+        },
+        {
+          "timeMs": 572,
+          "height": 61.1875,
+          "open": false,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-close-5.png"
+        }
+      ]
+    },
+    {
+      "reduced": true,
+      "action": "open",
+      "before": {
+        "x": 75.5,
+        "y": 197.078125,
+        "width": 834,
+        "height": 61.1875
+      },
+      "frames": [
+        {
+          "timeMs": 69,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-open-1.png"
+        },
+        {
+          "timeMs": 201,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-open-2.png"
+        },
+        {
+          "timeMs": 311,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-open-3.png"
+        },
+        {
+          "timeMs": 444,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-open-4.png"
+        },
+        {
+          "timeMs": 565,
+          "height": 285.578125,
+          "open": true,
+          "opacity": "1",
+          "transform": "none",
+          "duration": "0s",
+          "image": "tmp/motion-real-reduced-open-5.png"
+        }
+      ]
+    }
+  ],
+  "afterRapid": 1,
+  "keyboardDuration": "0s",
+  "fixture": "Local mock engine, no Gemini",
+  "nativePseudoElementSampling": "Real-time screenshots supplement motion-capture, which cannot enumerate this pseudo-element transition"
+}

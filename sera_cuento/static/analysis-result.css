@@ -45,3 +45,20 @@
   .result-panel .result-toolbar{align-items:flex-start}
   .result-panel .result-actions{flex-wrap:wrap}
 }
+
+/* Native disclosure keeps its content until the closing transition completes. */
+.result-panel .finding[open]>.finding-body{animation:none}
+@supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  @media(prefers-reduced-motion:no-preference){
+    .result-panel .finding::details-content{
+      interpolate-size:allow-keywords;
+      block-size:0;
+      overflow:clip;
+      contain:layout;
+      transition:block-size 180ms var(--motion-easing),content-visibility 180ms;
+      transition-behavior:allow-discrete;
+    }
+    .result-panel .finding[open]::details-content{block-size:auto;transition-duration:220ms}
+    body:has(:focus-visible) .result-panel .finding::details-content{transition:none}
+  }
+}
