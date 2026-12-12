@@ -7,7 +7,11 @@ from flask import Flask, jsonify, redirect, render_template, request, session, u
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from .engine import Engine, TechnicalError
+from .link_structure import LinkInputError, extract_candidates, review_structure
+from .link_client import load_link_review, validate_review
 from .ocr import InvalidImage, OCRUnavailable, extract_text, ocr_available
+
+LINK_API_PATH = '/api/revisar-enlace'
 
 WARNING = 'Resultado orientativo: no confirma una estafa ni garantiza que el mensaje sea seguro.'
 
@@ -25,23 +29,35 @@ def create_app(config=None, engine=None):
         app.config.update(config)
     analyzer = engine if engine is not None else Engine()
     busy = threading.BoundedSemaphore(1)
+    link_busy = threading.BoundedSemaphore(1)
+    link_loader = app.config.get('LINK_REVIEW_LOADER', load_link_review)
+
+    def input_error(cause, status):
+        if request.path == LINK_API_PATH:
+            return jsonify(estado='entrada_invalida', mensaje=cause), status
+        return result_error(cause, status, 'entrada_invalida')
 
     @app.before_request
     def local_only():
         # La vinculación del servidor y esta lista impiden hosts externos/rebinding.
         host = request.host.split(':', 1)[0].lower()
         if host not in {'127.0.0.1', 'localhost'}:
-            return result_error('Esta aplicación solo admite acceso local.', 403, 'entrada_invalida')
+            return input_error('Esta aplicación solo admite acceso local.', 403)
+        if request.path == LINK_API_PATH:
+            request.max_content_length = 16_384
+            # Unknown-length form streams may otherwise parse a truncated body.
+            if request.method == 'POST' and len(request.get_data(cache=True)) >= 16_384:
+                return input_error('La solicitud de revisión debe ser menor de 16 KiB.', 413)
         if request.method == 'POST':
             origin = request.headers.get('Origin')
             if origin and origin != request.host_url.rstrip('/'):
-                return result_error('Origen de la solicitud no permitido.', 403, 'entrada_invalida')
+                return input_error('Origen de la solicitud no permitido.', 403)
             token = request.form.get('csrf_token', '')
             expected = session.get('csrf_token', '')
             if any(len(request.form.getlist(name)) > 1 for name in ('texto', 'csrf_token')) or len(request.files.getlist('imagen')) > 1:
-                return result_error('La solicitud contiene campos repetidos.', 422, 'entrada_invalida')
+                return input_error('La solicitud contiene campos repetidos.', 422)
             if not token or not expected or not compare_digest(token.encode(), expected.encode()):
-                return result_error('Recarga la página antes de volver a analizar.', 403, 'entrada_invalida')
+                return input_error('Recarga la página antes de volver a analizar.', 403)
 
     @app.after_request
     def headers(response):
@@ -82,6 +98,27 @@ def create_app(config=None, engine=None):
     def privacy():
         return render_template('privacidad.html', title='Privacidad', active_page='privacidad')
 
+    @app.post(LINK_API_PATH)
+    def review_link():
+        allowed = {'csrf_token', 'direccion', 'entidad', 'confirmado'}
+        if request.files or set(request.form) != allowed or any(len(request.form.getlist(key)) != 1 for key in allowed):
+            return input_error('Envía una dirección, una entidad y su confirmación, sin archivos ni campos extra.', 422)
+        if request.form['confirmado'] != 'si':
+            return input_error('Confirma que la dirección coincide con la que quieres revisar.', 422)
+        address, entity = request.form['direccion'], request.form['entidad']
+        try:
+            review_structure(address, entity)
+        except LinkInputError as error:
+            return input_error(str(error), 422)
+        if not link_busy.acquire(blocking=False):
+            return jsonify(estado='no_disponible', mensaje='Ya se está revisando una dirección. Espera y vuelve a intentarlo.'), 429
+        try:
+            return jsonify(validate_review(link_loader(address, entity), address, entity))
+        except Exception:
+            return jsonify(estado='no_disponible', mensaje='No pudimos completar la revisión por un problema técnico. La dirección se conserva para reintentar; no se comprobó su disponibilidad.'), 503
+        finally:
+            link_busy.release()
+
     @app.post('/api/analizar')
     def analyze():
         text = request.form.get('texto', '').strip()
@@ -108,6 +145,7 @@ def create_app(config=None, engine=None):
                 if len(text) > 6000:
                     return result_error('La captura contiene demasiado texto. Recorta el mensaje relevante.', 422, 'entrada_invalida', origin)
             result = analyzer.analyze(text, origin=origin)
+            result['enlaces_detectados'] = extract_candidates(text)
             if has_image:
                 result['extraccion_imagen'] = 'gemini_vision'
                 result['limitacion_visual'] = 'Texto transcrito por IA: puede omitir o alterar caracteres. La evidencia no es una comprobación independiente de la imagen.'
@@ -129,6 +167,8 @@ def create_app(config=None, engine=None):
 
     @app.errorhandler(RequestEntityTooLarge)
     def too_large(error):
+        if request.path == LINK_API_PATH:
+            return input_error('La solicitud de revisión supera el límite de 16 KiB.', 413)
         return result_error('La solicitud supera el tamaño permitido (captura de hasta 5 MiB).', 413, 'entrada_invalida')
 
     return app
