@@ -14,9 +14,6 @@ globalThis.comprobarInterfaz = async (page) => {
     { name: 'fallo-sin-enlace', urls: [], origin: 'texto', technical: true },
   ];
   // Operations mutate the same browser; preserve order instead of Promise.all.
-  function sequence(items, action) {
-    return items.reduce((previous, item) => previous.then(() => action(item)), Promise.resolve());
-  }
   async function prepareInput(spec) {
     if (spec.origin === 'imagen') {
       await page.locator('input[name=modo][value=imagen]').check();
@@ -28,11 +25,11 @@ globalThis.comprobarInterfaz = async (page) => {
   }
   async function checkHiddenFocus(width, spec) {
     await page.locator('#result-heading').focus();
-    await sequence(Array.from({length: 14}), async () => {
+    await Array.from({length: 14}).reduce(previous => previous.then(async () => {
       await page.keyboard.press('Tab');
       const isInside = await page.evaluate(() => Boolean(document.activeElement.closest('#link-review-section')));
       if (isInside) failures.push({width, name: spec.name, hiddenControlFocused: true});
-    });
+    }), Promise.resolve());
   }
   async function checkVisibleAddress(width, spec) {
     const address = await page.locator('#link-address').inputValue();
@@ -67,11 +64,12 @@ globalThis.comprobarInterfaz = async (page) => {
     requests.push('reputation');
     return route.fulfill({json: {}});
   });
-  await sequence([320, 390, 1440], async width => {
+  async function verifyWidth(width) {
     await page.setViewportSize({width, height: 1000});
     await page.goto('http://127.0.0.1:8080/');
-    await sequence(scenarios, spec => verifyCase(width, spec));
-  });
+    await scenarios.reduce((previous, spec) => previous.then(() => verifyCase(width, spec)), Promise.resolve());
+  }
+  await [320, 390, 1440].reduce((previous, width) => previous.then(() => verifyWidth(width)), Promise.resolve());
   if (errors.length || failures.length || requests.length) throw new Error(JSON.stringify({errors, failures, requests}));
   return {checks, errors, failures, consultas_externas_por_la_prueba: requests.length, backend_analisis: 'simulado exclusivamente para comprobar interfaz'};
 }
