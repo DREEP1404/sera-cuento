@@ -74,3 +74,8 @@ La implementación inicial se publicó directamente en main durante la consolida
 Los 15 vínculos se comprobaron en closingIssuesReferences de GitHub. Las referencias inicialmente añadidas a #26/#29 no aparecían en Desarrollo por dirigirse a ramas intermedias; #8 se vincula a #23 (integración main de #26) y #11 a #33 (seguimiento de seguridad), conservando las referencias secundarias. No se alteran aquellos PRs cerrados para simular bases distintas.
 
 #6, #17 y #18 siguen descartadas/no planificadas; se documenta que no existe un PR de implementación de sus criterios, sin inventarlo ni marcarlas completadas. Las issues nuevas #35–#37 conservan sus vínculos #33/#34/#31, respectivamente.
+
+
+## Actualización de alcance final — H-098
+
+PR #34 ya integrado según GitHub al registrar esta unidad. PR #31 se conserva abierto sin merge por decisión de Eric: orientación posterior fuera de la entrega final. #37 cerrada not_planned, no completada; sus criterios anteriores de integración dejan de ser pendientes obligatorios. Se conservan las asociaciones e historia anteriores. Google Safe Browsing sigue consultando reportes sin visitar destinos.

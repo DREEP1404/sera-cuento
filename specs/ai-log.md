@@ -553,3 +553,10 @@ Registro del trabajo de IA realmente realizado. Las decisiones humanas se conser
 
 - Registrado: 2026-12-12T18:00:06-05:00; America/Panama. Codex principal, sin delegación. Auditoría de las issues1–18 y PRs existentes/commits directos.15issues completadas con commit inicial/PR de documentación o seguimiento, vínculos bidireccionales explícitos y confirmados en closingIssuesReferences.3descartadas conservadas sin implementación inventada. Bases intermedias26/29 no mostraban relación en Desarrollo; se utilizan23/33 como principales con referencia secundaria. Estados no cambiados;35–37 ya vinculadas se conservan.
 - Docs/trazabilidad y registro actualizados en la rama del PR #34 abierto. No cambios de aplicativo o pruebas nuevas; no se repiten100unitarias por metadatos/documentación. Verificación final de Sonar sobre SHA publicado se registra en PR; sin merge automático o trabajo de orientación31.
+
+
+## AI-065 — Registro del alcance final (H-098)
+
+- Registrado: 2026-12-12T18:16:26-05:00; America/Panama. Autor/revisor: Codex principal, sin delegación.
+- PR #31 conservado abierto y sin merge; comentario y descripción distinguen implementación histórica de integración descartada. #37 cerrada not_planned. Verificación mediante GitHub del estado y motivo; sin resolver conflictos, modificar código o borrar ramas.
+- Documentos: registro humano, outcome, propuestas futuras y trazabilidad. Rama documental separada de PR #34 ya integrado. Se consulta documentación oficial de Safe Browsing v5 para explicar reportes conocidos, no navegación por el destino. No llamadas Gemini, URLs personales, cambios funcionales ni repetición de pruebas de aplicación por documentación/metadatos. La revisión documental no acredita una prueba funcional.

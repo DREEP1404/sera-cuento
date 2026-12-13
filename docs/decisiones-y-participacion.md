@@ -684,3 +684,12 @@ revisión_humana_del_registro: pendiente / corrección solicitada / confirmada p
 ```
 
 Revisión humana de esta reconstrucción: **pendiente**. Eric puede corregir una atribución mediante nueva entrada; no se afirma que haya revisado este documento.
+
+
+## H-098 — Alcance final: orientación posterior excluida
+
+- registrado_en: 2026-12-12T18:16:26-05:00; zona: America/Panama; ocurrido_en: hora exacta del mensaje no informada.
+- Actor decisor: Eric. Tipo: corrección y decisión de alcance, aceptada para ejecutar. Evidencia: mensaje de este chat que pide conservar el PR sin merge y presentar el 14 de diciembre.
+- Decisión: «Ya respondí, ¿qué hago?» fue implementada en su rama, pero no se integrará en la entrega final porque se aparta del objetivo principal de analizar mensajes/capturas. PR #31 abierto sin merge, eliminación ni borrado de rama. Issue #37 cerrada not_planned, no completed. Sustituye la expectativa de integrar #31 registrada en H-096/AI-063; no borra el trabajo previo.
+- Revisión de enlaces: conservar consulta de reportes Google Safe Browsing. No abrir destinos ni inspeccionar páginas. No añadir funciones o mejoras al motor para esta entrega. Se habla de entrega final, no de primera versión.
+- Acción material: Codex registra comentario y decisión vigente en PR #31 y actualiza #37. Eric no realiza estas modificaciones técnicas. Revisión humana del registro: pendiente.
