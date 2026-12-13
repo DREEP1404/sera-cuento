@@ -35,3 +35,11 @@ Se contrastan los11renglones de la captura reenviada por Eric: Git con ramas, is
 Pendiente antes de dar por cerrado: revisar e integrar este PR, que incorpora el commit documental de #38 y no requiere repetir esos cambios, verificar Sonar del SHA final y ejecutar comprobación local de la rama integrada. #31 no debe integrarse, por decisión de exclusión de Eric; #37 no planificada. La falta de PR original de la consolidación temprana sigue declarada, sin inventar commits humanos o revisiones independientes. La autoría técnica asistida y la dirección/decisiones humanas están separadas; si el profesor exige commits de código escritos por una persona, eso no se sustituye afirmando autoría humana ficticia.
 
 La existencia de archivos no acredita aprobación docente, exposición o envío a plataforma. Este chequeo cubre la lista aportada, no una garantía de calificación ni un requisito adicional inferido. No se añaden funcionalidades o presentaciones.
+
+
+[Diagrama final editable en Excalidraw](diagramas/arquitectura-final.excalidraw). Contiene elementos nativos, sin incluir orientación posterior ni navegación por destinos sospechosos (H-101).
+
+
+## Referencia visual definitiva de la presentación — H-102
+
+Usar [planteamiento inicial de Excalidraw](diagramas/arquitectura-inicial-excalidraw.png) y [final exportado desde Excalidraw](diagramas/arquitectura-final.png). El [archivo final editable](diagramas/arquitectura-final.excalidraw) contiene77elementos nativos. Ambos diagramas de presentación conservan el mismo lenguaje visual; SVG/PNG son exportaciones de la escena final, no diseños distintos. La propuesta anterior y la representación Mermaid se conservan como antecedentes/soporte técnico.

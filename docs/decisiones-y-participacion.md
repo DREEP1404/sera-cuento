@@ -707,3 +707,17 @@ Revisión humana de esta reconstrucción: **pendiente**. Eric puede corregir una
 - registrado_en: 2026-12-12T18:55:53-05:00; zona: America/Panama; ocurrido_en: no informado. Actor: Eric, solicitud. Evidencia: reenvía captura «Entregar» y expresa que revisará/hará merge del último arreglo; no se registra merge aún no ocurrido.
 - Pide continuar documentación y consulta si hay agentes trabajando. Se aclara que Codex principal realiza esta unidad sin delegación; no atribuir revisión independiente. Solicita confirmar cobertura de lista de entregables después del arreglo. Estado: auditoría realizada, integración/revisión humanas pendientes. No autoriza crear funcionalidades nuevas.
 - Resultado: índice actualizado, diagrama existente sincronizado con reportes implementados. Conserva atribución humana/agente e historial, sin fingir entregas docentes, commits previos o aprobaciones.
+
+
+## H-101 — Diagrama final editable en Excalidraw
+
+- registrado_en: 2026-12-12T19:00:07-05:00; zona: America/Panama; ocurrido_en: no informado. Actor: Eric. Solicitud explícita del chat: hacer el diagrama en Excalidraw.
+- Estado: aceptada y realizada en el PR de H-099. Cuadros/textos/flechas nativos editables en archivo .excalidraw, conservando PNG/SVG y fuente Mermaid. Sin publicar el lienzo, funcionalidades nuevas ni alterar la propuesta inicial. Actor material: Codex principal. Comprobación de apertura/representación pendiente al registrar esta entrada; revisión humana del registro pendiente.
+
+
+## H-102 — Estilo del planteamiento original y apertura autorizada
+
+- registrado_en: 2026-12-12T19:15:30-05:00; zona: America/Panama; ocurrido_en: no informado. Actor: Eric. Evidencia: mensaje de autorización al editor externo y posterior precisión con Sera Cuento-APP.png.
+- Decisión: no basta que sea editable; mantener lenguaje visual manuscrito del primer diagrama, con cuadros/flechas nativos de Excalidraw y colores suaves. Sustituye la primera disposición formal de H-101, sin cambiar la arquitectura real. No significa utilizar todos los tipos de figuras aunque no aporten al diagrama.
+- Revisión automática inicialmente rechazó importar el archivo por posible transmisión a sitio externo. Eric autorizó expresamente abrir este diagrama técnico, sin claves/datos personales, sin publicar/activar colaboración. Solo después de esa respuesta se realizó importación en excalidraw.com.
+- Resultado:77elementos nativos con fuente Virgil, regiones, etiquetas agrupadas y flechas vinculadas; textos ajustados con métrica real y capturas inspeccionadas. PNG/SVG exportados desde el editor, fuente .excalidraw conservada. Imagen inicial copiada sin cambios y SHA-256 igual. Actor material: Codex principal, sin delegación; revisión humana del registro pendiente.

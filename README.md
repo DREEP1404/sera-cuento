@@ -94,3 +94,6 @@ La interfaz actual utiliza Poppins alojada localmente y estilos adaptables. El i
 - [Comprobación y PR de cierre](docs/evidencias/cierre-entregables.md). Las versiones anteriores están en [historial documental](docs/historial/README.md).
 
 Los errores técnicos, límites de transcripción y ausencia de validación representativa siguen documentados. La aprobación del profesor y el envío de la entrega no se infieren del cierre de issues o de este índice.
+
+
+[Diagrama final editable en Excalidraw](docs/diagramas/arquitectura-final.excalidraw). Contiene elementos nativos, sin incluir orientación posterior ni navegación por destinos sospechosos (H-101).

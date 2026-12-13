@@ -127,3 +127,9 @@ Los commits siguientes agrupan trabajo acumulado; su fecha de Git es la fecha re
 - Catálogo 2026-12-12.2: saludos/frases cotidianas, código ambiguo, Yappy explicado, token bancario, anticipo de préstamo/plaza pública y cuenta prestada. Ocho indicadores, sin puntuación ni navegación; cinco fuentes panameñas originales y reglas propias diferenciadas.
 -100 pruebas Python y10JavaScript correctas;13casos sintéticos Gemini:12coincidencias iniciales y un timeout, cuyo reintento separado fue bajo.18combinaciones de navegador sin errores/overflow, con backend simulado para interfaz. No imágenes personales.
 - Referencias de versión y diagrama final actualizados para incluir la consulta de reportes Google Safe Browsing ya implementada.
+
+
+## 2026-12-12 — Diagrama final de Excalidraw (H-101/H-102)
+
+- Fuente editable nativa con77elementos y estilo manuscrito de la referencia de Eric; PNG/SVG exportados desde el editor. Imagen inicial de Excalidraw preservada sin alteraciones.
+- Diagrama sincronizado con Gemini Vision, dos pasadas, catálogo MCP y reportes de enlaces. Sin nuevas funcionalidades o publicación del lienzo.
