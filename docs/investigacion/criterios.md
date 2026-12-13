@@ -277,3 +277,14 @@ Eric pide que el sistema contemple posibles estafas mal escritas acompañadas de
 Ver las [cuatro variantes y sus hallazgos completos](casos-evaluacion.md#variantes-de-ortografía-y-enlaces-solicitadas-en-h-035). Etiquetas propuestas por el asistente, sin validación empírica ni decisiones humanas individuales. Mantener evidencia literal, distinguir mala ortografía original de error OCR y no sustituir caracteres decisivos sin declarar incertidumbre.
 
 Eric acepta reservar la visita a enlaces sospechosos para [PF-02](../propuestas-futuras.md#pf-02--inspección-aislada-de-enlaces-sospechosos). No queda habilitada ahora ni garantiza seguridad al retomarla.
+
+
+## Ajuste contextual panameño — H-099 / catálogo 2026-12-12.2
+
+Se conservan los ocho indicadores y el contrato público. I-06 explicita anticipos para liberar préstamos, acceder a supuestas plazas públicas y movimientos de fondos ajenos por comisión; respaldo F31–F33. Claves bancarias, actualización bajo presión y verificación familiar se contrastan con F29/F30. No se afirma que sean las modalidades estadísticamente más frecuentes.
+
+Reglas propias: saludo/frase cotidiana comprensible sin petición preocupante → evaluado/bajo; letra aislada o contenido ilegible → evidencia insuficiente; código sin objeto → pedir contexto. Yappy, banco, moneda, país y relación familiar no elevan el riesgo por sí solos. Pagos y préstamos se interpretan con su condición explícita, no por palabras clave. Se mantienen la negación, evidencia literal, dos pasadas, ausencia de puntuaciones y fallos técnicos separados. No se convierte automáticamente un error en bajo ni se fuerza bajo por una lista de palabras.
+
+La revisión de enlaces aparece solo con candidatos literales recuperados del texto/transcripción, no como entrada manual independiente. Se conserva corregir/pegar el original tras detectar un candidato. No se inventan enlaces ocultos en capturas ni se visitan destinos. La detección existente cubre http(s) y www; no todas las direcciones sin prefijo o partidas por OCR.
+
+Los resultados esperados del conjunto sintético no equivalen a precisión demostrada. Ver casos y evidencia de ejecución de esta unidad.

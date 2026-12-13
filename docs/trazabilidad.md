@@ -79,3 +79,7 @@ Los 15 vínculos se comprobaron en closingIssuesReferences de GitHub. Las refere
 ## Actualización de alcance final — H-098
 
 PR #34 ya integrado según GitHub al registrar esta unidad. PR #31 se conserva abierto sin merge por decisión de Eric: orientación posterior fuera de la entrega final. #37 cerrada not_planned, no completada; sus criterios anteriores de integración dejan de ser pendientes obligatorios. Se conservan las asociaciones e historia anteriores. Google Safe Browsing sigue consultando reportes sin visitar destinos.
+
+## H-099/H-100 — Ajuste de cierre
+
+Issue #39: catálogo2026-12-12.2 y panel condicional; fuentes F29–F33,13casos sintéticos con un timeout conservado/reintento separado,100Python/10Node y18combinaciones de navegador. Documentación y diagrama final sincronizados. Revisión material por Codex principal, no independiente. PR y Sonar pendientes de publicación/comprobación; sin merge automático.

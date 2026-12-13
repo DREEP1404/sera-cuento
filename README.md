@@ -58,7 +58,7 @@ Se intenta proteger datos comunes antes de enviar texto a Gemini, pero el enmasc
 Las seis pruebas de geometría del recorte se ejecutan con Node.js, solo para desarrollo y sin paquetes adicionales:
 
 ```powershell
-node --test tests/capture-crop.test.cjs
+node --test tests/capture-crop.test.cjs tests/link-review.test.cjs
 ```
 
 La suite usa dobles de proveedor/OCR: no consume API ni requiere clave. Las pruebas reales de Gemini/MCP/OCR se reportan separadamente, con fallos conservados. No se usa una salida simulada como si fuese una respuesta real.
@@ -94,3 +94,6 @@ La interfaz actual utiliza Poppins alojada localmente y estilos adaptables. El i
 - [Comprobación y PR de cierre](docs/evidencias/cierre-entregables.md). Las versiones anteriores están en [historial documental](docs/historial/README.md).
 
 Los errores técnicos, límites de transcripción y ausencia de validación representativa siguen documentados. La aprobación del profesor y el envío de la entrega no se infieren del cierre de issues o de este índice.
+
+
+[Diagrama final editable en Excalidraw](docs/diagramas/arquitectura-final.excalidraw). Contiene elementos nativos, sin incluir orientación posterior ni navegación por destinos sospechosos (H-101).

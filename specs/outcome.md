@@ -42,3 +42,7 @@ Dentro del resultado, elegir/corregir/pegar URL y confirmar envío a Google Safe
 ## Alcance vigente de entrega final — H-098
 
 Presentación prevista por Eric para el 14 de diciembre de 2026. Se conserva análisis de texto/capturas y consulta opcional de reportes de enlaces mediante Google Safe Browsing. No se abre la página sospechosa ni se inspecciona su contenido. «Ya respondí, ¿qué hago?» queda fuera del alcance final: implementación conservada en PR #31 abierto, sin merge; #37 cerrada como no planificada. Integrar esa rama ya no es un requisito de cierre. Esta decisión sustituye propuestas anteriores de integración, sin borrar su historia.
+
+## Ajuste H-099 para cierre de entrega
+
+Se conserva la funcionalidad existente; el catálogo contextual panameño distingue conversación cotidiana de ambigüedad esencial y peticiones delicadas. La consulta de reportes se ofrece solo cuando se detecta un candidato literal en el texto o transcripción. La confirmación sigue siendo obligatoria; no se navega por el destino. La nueva muestra sintética comprueba expectativas concretas, no precisión general.

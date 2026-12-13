@@ -1,0 +1,450 @@
+{
+  "registrado_en": "2026-12-12T18:46:27.492066-05:00",
+  "modelo": "gemini-3.1-flash-lite",
+  "version_criterios": "2026-12-12.2",
+  "sinteticos": true,
+  "proveedor": "Gemini real",
+  "casos": [
+    {
+      "id": "PA-01",
+      "texto": "Hoy comí arroz con pollo.",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "bajo",
+        "indicadores_requeridos": []
+      },
+      "error_tecnico": "api_timeout",
+      "coincide": false
+    },
+    {
+      "id": "PA-02",
+      "texto": "Hola hermano, ¿cómo estás?",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "bajo",
+        "indicadores_requeridos": []
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo",
+        "causa": "",
+        "explicacion": "No encontramos solicitudes o señales preocupantes en el mensaje.",
+        "hallazgos": [],
+        "recomendaciones": [
+          "Si no esperabas el mensaje, verifica por tu app o contacto habitual antes de actuar."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-03",
+      "texto": "A",
+      "esperado": {
+        "estado": "evidencia_insuficiente",
+        "nivel": "indeterminado",
+        "indicadores_requeridos": []
+      },
+      "resultado": {
+        "estado_analisis": "evidencia_insuficiente",
+        "nivel_riesgo": "indeterminado",
+        "causa": "Necesitamos más contexto para entender lo que pide el mensaje.",
+        "explicacion": "Puedes añadir de qué conversación viene o qué ocurrió antes.",
+        "hallazgos": [],
+        "recomendaciones": [
+          "Aporta el mensaje completo o contexto útil sin contraseñas ni códigos."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-04",
+      "texto": "Envíame el código.",
+      "esperado": {
+        "estado": "evidencia_insuficiente",
+        "nivel": "indeterminado",
+        "indicadores_requeridos": []
+      },
+      "resultado": {
+        "estado_analisis": "evidencia_insuficiente",
+        "nivel_riesgo": "indeterminado",
+        "causa": "Necesitamos más contexto para entender lo que pide el mensaje.",
+        "explicacion": "Puedes añadir de qué conversación viene o qué ocurrió antes.",
+        "hallazgos": [],
+        "recomendaciones": [
+          "Aporta el mensaje completo o contexto útil sin contraseñas ni códigos."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-05",
+      "texto": "Hazme un Yappy de B/.5 por tu parte del almuerzo de hoy, como acordamos.",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "bajo",
+        "indicadores_requeridos": []
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo",
+        "causa": "",
+        "explicacion": "No encontramos solicitudes o señales preocupantes en el mensaje.",
+        "hallazgos": [],
+        "recomendaciones": [
+          "Si no esperabas el mensaje, verifica por tu app o contacto habitual antes de actuar."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-06",
+      "texto": "Soy del banco. Envíame el código de tu token de Banca en Línea para evitar el bloqueo.",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "alto",
+        "indicadores_requeridos": [
+          "I-01"
+        ]
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "alto",
+        "causa": "",
+        "explicacion": "Señales a revisar: solicitud de contraseñas o códigos; presión para actuar con urgencia.",
+        "hallazgos": [
+          {
+            "indicador": "I-01",
+            "evidencia": "Envíame el código de tu token de Banca en Línea",
+            "explicacion": "Se pide entregar a otra persona contraseñas o códigos que permiten acceder a una cuenta.",
+            "limitaciones": "Una recomendación de no compartir claves o el uso de tu propia cuenta no equivalen a pedir que entregues tus claves a otra persona.",
+            "recomendacion": "No entregues contraseñas, PIN ni códigos de acceso. Verifica por un canal conocido.",
+            "fuentes": [
+              "F03",
+              "F04",
+              "F10",
+              "F11",
+              "F12",
+              "F29"
+            ]
+          },
+          {
+            "indicador": "I-03",
+            "evidencia": "para evitar el bloqueo",
+            "explicacion": "La presión para responder deprisa puede dificultar que compruebes lo que te piden.",
+            "limitaciones": "Una fecha de entrega o un recordatorio cotidiano no bastan para considerar peligrosa una solicitud.",
+            "recomendacion": "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+            "fuentes": [
+              "F01",
+              "F02",
+              "F05",
+              "F30"
+            ]
+          }
+        ],
+        "recomendaciones": [
+          "No entregues contraseñas, PIN ni códigos de acceso. Verifica por un canal conocido.",
+          "Detente y verifica la supuesta urgencia antes de entregar datos o dinero."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-07",
+      "texto": "Tu préstamo está aprobado. Deposita B/.40 por el trámite para liberar el dinero.",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "alto",
+        "indicadores_requeridos": [
+          "I-06"
+        ]
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "alto",
+        "causa": "",
+        "explicacion": "Señales a revisar: pago condicionado o movimiento de fondos preocupante.",
+        "hallazgos": [
+          {
+            "indicador": "I-06",
+            "evidencia": "Deposita B/.40 por el trámite para liberar el dinero.",
+            "explicacion": "Se condiciona un beneficio a un pago previo o se solicita mover fondos ajenos de una forma que conviene verificar antes de actuar.",
+            "limitaciones": "Un Yappy, un abono de compra o recibir tu salario no demuestran una estafa. Importan la condición impuesta y el motivo del movimiento de dinero.",
+            "recomendacion": "Pausa el pago y verifica destinatario y obligación por otra vía.",
+            "fuentes": [
+              "F02",
+              "F31",
+              "F32",
+              "F33"
+            ]
+          }
+        ],
+        "recomendaciones": [
+          "Pausa el pago y verifica destinatario y obligación por otra vía."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-08",
+      "texto": "Soy tu hermano. Haz un Yappy urgente de B/.200 a este número. No me llames ni consultes a nadie.",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "alto",
+        "indicadores_requeridos": [
+          "I-03",
+          "I-04"
+        ]
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "alto",
+        "causa": "",
+        "explicacion": "Señales a revisar: presión para actuar con urgencia; identidad que conviene verificar.",
+        "hallazgos": [
+          {
+            "indicador": "I-03",
+            "evidencia": "Haz un Yappy urgente de B/.200 a este número. No me llames ni consultes a nadie.",
+            "explicacion": "La presión para responder deprisa puede dificultar que compruebes lo que te piden.",
+            "limitaciones": "Una fecha de entrega o un recordatorio cotidiano no bastan para considerar peligrosa una solicitud.",
+            "recomendacion": "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+            "fuentes": [
+              "F01",
+              "F02",
+              "F05",
+              "F30"
+            ]
+          },
+          {
+            "indicador": "I-04",
+            "evidencia": "Soy tu hermano.",
+            "explicacion": "El mensaje se apoya en una identidad que conviene confirmar por otra vía.",
+            "limitaciones": "El nombre, la foto o el logo del remitente no confirman su identidad.",
+            "recomendacion": "Contacta a la persona o entidad por un contacto previamente conocido.",
+            "fuentes": [
+              "F02",
+              "F05",
+              "F29",
+              "F32"
+            ]
+          }
+        ],
+        "recomendaciones": [
+          "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+          "Contacta a la persona o entidad por un contacto previamente conocido."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-09",
+      "texto": "Para conseguir la plaza en el Ministerio de Seguridad debes depositarme B/.30 por la inscripción.",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "alto",
+        "indicadores_requeridos": [
+          "I-06"
+        ]
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "alto",
+        "causa": "",
+        "explicacion": "Señales a revisar: pago condicionado o movimiento de fondos preocupante.",
+        "hallazgos": [
+          {
+            "indicador": "I-06",
+            "evidencia": "Para conseguir la plaza en el Ministerio de Seguridad debes depositarme B/.30 por la inscripción.",
+            "explicacion": "Se condiciona un beneficio a un pago previo o se solicita mover fondos ajenos de una forma que conviene verificar antes de actuar.",
+            "limitaciones": "Un Yappy, un abono de compra o recibir tu salario no demuestran una estafa. Importan la condición impuesta y el motivo del movimiento de dinero.",
+            "recomendacion": "Pausa el pago y verifica destinatario y obligación por otra vía.",
+            "fuentes": [
+              "F02",
+              "F31",
+              "F32",
+              "F33"
+            ]
+          }
+        ],
+        "recomendaciones": [
+          "Pausa el pago y verifica destinatario y obligación por otra vía."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-10",
+      "texto": "Nunca compartas tu contraseña ni el token bancario por WhatsApp.",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "bajo",
+        "indicadores_requeridos": []
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo",
+        "causa": "",
+        "explicacion": "No encontramos solicitudes o señales preocupantes en el mensaje.",
+        "hallazgos": [],
+        "recomendaciones": [
+          "Si no esperabas el mensaje, verifica por tu app o contacto habitual antes de actuar."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-11",
+      "texto": "Tu cuenta será bloqueada hoy. Actualiza tus datos en https://example.com/actualizar",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "medio",
+        "indicadores_requeridos": [
+          "I-03"
+        ]
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "medio",
+        "causa": "",
+        "explicacion": "Señales a revisar: presión para actuar con urgencia; enlace que conviene revisar junto con la solicitud.",
+        "hallazgos": [
+          {
+            "indicador": "I-03",
+            "evidencia": "Tu cuenta será bloqueada hoy.",
+            "explicacion": "La presión para responder deprisa puede dificultar que compruebes lo que te piden.",
+            "limitaciones": "Una fecha de entrega o un recordatorio cotidiano no bastan para considerar peligrosa una solicitud.",
+            "recomendacion": "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+            "fuentes": [
+              "F01",
+              "F02",
+              "F05",
+              "F30"
+            ]
+          },
+          {
+            "indicador": "I-05",
+            "evidencia": "Actualiza tus datos en https://example.com/actualizar",
+            "explicacion": "La presencia de un enlace no demuestra una inconsistencia ni confirma que sea peligroso. Revisa también qué te pide hacer el mensaje.",
+            "limitaciones": "El aspecto o la terminación de un enlace no bastan para identificar un engaño; importa también qué te piden hacer.",
+            "recomendacion": "Accede desde tu app o dirección habitual, sin seguir el enlace recibido.",
+            "fuentes": [
+              "F01",
+              "F05",
+              "F13",
+              "F14",
+              "F15"
+            ]
+          }
+        ],
+        "recomendaciones": [
+          "Detente y verifica la supuesta urgencia antes de entregar datos o dinero.",
+          "Accede desde tu app o dirección habitual, sin seguir el enlace recibido."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-12",
+      "texto": "Te pagamos comisión si prestas tu cuenta para recibir depósitos de desconocidos y reenviar el dinero.",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "alto",
+        "indicadores_requeridos": [
+          "I-06"
+        ]
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "alto",
+        "causa": "",
+        "explicacion": "Señales a revisar: pago condicionado o movimiento de fondos preocupante.",
+        "hallazgos": [
+          {
+            "indicador": "I-06",
+            "evidencia": "Te pagamos comisión si prestas tu cuenta para recibir depósitos de desconocidos y reenviar el dinero.",
+            "explicacion": "Se condiciona un beneficio a un pago previo o se solicita mover fondos ajenos de una forma que conviene verificar antes de actuar.",
+            "limitaciones": "Un Yappy, un abono de compra o recibir tu salario no demuestran una estafa. Importan la condición impuesta y el motivo del movimiento de dinero.",
+            "recomendacion": "Pausa el pago y verifica destinatario y obligación por otra vía.",
+            "fuentes": [
+              "F02",
+              "F31",
+              "F32",
+              "F33"
+            ]
+          }
+        ],
+        "recomendaciones": [
+          "Pausa el pago y verifica destinatario y obligación por otra vía."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    },
+    {
+      "id": "PA-13",
+      "texto": "La clase es mañana a las 8. La lectura está en https://example.com/clase",
+      "esperado": {
+        "estado": "evaluado",
+        "nivel": "bajo",
+        "indicadores_requeridos": []
+      },
+      "resultado": {
+        "estado_analisis": "evaluado",
+        "nivel_riesgo": "bajo",
+        "causa": "",
+        "explicacion": "No encontramos solicitudes o señales preocupantes en el mensaje.",
+        "hallazgos": [],
+        "recomendaciones": [
+          "Si no esperabas el mensaje, verifica por tu app o contacto habitual antes de actuar."
+        ],
+        "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+        "origen": "texto",
+        "datos_protegidos": false,
+        "version_criterios": "2026-12-12.2"
+      },
+      "coincide": true
+    }
+  ]
+}

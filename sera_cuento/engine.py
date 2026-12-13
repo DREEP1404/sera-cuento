@@ -103,7 +103,7 @@ def validate_output(payload, text):
 PUBLIC_LABELS = {
     'I-01': 'solicitud de contraseñas o códigos', 'I-02': 'pago previo para recibir un premio',
     'I-03': 'presión para actuar con urgencia', 'I-04': 'identidad que conviene verificar',
-    'I-05': 'enlace que conviene revisar junto con la solicitud', 'I-06': 'condiciones de pago preocupantes',
+    'I-05': 'enlace que conviene revisar junto con la solicitud', 'I-06': 'pago condicionado o movimiento de fondos preocupante',
     'I-07': 'beneficio extraordinario condicionado', 'I-08': 'contradicciones en el mensaje',
 }
 PUBLIC_EXPLANATIONS = {
@@ -112,7 +112,7 @@ PUBLIC_EXPLANATIONS = {
     'I-03': 'La presión para responder deprisa puede dificultar que compruebes lo que te piden.',
     'I-04': 'El mensaje se apoya en una identidad que conviene confirmar por otra vía.',
     'I-05': 'La presencia de un enlace no demuestra una inconsistencia ni confirma que sea peligroso. Revisa también qué te pide hacer el mensaje.',
-    'I-06': 'Las condiciones de pago merecen una comprobación antes de transferir dinero.',
+    'I-06': 'Se condiciona un beneficio a un pago previo o se solicita mover fondos ajenos de una forma que conviene verificar antes de actuar.',
     'I-07': 'Se promete un beneficio extraordinario a cambio de una acción o de información.',
     'I-08': 'Hay afirmaciones que no encajan entre sí y conviene aclarar antes de actuar.',
 }
@@ -122,7 +122,7 @@ PUBLIC_NOTES = {
     'I-03': 'Una fecha de entrega o un recordatorio cotidiano no bastan para considerar peligrosa una solicitud.',
     'I-04': 'El nombre, la foto o el logo del remitente no confirman su identidad.',
     'I-05': 'El aspecto o la terminación de un enlace no bastan para identificar un engaño; importa también qué te piden hacer.',
-    'I-06': 'Una transferencia por un motivo conocido no demuestra una estafa.',
+    'I-06': 'Un Yappy, un abono de compra o recibir tu salario no demuestran una estafa. Importan la condición impuesta y el motivo del movimiento de dinero.',
     'I-07': 'Un descuento o el entusiasmo de un anuncio no bastan para identificar un engaño.',
     'I-08': 'La ortografía o la apariencia no bastan para evaluar la intención del mensaje.',
 }

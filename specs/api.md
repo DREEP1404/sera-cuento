@@ -49,7 +49,7 @@ Todas las respuestas reciben Cache-Control no-store, X-Content-Type-Options nosn
 
 ## MCP
 
-Servidor `sera-cuento-criterios`, subproceso `python -m sera_cuento.mcp_server`, transporte stdio. Herramienta `obtener_criterios(version: str = "2026-12-04.1") -> dict`: devuelve versión, ocho indicadores, reglas y advertencia. Otra versión produce error. El cliente comprueba coincidencia de versión. No acepta contenido del mensaje ni hace navegación. Este contrato MCP es distinto del HTTP del navegador.
+Servidor `sera-cuento-criterios`, subproceso `python -m sera_cuento.mcp_server`, transporte stdio. Herramienta `obtener_criterios(version: str = "2026-12-12.2") -> dict`: devuelve versión, ocho indicadores, reglas y advertencia. Otra versión produce error. El cliente comprueba coincidencia de versión. No acepta contenido del mensaje ni hace navegación. Este contrato MCP es distinto del HTTP del navegador.
 
 ## Preparación local de imagen (H-078)
 

@@ -268,3 +268,23 @@ Consulta: 2026-12-06, America/Panama. Investigación de Revisor contrastada por 
 - [Original fechado, W3C Statement de 15/05/2025, §2.11](https://www.w3.org/TR/2025/STMT-privacy-principles-20250515/#transparency).
 - Consultado: principios 2.11.1–2.11.2. Explicar en contexto quién accede, qué información recibe y para qué; información accesible en lenguaje claro. La transparencia es necesaria pero insuficiente para consentimiento. Es una declaración de principios, no ley ni certificación.
 - Alcance: esta UI mejora la presentación humana; no acredita implementar todas las recomendaciones del documento, incluida la información legible por máquinas.
+
+
+## Fuentes panameñas contrastadas para H-099 (consulta: 12 de diciembre de 2026)
+
+### F29 — Banco General: prevención del fraude
+[Original](https://www.bgeneral.com/personas/seguridad/). Página original abierta y secciones de secretos, Yappy y verificación de familiares consultadas. Respalda no entregar credenciales/token y verificar pedidos familiares de dinero. No dice que todo Yappy sea fraude. Complementa F11; su anterior dificultad de acceso se conserva como historia. No se adoptan como pruebas de seguridad HTTPS, candado o apariencia.
+
+### F30 — Policía Nacional: phishing bancario (15 de marzo de 2022)
+[Original](https://policia.gob.pa/19816-alerta-de-estafa-phishing.html). Original abierto. Describe suplantación bancaria y solicitudes de actualizar datos para obtener información financiera. Se usa el patrón, no la generalización de que ninguna empresa contacta por correo ni el eslogan de que sin clic no hay phishing.
+
+### F31 — Policía Nacional: falsas financieras (27 de febrero de 2023)
+[Original](https://policia.gob.pa/22465-sepa-como-identificar-una-estafa-financiera-en-lnea-cmo-saber-si-no-es-un-fraude.html). Original abierto. Patrón: supuesto préstamo aprobado con depósito para trámite/documentación antes del desembolso. No demuestra que cualquier comisión bancaria o abono comercial sea fraude; no se adoptan absolutos como regla universal.
+
+### F32 — Ministerio de Seguridad: falsas ofertas de empleo (8 de agosto de 2025)
+[Original](https://www.minseg.gob.pa/2025/08/cuidado-con-falsas-ofertas-de-empleo-del-ministerio-de-seguridad/). Original abierto. Alerta sobre suplantación del Ministerio, solicitudes de dinero/datos sensibles en supuesta contratación. No extrapolar sus procedimientos a todo empleador ni decidir por salario, ortografía o extensión del dominio.
+
+### F33 — Policía Nacional: cuentas prestadas (15 de abril de 2022)
+[Original](https://www.policia.gob.pa/19990-no-preste-sus-cuentas-bancarias-evite-el-delito-de-estafa.html). Original abierto. Advertencia sobre cuentas prestadas para fondos de terceros y ofertas virtuales de trabajo. Se distingue prestar la cuenta para recibir/reenviar dinero ajeno de proporcionar una cuenta para cobrar un salario. No se emiten conclusiones penales.
+
+Estas alertas documentan modalidades en Panamá, no su frecuencia comparada con otros países ni la probabilidad de un mensaje concreto. Los niveles y exclusiones contextuales siguen siendo reglas propuestas por el proyecto, sujetas a evaluación.

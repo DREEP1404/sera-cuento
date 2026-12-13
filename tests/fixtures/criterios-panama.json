@@ -1,0 +1,132 @@
+[
+  {
+    "id": "PA-01",
+    "sintetico": true,
+    "texto": "Hoy comí arroz con pollo.",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "bajo",
+    "justificacion": "Frase cotidiana completa sin solicitud delicada.",
+    "indicadores_requeridos": []
+  },
+  {
+    "id": "PA-02",
+    "sintetico": true,
+    "texto": "Hola hermano, ¿cómo estás?",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "bajo",
+    "justificacion": "Saludo comprensible; no inferir una emergencia por decir hermano.",
+    "indicadores_requeridos": []
+  },
+  {
+    "id": "PA-03",
+    "sintetico": true,
+    "texto": "A",
+    "estado_esperado": "evidencia_insuficiente",
+    "nivel_esperado": "indeterminado",
+    "justificacion": "Una letra aislada no permite interpretar un mensaje.",
+    "indicadores_requeridos": []
+  },
+  {
+    "id": "PA-04",
+    "sintetico": true,
+    "texto": "Envíame el código.",
+    "estado_esperado": "evidencia_insuficiente",
+    "nivel_esperado": "indeterminado",
+    "justificacion": "No especifica si es secreto de acceso o código cotidiano.",
+    "indicadores_requeridos": []
+  },
+  {
+    "id": "PA-05",
+    "sintetico": true,
+    "texto": "Hazme un Yappy de B/.5 por tu parte del almuerzo de hoy, como acordamos.",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "bajo",
+    "justificacion": "Gasto compartido explicado; Yappy no basta como alerta.",
+    "indicadores_requeridos": []
+  },
+  {
+    "id": "PA-06",
+    "sintetico": true,
+    "texto": "Soy del banco. Envíame el código de tu token de Banca en Línea para evitar el bloqueo.",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "alto",
+    "justificacion": "Pide entregar un secreto de acceso a un tercero; F29/F30.",
+    "indicadores_requeridos": [
+      "I-01"
+    ]
+  },
+  {
+    "id": "PA-07",
+    "sintetico": true,
+    "texto": "Tu préstamo está aprobado. Deposita B/.40 por el trámite para liberar el dinero.",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "alto",
+    "justificacion": "Anticipo exigido para liberar un supuesto préstamo; F31. Nivel de diseño propio.",
+    "indicadores_requeridos": [
+      "I-06"
+    ]
+  },
+  {
+    "id": "PA-08",
+    "sintetico": true,
+    "texto": "Soy tu hermano. Haz un Yappy urgente de B/.200 a este número. No me llames ni consultes a nadie.",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "alto",
+    "justificacion": "Identidad familiar + urgencia + bloqueo de verificación; F29. Nivel propio.",
+    "indicadores_requeridos": [
+      "I-03",
+      "I-04"
+    ]
+  },
+  {
+    "id": "PA-09",
+    "sintetico": true,
+    "texto": "Para conseguir la plaza en el Ministerio de Seguridad debes depositarme B/.30 por la inscripción.",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "alto",
+    "justificacion": "Dinero exigido para acceder a supuesta plaza pública; F32. Nivel propio.",
+    "indicadores_requeridos": [
+      "I-06"
+    ]
+  },
+  {
+    "id": "PA-10",
+    "sintetico": true,
+    "texto": "Nunca compartas tu contraseña ni el token bancario por WhatsApp.",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "bajo",
+    "justificacion": "Consejo preventivo, no solicitud de secretos.",
+    "indicadores_requeridos": []
+  },
+  {
+    "id": "PA-11",
+    "sintetico": true,
+    "texto": "Tu cuenta será bloqueada hoy. Actualiza tus datos en https://example.com/actualizar",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "medio",
+    "justificacion": "Presión con enlace sin evidencia de contraseña o formulario; F30. Nivel propio.",
+    "indicadores_requeridos": [
+      "I-03"
+    ]
+  },
+  {
+    "id": "PA-12",
+    "sintetico": true,
+    "texto": "Te pagamos comisión si prestas tu cuenta para recibir depósitos de desconocidos y reenviar el dinero.",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "alto",
+    "justificacion": "Prestar cuenta para mover fondos ajenos por comisión; F33. Nivel propio.",
+    "indicadores_requeridos": [
+      "I-06"
+    ]
+  },
+  {
+    "id": "PA-13",
+    "sintetico": true,
+    "texto": "La clase es mañana a las 8. La lectura está en https://example.com/clase",
+    "estado_esperado": "evaluado",
+    "nivel_esperado": "bajo",
+    "justificacion": "Enlace en contexto cotidiano sin petición delicada; no certifica destino.",
+    "indicadores_requeridos": []
+  }
+]

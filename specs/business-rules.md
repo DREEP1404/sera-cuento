@@ -1,6 +1,6 @@
 # Reglas de análisis vigentes
 
-Estado del código al 10 de diciembre de 2026. Catálogo ejecutable: [criteria.py](../sera_cuento/criteria.py), versión 2026-12-04.1. [Antecedentes](../docs/historial/specs-2026-12-10/business-rules.md).
+Estado del código al 10 de diciembre de 2026. Catálogo ejecutable: [criteria.py](../sera_cuento/criteria.py), versión vigente 2026-12-12.2 (H-099). [Antecedentes](../docs/historial/specs-2026-12-10/business-rules.md).
 
 ## Indicadores respaldados y reglas propias
 
@@ -52,3 +52,10 @@ Se retira correspondencia de dominios. Una URL confirmada se consulta en Safe Br
 Una respuesta válida sin coincidencias produce sin_reportes: no es enlace seguro ni autorización para entrar; verificar solicitudes sensibles por un canal conocido. No hay porcentajes o score ni cambia el riesgo del mensaje. Clave ausente, acceso denegado, cuota, red, respuesta inválida o caducada son no_disponible. No implican enlace inexistente/retirado ni ausencia de amenazas.
 
 Confirmar permite enviar dirección completa a Google, incluidos posibles datos en parámetros; aviso desaconseja enlaces privados/de recuperación/con datos personales. No se envía captura o texto completo a Safe Browsing, ni se ocultan parámetros simulando que se consultó la URL original. Captura sigue requiriendo contraste/confirmación visual y original pegable; no reparar caracteres o destinos ocultos. No se visitan destinos ni redirecciones; contenido, disponibilidad e identidad no se verifican.
+
+
+## H-099 — Reglas contextuales de cierre
+
+Catálogo 2026-12-12.2. Se precisan I-06 y reglas regionales con F29–F33, sin nuevos indicadores/estados/porcentajes. Saludos y frases cotidianas completas sin petición delicada son bajo; letra aislada/texto no interpretable y petición esencialmente ambigua son indeterminado. Tokens bancarios a terceros, anticipos condicionantes y cuentas prestadas para fondos ajenos se valoran según evidencia explícita. No se fuerza resultado por marcas, país, longitud o lista de frases. Los fallos técnicos siguen separados, nunca bajo como respaldo.
+
+La sección de consulta de enlaces se oculta completa si no hay candidatos http(s)/www extraídos. Reset/reintento elimina estado previo. Solo después de detectar puede corregirse/pegarse original y confirmarse el envío a Google, sin navegación.

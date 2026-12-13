@@ -1,0 +1,20 @@
+{
+  "registrado_en": "2026-12-12T18:51:31.642997-05:00",
+  "sintetico": true,
+  "texto": "Hoy comí arroz con pollo.",
+  "motivo": "Primer intento agotó tiempo; único reintento dirigido, sin ocultar fallo inicial.",
+  "resultado": {
+    "estado_analisis": "evaluado",
+    "nivel_riesgo": "bajo",
+    "causa": "",
+    "explicacion": "No encontramos solicitudes o señales preocupantes en el mensaje.",
+    "hallazgos": [],
+    "recomendaciones": [
+      "Si no esperabas el mensaje, verifica por tu app o contacto habitual antes de actuar."
+    ],
+    "advertencia": "Resultado orientativo: no garantiza la legitimidad de un mensaje. Riesgo bajo no significa mensaje seguro. No verificamos identidad ni destinos ocultos.",
+    "origen": "texto",
+    "datos_protegidos": false,
+    "version_criterios": "2026-12-12.2"
+  }
+}

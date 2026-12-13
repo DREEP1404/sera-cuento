@@ -693,3 +693,31 @@ Revisión humana de esta reconstrucción: **pendiente**. Eric puede corregir una
 - Decisión: «Ya respondí, ¿qué hago?» fue implementada en su rama, pero no se integrará en la entrega final porque se aparta del objetivo principal de analizar mensajes/capturas. PR #31 abierto sin merge, eliminación ni borrado de rama. Issue #37 cerrada not_planned, no completed. Sustituye la expectativa de integrar #31 registrada en H-096/AI-063; no borra el trabajo previo.
 - Revisión de enlaces: conservar consulta de reportes Google Safe Browsing. No abrir destinos ni inspeccionar páginas. No añadir funciones o mejoras al motor para esta entrega. Se habla de entrega final, no de primera versión.
 - Acción material: Codex registra comentario y decisión vigente en PR #31 y actualiza #37. Eric no realiza estas modificaciones técnicas. Revisión humana del registro: pendiente.
+
+## H-099 — Contexto panameño y enlaces solo detectados
+
+- registrado_en: 2026-12-12T18:44:18-05:00; zona: America/Panama; ocurrido_en: no informado. Actor decisor: Eric. Tipo: corrección/solicitud de implementación en PR nuevo. Evidencia: mensaje del chat sobre saludos, frases cotidianas, letra A/imagen de bandera y panel manual sin enlaces.
+- Paráfrasis: ajustar/ampliar o reducir criterios según investigación panameña y mostrar revisión de enlaces únicamente cuando se encuentre una dirección en texto/captura. Motivo expresado: resultados cotidianos incoherentes y funcionalidad visible cuando no corresponde; presentación el 14, cierre sin funciones adicionales.
+- Estado: implementación autorizada. Sustituye el acceso manual sin candidatos; mantiene edición/confirmación de un enlace detectado, Google Safe Browsing sin visitar destinos y exclusión de orientación posterior (H-098 en PR #38, todavía abierto al iniciar esta unidad). No reinterpreta todo fallo como una carencia de criterios.
+- Actor material: Codex principal, sin agentes delegados. Revisión humana del registro: pendiente.
+
+
+## H-100 — Contrastar la entrega antes del merge final
+
+- registrado_en: 2026-12-12T18:55:53-05:00; zona: America/Panama; ocurrido_en: no informado. Actor: Eric, solicitud. Evidencia: reenvía captura «Entregar» y expresa que revisará/hará merge del último arreglo; no se registra merge aún no ocurrido.
+- Pide continuar documentación y consulta si hay agentes trabajando. Se aclara que Codex principal realiza esta unidad sin delegación; no atribuir revisión independiente. Solicita confirmar cobertura de lista de entregables después del arreglo. Estado: auditoría realizada, integración/revisión humanas pendientes. No autoriza crear funcionalidades nuevas.
+- Resultado: índice actualizado, diagrama existente sincronizado con reportes implementados. Conserva atribución humana/agente e historial, sin fingir entregas docentes, commits previos o aprobaciones.
+
+
+## H-101 — Diagrama final editable en Excalidraw
+
+- registrado_en: 2026-12-12T19:00:07-05:00; zona: America/Panama; ocurrido_en: no informado. Actor: Eric. Solicitud explícita del chat: hacer el diagrama en Excalidraw.
+- Estado: aceptada y realizada en el PR de H-099. Cuadros/textos/flechas nativos editables en archivo .excalidraw, conservando PNG/SVG y fuente Mermaid. Sin publicar el lienzo, funcionalidades nuevas ni alterar la propuesta inicial. Actor material: Codex principal. Comprobación de apertura/representación pendiente al registrar esta entrada; revisión humana del registro pendiente.
+
+
+## H-102 — Estilo del planteamiento original y apertura autorizada
+
+- registrado_en: 2026-12-12T19:15:30-05:00; zona: America/Panama; ocurrido_en: no informado. Actor: Eric. Evidencia: mensaje de autorización al editor externo y posterior precisión con Sera Cuento-APP.png.
+- Decisión: no basta que sea editable; mantener lenguaje visual manuscrito del primer diagrama, con cuadros/flechas nativos de Excalidraw y colores suaves. Sustituye la primera disposición formal de H-101, sin cambiar la arquitectura real. No significa utilizar todos los tipos de figuras aunque no aporten al diagrama.
+- Revisión automática inicialmente rechazó importar el archivo por posible transmisión a sitio externo. Eric autorizó expresamente abrir este diagrama técnico, sin claves/datos personales, sin publicar/activar colaboración. Solo después de esa respuesta se realizó importación en excalidraw.com.
+- Resultado:77elementos nativos con fuente Virgil, regiones, etiquetas agrupadas y flechas vinculadas; textos ajustados con métrica real y capturas inspeccionadas. PNG/SVG exportados desde el editor, fuente .excalidraw conservada. Imagen inicial copiada sin cambios y SHA-256 igual. Actor material: Codex principal, sin delegación; revisión humana del registro pendiente.
