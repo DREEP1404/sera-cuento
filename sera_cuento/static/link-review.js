@@ -1,5 +1,10 @@
 /* Local, confirmed follow-up to an existing analysis. No target is made clickable. */
 class LinkReview {
+  sequence = 0;
+  controller = null;
+  items = [];
+  isImage = false;
+
   constructor(root, csrfToken) {
     this.root = root;
     this.section = root.closest('#link-review-section');
@@ -12,15 +17,11 @@ class LinkReview {
     this.progress = root.querySelector('#link-progress');
     this.button = root.querySelector('#link-submit');
     this.provenance = root.querySelector('#link-provenance');
-    this.sequence = 0;
-    this.controller = null;
-    this.items = [];
-    this.isImage = false;
     this.form.addEventListener('submit', event => { event.preventDefault(); void this.submit(); });
     this.address.addEventListener('input', () => { this.invalidate(); this.updateProvenance(); });
     this.candidates.addEventListener('change', () => {
       this.invalidate();
-      this.address.value = this.items[Number(this.candidates.value)] || '';
+      this.address.value = this.reviewAddress(this.items[Number(this.candidates.value)]);
       if (this.candidates.value === 'manual') this.address.value = '';
       this.updateProvenance();
       this.address.focus();
@@ -59,7 +60,7 @@ class LinkReview {
     this.reset();
     this.isImage = data.origen === 'imagen';
     this.items = Array.isArray(data.enlaces_detectados)
-      ? [...new Set(data.enlaces_detectados.filter(value => typeof value === 'string' && /^(?:https?:\/\/|www\.)\S+/i.test(value) && value.length <= 2048))].slice(0, 8) : [];
+      ? [...new Set(data.enlaces_detectados.filter(value => this.reviewAddress(value)))].slice(0, 8) : [];
     if (!this.items.length) return;
     this.section.hidden = false;
     for (const [index, address] of this.items.entries()) {
@@ -74,7 +75,7 @@ class LinkReview {
     this.candidates.append(manual);
     this.root.querySelector('#link-candidate-field').hidden = !this.items.length;
     this.root.querySelector('#link-enlarge').hidden = !canEnlarge;
-    this.address.value = this.items[0] || '';
+    this.address.value = this.reviewAddress(this.items[0]);
     this.root.querySelector('#link-review-title').textContent = this.items.length > 1
       ? 'Encontramos enlaces' : 'Encontramos un enlace';
     this.root.querySelector('#link-introduction').textContent =
@@ -83,13 +84,32 @@ class LinkReview {
     this.root.open = this.items.length > 0;
   }
 
+  reviewAddress(value) {
+    if (typeof value !== 'string' || !value || value.length > 2048) return '';
+    if (/^https?:\/\/\S+$/i.test(value)) return value;
+    if (/^www\.\S+$/i.test(value)) return value.length <= 2040 ? 'https://' + value : '';
+    if (!/^[a-z0-9.-]+(?::\d{1,5})?(?:[/?#]\S*)?$/i.test(value)) return '';
+    const proposed = 'https://' + value;
+    try {
+      const parsed = new URL(proposed);
+      if (!parsed.hostname.includes('.') || parsed.username || parsed.password || proposed.length > 2048) return '';
+      return proposed;
+    } catch {
+      return '';
+    }
+  }
+
   updateProvenance() {
-    const fromContent = this.items.includes(this.address.value);
+    const original = this.items.find(value => this.reviewAddress(value) === this.address.value);
+    const fromContent = original !== undefined;
     let provenance = 'Dirección que has introducido.';
     if (fromContent && this.isImage) {
       provenance = 'Leída de la captura. Amplíala para comprobar la dirección.';
     } else if (fromContent) {
       provenance = 'Dirección extraída del mensaje.';
+    }
+    if (fromContent && !/^https?:\/\//i.test(original)) {
+      provenance += ' Se propone HTTPS porque no se indica el protocolo; puedes cambiarlo antes de confirmar.';
     }
     this.provenance.textContent = provenance;
   }

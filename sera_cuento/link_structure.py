@@ -2,11 +2,38 @@
 import ipaddress
 import re
 import unicodedata
+from pathlib import Path
 from urllib.parse import urlsplit
 
 MAX_URL_LENGTH = 2048
 LABEL = re.compile(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z', re.I)
 CANDIDATE = re.compile(r'(?<![\w@])(?:https?://|www\.)[^\s<>"\u201c\u201d]+', re.I)
+
+
+SPLIT_ADDRESS_PREFIX = re.compile(r'(?:https?://|www\.)[a-z0-9-]+\.\s+\Z', re.I)
+HOST_LABEL = r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?'
+BARE_CANDIDATE = re.compile(
+    rf'(?<![\w@./:\\-])(?P<host>{HOST_LABEL}(?:\.{HOST_LABEL})+)'
+    r'(?::[0-9]{1,5})?(?:[/?#][^\s<>"\u201c\u201d]*)?'
+    r'(?![\w@:-]|\.[\w.-])', re.I)
+ROOT_TLDS = frozenset(line.lower() for line in Path(__file__).with_name('tlds.txt').read_text(encoding='ascii').splitlines()
+                      if line and not line.startswith('#'))
+
+
+def _bare_candidates(text, occupied):
+    for match in BARE_CANDIDATE.finditer(text):
+        if SPLIT_ADDRESS_PREFIX.search(text[:match.start()]):
+            continue
+        if any(match.start() < end and match.end() > start for start, end in occupied):
+            continue
+        value = match.group(0)
+        if len(value) > MAX_URL_LENGTH - len('https://') or match.group('host').rsplit('.', 1)[-1].lower() not in ROOT_TLDS:
+            continue
+        try:
+            _parse_address('https://' + value)
+        except LinkInputError:
+            continue
+        yield match.start(), value
 
 
 class LinkInputError(ValueError):
@@ -15,10 +42,12 @@ class LinkInputError(ValueError):
 
 def extract_candidates(text):
     """Keep literal candidates; never repair OCR, expand or truncate addresses."""
+    explicit = list(CANDIDATE.finditer(text))
+    candidates = [(match.start(), match.group(0)) for match in explicit]
+    candidates.extend(_bare_candidates(text, [match.span() for match in explicit]))
     seen = set()
     result = []
-    for match in CANDIDATE.finditer(text):
-        value = match.group(0)
+    for _, value in sorted(candidates, key=lambda item: item[0]):
         if len(value) <= MAX_URL_LENGTH and value not in seen:
             result.append(value)
             seen.add(value)

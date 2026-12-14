@@ -721,3 +721,12 @@ Revisión humana de esta reconstrucción: **pendiente**. Eric puede corregir una
 - Decisión: no basta que sea editable; mantener lenguaje visual manuscrito del primer diagrama, con cuadros/flechas nativos de Excalidraw y colores suaves. Sustituye la primera disposición formal de H-101, sin cambiar la arquitectura real. No significa utilizar todos los tipos de figuras aunque no aporten al diagrama.
 - Revisión automática inicialmente rechazó importar el archivo por posible transmisión a sitio externo. Eric autorizó expresamente abrir este diagrama técnico, sin claves/datos personales, sin publicar/activar colaboración. Solo después de esa respuesta se realizó importación en excalidraw.com.
 - Resultado:77elementos nativos con fuente Virgil, regiones, etiquetas agrupadas y flechas vinculadas; textos ajustados con métrica real y capturas inspeccionadas. PNG/SVG exportados desde el editor, fuente .excalidraw conservada. Imagen inicial copiada sin cambios y SHA-256 igual. Actor material: Codex principal, sin delegación; revisión humana del registro pendiente.
+
+
+## H-103 — Detectar dominios sin protocolo
+
+- registrado_en: 2026-12-14T17:21:17-05:00; zona: America/Panama; ocurrido_en: no informado. Actor: Eric. Paráfrasis: un mensaje con una dirección sin HTTP/HTTPS obtiene riesgo bajo, pero no muestra la revisión del enlace. Solicita corregirlo y ampliar pruebas, sin cuestionar el nivel de riesgo.
+- Decisión técnica: reconocer también dominios ASCII con sufijo de la raíz IANA, conservando la dirección literal. En la interfaz, proponer HTTPS de forma visible y editable cuando falta protocolo; solo confirmar envía la dirección completa. No modifica clasificación, API ni consulta destinos.
+- Autor material: Codex principal, sin delegación nueva. Rama fix/enlaces-sin-protocolo. Pruebas de texto/transcripción y UI con servicios simulados, sin Gemini, consulta real de reputación ni navegación del enlace reportado. Revisión humana del cambio pendiente.
+
+- Seguimiento H-103: issue #42, pruebas 110 Python/16 Node y matriz de navegador aprobadas. Sin cambios al nivel de riesgo ni APIs externas; sin aprobación humana de merge atribuida.

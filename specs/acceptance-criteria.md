@@ -88,3 +88,6 @@ H-094: textos globales con instrucciones de acción, sin jerga de HTTP/caché/fo
 - Con uno/varios candidatos: título, selección, edición y confirmación existentes. Cambiar a un análisis sin enlaces o reiniciar elimina panel y consulta previa.
 - Catálogo real MCP entrega versión nueva, fuentes trazables y reglas de contexto panameño. Proveedor conserva dos pasadas y validación literal.
 - Evaluar matriz sintética de 13 casos con Gemini, registrando resultados y fallos reales sin presentarla como medición representativa. Un fallo de cuota no se maquilla como clasificación correcta.
+
+
+H-103: una dirección sin protocolo, incluso junto a flechas, activa la revisión aunque el riesgo del mensaje sea bajo. El texto/transcripción conserva escritura, ruta y orden. Correos, archivos sin TLD reconocido y versiones numéricas no activan el panel. El formulario propone HTTPS visible y editable, sin cambiar un HTTP explícito ni enviar nada antes de confirmar. Reiniciar o analizar contenido sin enlaces oculta y limpia el panel. No se completan caracteres de OCR ni se unen dominios partidos. Hasta ocho candidatos; sin protocolo, máximo 2.040 caracteres para admitir la propuesta HTTPS dentro del límite de 2.048. Una extensión registrada como .zip puede ser ambigua con un archivo: se presenta como candidata, no como amenaza ni dominio registrado comprobado.
