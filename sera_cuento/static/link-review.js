@@ -1,5 +1,10 @@
 /* Local, confirmed follow-up to an existing analysis. No target is made clickable. */
 class LinkReview {
+  sequence = 0;
+  controller = null;
+  items = [];
+  isImage = false;
+
   constructor(root, csrfToken) {
     this.root = root;
     this.section = root.closest('#link-review-section');
@@ -12,10 +17,6 @@ class LinkReview {
     this.progress = root.querySelector('#link-progress');
     this.button = root.querySelector('#link-submit');
     this.provenance = root.querySelector('#link-provenance');
-    this.sequence = 0;
-    this.controller = null;
-    this.items = [];
-    this.isImage = false;
     this.form.addEventListener('submit', event => { event.preventDefault(); void this.submit(); });
     this.address.addEventListener('input', () => { this.invalidate(); this.updateProvenance(); });
     this.candidates.addEventListener('change', () => {
@@ -87,7 +88,7 @@ class LinkReview {
     if (typeof value !== 'string' || !value || value.length > 2048) return '';
     if (/^https?:\/\/\S+$/i.test(value)) return value;
     if (/^www\.\S+$/i.test(value)) return value.length <= 2040 ? 'https://' + value : '';
-    if (!/^[a-z0-9.-]+(?::[0-9]{1,5})?(?:[/?#]\S*)?$/i.test(value)) return '';
+    if (!/^[a-z0-9.-]+(?::\d{1,5})?(?:[/?#]\S*)?$/i.test(value)) return '';
     const proposed = 'https://' + value;
     try {
       const parsed = new URL(proposed);
