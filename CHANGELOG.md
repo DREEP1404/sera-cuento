@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 2026-12-14 — Dominios sin protocolo (H-103)
+
+- Corrige la extracción y la presentación de dominios sin HTTP/HTTPS, incluidos enlaces en transcripciones.
+- Propone HTTPS visible y editable antes de confirmar, conservando el protocolo explícito cuando existe. Sin cambio de riesgo, API, dependencias o navegación por destinos.
+- Amplía pruebas de extracción, contrato HTTP, UI y navegador con servicios simulados.
+
 ## 2026-12-12 — Reportes de phishing/malware (H-090)
 
 - Sustituye comparación/cuatro entidades por Google Safe Browsing v5 mediante MCP revisar_reputacion_enlace; sin abrir destinos. Confirmación del envío de URL completa y Privacidad actualizada, sin nueva pantalla o dependencias.

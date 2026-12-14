@@ -1,0 +1,22 @@
+{
+  "fixture": "HTTP y extractor reales; análisis, visión y reportes simulados; cero consultas externas",
+  "checks": [
+    {
+      "width": 1440,
+      "bareText": true,
+      "noLinksHidden": true,
+      "image": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "bareText": true,
+      "noLinksHidden": true,
+      "image": true,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "outgoing": [],
+  "confirmedRequests": 1
+}

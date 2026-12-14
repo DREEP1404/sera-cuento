@@ -25,3 +25,10 @@ Capturas inspeccionadas. Detector estático ejecutado una vez: conserva limitaci
 ## H-092 — Textos breves para usuario
 
 reputacion/textos.json y textos-390.png: comprobación sintética de títulos contextuales, aviso conservado y resultados más breves, detalles desplegables. Chromium1440/390/320 sin desbordamiento/errores/peticiones externas. No nuevas consultas al proveedor o Gemini. La comprobación inicial vio aviso anterior por caché de plantilla; reinicio/repetición correctos, sin modificar prueba para ocultarlo. Sin cambios de motor/API/CSS.
+
+
+## H-103 — Dominios sin protocolo
+
+Evidencia en dominios-sin-protocolo/navegador.json y los recortes confirmacion-1440.png / confirmacion-390.png. HTTP y extractor reales; análisis, visión y reportes simulados en receptor aislado. Un envío únicamente tras confirmar, ninguna solicitud externa. Capturas sintéticas inspeccionadas; no capturas personales ni visitas a destinos.
+
+La lista local sera_cuento/tlds.txt procede de IANA, versión 2026121400 (14 diciembre 2026). SHA-256: 47c41b010fd56510ff46be323ab20bfd72891b15dce141a3f8dd830d4d07b44d. Solo ayuda a reconocer candidatos, no reputación, registro o disponibilidad del dominio. No se descarga durante la ejecución. Un TLD nuevo requiere actualizar la instantánea; los enlaces HTTP/HTTPS explícitos no dependen de esa lista. Las extensiones compartidas con archivos pueden seguir siendo ambiguas y requieren confirmación.

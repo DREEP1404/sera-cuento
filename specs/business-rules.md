@@ -58,4 +58,4 @@ Confirmar permite enviar dirección completa a Google, incluidos posibles datos 
 
 Catálogo 2026-12-12.2. Se precisan I-06 y reglas regionales con F29–F33, sin nuevos indicadores/estados/porcentajes. Saludos y frases cotidianas completas sin petición delicada son bajo; letra aislada/texto no interpretable y petición esencialmente ambigua son indeterminado. Tokens bancarios a terceros, anticipos condicionantes y cuentas prestadas para fondos ajenos se valoran según evidencia explícita. No se fuerza resultado por marcas, país, longitud o lista de frases. Los fallos técnicos siguen separados, nunca bajo como respaldo.
 
-La sección de consulta de enlaces se oculta completa si no hay candidatos http(s)/www extraídos. Reset/reintento elimina estado previo. Solo después de detectar puede corregirse/pegarse original y confirmarse el envío a Google, sin navegación.
+La sección de consulta de enlaces se oculta completa si no hay candidatos http(s)/www o dominios ASCII con sufijo IANA extraídos. Reset/reintento elimina estado previo. Solo después de detectar puede corregirse/pegarse original y confirmarse el envío a Google, sin navegación.
