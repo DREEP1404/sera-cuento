@@ -194,5 +194,26 @@ class AppContractTests(unittest.TestCase):
             response.request.environ['wsgi.input'].close()
 
 
+    def test_low_risk_text_keeps_bare_domain_available_for_confirmation(self):
+        message = 'entra aquí para mas informacion->>> xnxx.com'
+        response = self.submit(texto=message)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()['nivel_riesgo'], 'bajo')
+        self.assertEqual(response.get_json()['enlaces_detectados'], ['xnxx.com'])
+        self.assertEqual(self.engine.calls, [(message, 'texto')])
+
+    def test_image_transcription_can_supply_bare_domain_without_lookup(self):
+        with patch('sera_cuento.extract_text', return_value='Más información: example.com'):
+            response = self.submit(imagen=(io.BytesIO(png_bytes()), 'captura.png'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()['origen'], 'imagen')
+        self.assertEqual(response.get_json()['enlaces_detectados'], ['example.com'])
+
+    def test_text_without_links_does_not_offer_reputation_followup(self):
+        for message in ['Hola hermano', 'A', 'Hoy comí arroz con pollo.', 'persona@example.com', 'captura.png']:
+            with self.subTest(message=message):
+                self.assertEqual(self.submit(texto=message).get_json()['enlaces_detectados'], [])
+
+
 if __name__ == '__main__':
     unittest.main()
